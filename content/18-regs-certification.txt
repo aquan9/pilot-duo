@@ -1,0 +1,162 @@
+@unit 18
+@title Regulations: Certificates, Medicals and Currency
+@short Regs: certificates
+@src 14 CFR Part 61 and BasicMed
+@ref 14 CFR Part 61
+@desc Part 61 for the private pilot: what to carry, medical certificates and BasicMed, student pilot rules and endorsements, the experience required for the certificate, privileges and limits, flight reviews and passenger currency.
+
+Q: What must you have with you to act as **pilot in command**?
+A: Your **pilot certificate**, a **government-issued photo ID**, and a **medical certificate** (or, under BasicMed, a valid U.S. **driver's license** and the BasicMed requirements met).
+F: faa:1-20
+R: 14 CFR 61.3
+
+Q: Who may ask to inspect your **pilot certificate**?
+A: The **FAA**, the **NTSB**, the **TSA**, or any federal, state or local **law enforcement officer**.
+R: 14 CFR 61.3(l)
+
+Q: What class of **medical certificate** does a private pilot need?
+A: At least a **third-class** medical (or BasicMed).
+R: 14 CFR 61.23
+
+Q: How long is a **third-class medical** valid for private pilot privileges?
+A: **60 calendar months** if you were **under 40** at the exam; **24 calendar months** if **40 or older**.
+R: 14 CFR 61.23(d)
+
+Q: A pilot holds a **first- or second-class** medical. How long can it be used for **private** pilot privileges?
+A: As long as a **third-class** medical would last: **60 calendar months** (under 40 at the exam) or **24 calendar months** (40 or older). The higher-class privileges expire sooner.
+R: 14 CFR 61.23(d)
+
+Q: What does a pilot need to fly under **BasicMed**?
+A: - A valid **U.S. driver's license**
+- A **medical certificate** held at any time **after July 14, 2006** (not revoked, suspended or denied on the last application)
+- A **physical exam** by a state-licensed physician within the past **48 months**, using the FAA checklist
+- An approved **online medical course** within the past **24 calendar months**
+R: 14 CFR 61.23(c), 61.113(i), Part 68
+
+Q: What are the **aircraft and operating limits** under BasicMed?
+A: Aircraft authorized for **no more than 7 occupants** (6 passengers) with a **maximum takeoff weight of 12,500 lb or less**; fly **below 18,000 ft MSL**, at **250 knots or less**, **not for compensation or hire**, within the U.S. (unless another country allows it).
+N: Congress raised these limits in 2024, from 6 occupants and 6,000 lb.
+R: 14 CFR 61.113(i); FAA Reauthorization Act of 2024
+
+Q: You develop a medical condition between exams. What does **14 CFR 61.53** say?
+A: You may not act as pilot in command while you **know or have reason to know** of a condition that would make you unable to meet the medical requirements, including while taking medication for it.
+R: 14 CFR 61.53
+
+Q: How soon must you tell the FAA after a **DUI conviction or license action** (motor vehicle action)?
+A: Within **60 days**, in writing to the FAA's Security and Investigations Division.
+N: Two or more motor vehicle actions within 3 years can lead to denial, suspension or revocation of certificates.
+R: 14 CFR 61.15(e)
+
+Q: You **move**. How long do you have to notify the FAA of your new address and keep flying as a pilot?
+A: **30 days**. After that you may not exercise the privileges of your certificate until you notify the FAA.
+R: 14 CFR 61.60
+
+Q: Do private pilot and student pilot certificates **expire**?
+A: **No.** A pilot certificate (and a student pilot certificate issued since April 2016) does not expire. Your **privileges** depend on a current medical (or BasicMed), flight review and recency. A **temporary** certificate is valid for **120 days**.
+R: 14 CFR 61.19
+
+Q: What must a student pilot have before the **first solo**?
+A: Passed a **pre-solo knowledge test** given and graded by the instructor (with missed questions reviewed), received the required **pre-solo flight training**, and an instructor **logbook endorsement** for that make and model within the preceding **90 days**.
+R: 14 CFR 61.87
+
+Q: List the main **limitations of a student pilot**.
+A: A student pilot may not:
+- carry **passengers**
+- fly **for compensation or hire** or in furtherance of a business
+- fly with flight or surface visibility below **3 SM by day** or **5 SM at night**
+- fly without **visual reference to the surface**
+- fly **internationally** (with limited exceptions)
+- break any limit the instructor wrote in the logbook
+R: 14 CFR 61.89
+
+Q: What endorsements does a student pilot need for a **solo cross-country**?
+A: A one-time endorsement for **solo cross-country** in that category and class, plus an endorsement for **each solo cross-country flight** after the instructor reviews the planning and weather.
+R: 14 CFR 61.93
+
+Q: What must a student pilot **carry** on a **solo cross-country** flight?
+A: The **pilot logbook** (with the instructor's endorsements), the **student pilot certificate**, a medical certificate and photo ID.
+R: 14 CFR 61.51(i), 61.3
+
+Q: How many **total flight hours** does Part 61 require for a private pilot certificate (airplane)?
+A: At least **40 hours**, including at least **20 hours of flight training** from an instructor and **10 hours of solo** flight.
+N: Part 141 schools: 35 hours. The national average is much higher.
+R: 14 CFR 61.109(a)
+
+Q: What **training with an instructor** does 14 CFR 61.109 require for a private pilot (airplane)?
+A: - **3 hours** of cross-country training
+- **3 hours** of **night** training, including a cross-country of over **100 NM** total and **10 takeoffs and landings to a full stop**
+- **3 hours** of flight by reference to **instruments**
+- **3 hours** of practical test preparation within the **2 calendar months** before the test
+R: 14 CFR 61.109(a)
+
+Q: What **solo** experience does 14 CFR 61.109 require for a private pilot (airplane)?
+A: - **10 hours** solo, including **5 hours** of solo cross-country
+- One solo cross-country of at least **150 NM total**, with full-stop landings at **three points** and one leg of more than **50 NM** straight-line distance
+- **3 takeoffs and landings to a full stop** at an airport with an **operating control tower**
+R: 14 CFR 61.109(a)(5)
+
+Q: For private pilot requirements, what counts as **cross-country** time?
+A: Flight time with a **landing at a point other than the departure point**, using navigation, and that point is **more than 50 NM straight-line distance** from the original departure point.
+R: 14 CFR 61.1
+
+Q: Can a private pilot carry passengers **for compensation or hire**?
+A: **No.** A private pilot may not act as PIC carrying passengers or property for compensation or hire, or act as PIC for compensation or hire, with a few exceptions.
+R: 14 CFR 61.113(a)
+
+Q: How can a private pilot **share costs** with passengers?
+A: By paying **no less than an equal (pro rata) share** of the **fuel, oil, airport expenses or rental fees** for the flight. The pilot must have a genuine common purpose with the passengers; you can't advertise to carry people.
+R: 14 CFR 61.113(c)
+
+Q: Name exceptions where a private pilot may fly **in connection with a business or for charity**.
+A: When the flight is **only incidental** to the pilot's business and carries no passengers or property for hire; **charitable** flights under 91.146; **search and location** missions; an **aircraft salesperson** with at least 200 hours demonstrating an airplane; and **glider or banner towing** under specific conditions.
+R: 14 CFR 61.113(b), (d) to (g)
+
+Q: How often must you complete a **flight review**, and what does it include?
+A: Every **24 calendar months**: at least **1 hour of ground training** and **1 hour of flight training** with an authorized instructor, covering the Part 91 rules and the maneuvers the instructor chooses, ending in a logbook endorsement.
+N: Passing a practical test for a new certificate or rating, or completing a phase of the WINGS program, also counts.
+R: 14 CFR 61.56
+
+Q: What **recent experience** do you need to carry **passengers**?
+A: **3 takeoffs and 3 landings** within the preceding **90 days** as the sole manipulator of the controls, in the same **category, class** (and type, if required). In a tailwheel airplane, the landings must be to a **full stop** in a tailwheel airplane.
+R: 14 CFR 61.57(a)
+
+Q: What **recent experience** do you need to carry passengers **at night**?
+A: **3 takeoffs and 3 landings to a full stop** within the preceding **90 days**, during the period from **1 hour after sunset to 1 hour before sunrise**, in the same category, class (and type).
+R: 14 CFR 61.57(b)
+
+Q: There are three different definitions of **"night"**. What are they?
+A: - **Logging night time** and night training: from the **end of evening civil twilight** to the beginning of morning civil twilight
+- **Position lights** required: **sunset to sunrise**
+- **Night passenger currency**: **1 hour after sunset to 1 hour before sunrise**
+R: 14 CFR Part 1, 91.209, 61.57(b)
+
+Q: Which endorsement do you need to act as PIC of a **complex** airplane?
+A: A one-time **complex endorsement**: training in an airplane with **retractable landing gear, flaps and a controllable-pitch propeller** (or an engine with FADEC).
+R: 14 CFR 61.31(e)
+
+Q: Which endorsement do you need to act as PIC of a **high-performance** airplane?
+A: A one-time **high-performance endorsement**: training in an airplane with an engine of **more than 200 horsepower**.
+R: 14 CFR 61.31(f)
+
+Q: Which endorsement do you need to act as PIC of a **tailwheel** airplane?
+A: A one-time **tailwheel endorsement** from an instructor after training in normal and crosswind takeoffs and landings, wheel landings and go-arounds.
+R: 14 CFR 61.31(i)
+
+Q: What extra training is needed to fly a **pressurized airplane** with a service ceiling above **25,000 ft**?
+A: A one-time **high-altitude endorsement** after ground and flight training in high-altitude operations and physiology.
+R: 14 CFR 61.31(g)
+
+Q: When is a **type rating** required?
+A: To act as PIC of a **large aircraft** (more than **12,500 lb** maximum takeoff weight), any **turbojet**-powered airplane, or other aircraft the FAA specifies.
+R: 14 CFR 61.31(a)
+
+Q: When may a private pilot **log pilot-in-command time**?
+A: When they are the **sole manipulator of the controls** of an aircraft they are **rated** for, when they are the **sole occupant**, or when acting as PIC of an aircraft that requires more than one pilot.
+R: 14 CFR 61.51(e)
+
+Q: Which flight time must you **record** in a logbook?
+A: The training and experience used to meet the requirements for a **certificate, rating or flight review**, and the experience used to show **recent flight experience** (currency). Logging other flights is optional.
+R: 14 CFR 61.51(a)
+
+Q: What is the difference between being **current** and being **proficient**?
+A: **Current** means you meet the legal minimums (flight review, 90-day landings). **Proficient** means you can actually fly the airplane well in the conditions you'll meet. Proficiency usually needs more practice than currency.

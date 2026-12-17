@@ -1,0 +1,17 @@
+{
+  "name": "Private Pilot Ground School",
+  "short_name": "Ground School",
+  "description": "Private pilot ground school flashcards in FAA curriculum order, with Anki-style spaced repetition.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b3a7e",
+  "theme_color": "#0b3a7e",
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,107 @@
+@unit 11
+@title Aircraft Performance
+@short Performance
+@src PHAK chapter 11
+@ref PHAK (FAA-H-8083-25C), ch. 11
+@desc Density altitude, climb and cruise performance, takeoff and landing distances, crosswind components and how to use the POH performance charts. Includes practice problems.
+
+Q: How do you compute **pressure altitude** from field elevation and the altimeter setting?
+A: **Pressure altitude = field elevation + (29.92 − altimeter setting) × 1,000**.
+N: Or set 29.92 in the Kollsman window and read the altimeter.
+
+Q: Field elevation **1,500 ft**, altimeter setting **30.12**. What is the pressure altitude?
+A: **1,300 feet**. (29.92 − 30.12 = −0.20, × 1,000 = −200 ft.)
+
+Q: Field elevation **5,000 ft**, altimeter setting **29.72**. What is the pressure altitude?
+A: **5,200 feet**. (29.92 − 29.72 = +0.20, × 1,000 = +200 ft.)
+
+Q: What is a quick rule of thumb for **density altitude**?
+A: **Density altitude ≈ pressure altitude + 120 × (OAT − standard temperature)**, in °C. Standard temperature is 15 °C minus 2 °C per 1,000 ft.
+F: faa:11-4
+
+Q: Pressure altitude **5,000 ft**, outside air temperature **30 °C**. About what is the density altitude?
+A: About **8,000 feet**. Standard at 5,000 ft is 5 °C; 25 °C hotter × 120 = 3,000 ft.
+
+Q: Pressure altitude **3,000 ft**, OAT **35 °C**. About what is the density altitude?
+A: About **6,100 feet**. Standard at 3,000 ft is 9 °C; 26 °C hotter × 120 ≈ 3,100 ft.
+
+Q: What does **high density altitude** do to performance?
+A: **Less engine power, less propeller thrust and less lift** at a given true airspeed. Takeoff and landing rolls get **longer** (higher true airspeed and groundspeed for the same indicated airspeed) and climb rate **drops**.
+N: High, hot and humid conditions are the worst.
+
+Q: What is the difference between **VX** and **VY**?
+A: **VX, best angle of climb**: the most altitude in the **shortest distance** (clearing obstacles).
+**VY, best rate of climb**: the most altitude in the **shortest time**.
+F: faa:11-7
+
+Q: How do **VX and VY** change as altitude increases?
+A: **VX increases and VY decreases**. They meet at the airplane's **absolute ceiling**.
+
+Q: What determines climb **angle** and climb **rate**?
+A: Climb **angle** depends on **excess thrust**; climb **rate** depends on **excess power** (power available minus power required).
+
+Q: What is the difference between the **service ceiling** and the **absolute ceiling**?
+A: **Service ceiling**: the density altitude where the best rate of climb falls to **100 feet per minute**. **Absolute ceiling**: where it falls to **zero**.
+F: faa:11-10
+
+Q: What does increasing takeoff weight by **10%** do to takeoff performance?
+A: About **5% higher takeoff speed**, at least **9% less acceleration** and at least **21% longer takeoff distance**.
+
+Q: How do **headwinds and tailwinds** affect takeoff distance?
+A: A headwind of 10% of the takeoff speed **shortens** the takeoff distance by about **19%**. A tailwind of 10% of the takeoff speed **lengthens** it by about **21%**.
+F: faa:11-19
+
+Q: How do **runway surface and slope** affect takeoff distance?
+A: **Grass, soft ground, snow or standing water** and an **upslope** all **increase** takeoff distance. A downslope shortens it.
+F: faa:11-16
+
+Q: What is a common **rule of thumb** for deciding to abort a takeoff on a short or high-altitude runway?
+A: If you have not reached about **70% of liftoff speed by the runway's halfway point**, abort while you can still stop.
+
+Q: How do you read this **takeoff distance chart**?
+A: Enter with **temperature**, go up to the **pressure altitude**, across to the reference line, then correct for **weight** and **wind** by following the guide lines, and finally for **obstacle height**. Read ground roll or total distance over a 50-ft obstacle.
+F: faa:11-15
+
+Q: What three kinds of **hydroplaning** can happen on a wet runway?
+A: **Dynamic** (a film of standing water lifts the tires), **viscous** (a thin film on a smooth surface) and **reverted rubber** (a locked wheel's heat turns water to steam).
+N: Braking and directional control can be almost lost. Land firmly and slowly, and avoid hard braking.
+
+Q: What affects **landing distance**?
+A: **Weight, density altitude, wind, runway surface and slope, and approach speed**. Extra speed at touchdown adds a lot of distance.
+F: faa:11-33
+
+Q: How do you use a **landing distance table** like this?
+A: Find the row for **pressure altitude** and the column for **temperature**, read ground roll or total distance over a 50-ft obstacle, then apply the **notes** for headwind, tailwind and grass runway.
+F: faa:11-32
+
+Q: What is the difference between **maximum range** and **maximum endurance**?
+A: **Maximum range** gives the most distance per gallon (best L/D speed). **Maximum endurance** keeps you airborne longest, at a **slower speed** with the lowest fuel burn per hour.
+F: faa:11-27
+
+Q: What does a **crosswind component chart** give you?
+A: The **crosswind and headwind components** for a given wind speed and angle between the wind and the runway.
+F: faa:10-31
+
+Q: Runway **18**, wind **210° at 20 knots**. Estimate the crosswind and headwind components.
+A: The wind is **30°** off the runway: crosswind about **10 knots**, headwind about **17 knots**.
+N: Rule of thumb: crosswind is about half the wind at 30°, about 70% at 45° and about 90% at 60°.
+
+Q: Runway **36**, wind **045° at 20 knots**. Estimate the crosswind component.
+A: About **14 knots** (45° off the runway, about 70% of 20). The headwind component is also about 14 knots.
+
+Q: Runway **9**, wind **150° at 10 knots**. Estimate the crosswind and headwind components.
+A: The wind is **60°** off: crosswind about **9 knots**, headwind about **5 knots**.
+
+Q: What is the **maximum demonstrated crosswind component** in the POH?
+A: The strongest crosswind that was **shown to be safe during certification** testing. It is usually **not a legal limit**, but exceeding it means you are beyond what was tested. Set a personal limit at or below it.
+
+Q: What does the **stall speed table** show about bank angle and flaps?
+A: Stall speed **rises as bank increases** and is **lower with flaps extended**. It also rises with a **forward CG**.
+F: faa:11-34
+
+Q: How does weight affect the **best glide speed**?
+A: A **lighter** airplane has a **lower** best glide speed, but the **glide ratio** (distance per altitude lost) stays about the same if you fly the correct speed.
+N: Into a strong headwind, glide slightly faster; with a tailwind, slightly slower.
+
+Q: Why should you add a **safety margin** to POH performance numbers?
+A: Charts come from test flights with a **new airplane, an expert pilot and ideal technique**. Worn engines and propellers, dirty airplanes and less-than-perfect technique give worse results.

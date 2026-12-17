@@ -1,0 +1,162 @@
+@unit 7
+@title Aircraft Systems
+@short Systems
+@src PHAK chapter 7
+@ref PHAK (FAA-H-8083-25C), ch. 7
+@desc The engine, propeller, induction and carburetor ice, ignition, fuel, oil, cooling, electrical system and landing gear: how they work and what to do when they misbehave.
+
+Q: What type of engine powers most light training airplanes?
+A: A **horizontally opposed, air-cooled reciprocating piston engine**.
+F: faa:7-2
+
+Q: Name the four strokes of a four-stroke piston engine, in order.
+A: **Intake, compression, power, exhaust**.
+F: faa:7-5
+N: Each cylinder fires once every two turns of the crankshaft. Memory aid: suck, squeeze, bang, blow.
+
+Q: Name the main parts of a reciprocating engine.
+A: **Cylinders, pistons, connecting rods, crankshaft, valves** (intake and exhaust), **spark plugs** and the crankcase.
+F: faa:7-4
+
+Q: Why is a propeller blade **twisted**, with a lower blade angle at the tip?
+A: The **tip travels faster** than the root. Twisting keeps a more uniform angle of attack along the blade so it produces even thrust.
+F: faa:7-6
+
+Q: On an airplane with a **fixed-pitch propeller**, which instrument shows engine power?
+A: The **tachometer (RPM)**.
+
+Q: On an airplane with a **constant-speed propeller**, which instruments show power?
+A: The **manifold pressure gauge** (set with the throttle) and the **tachometer** (RPM, set with the propeller control).
+F: faa:7-9
+
+Q: With a constant-speed propeller, in what order do you **increase** and **decrease** power?
+A: **Increasing**: mixture rich as needed, **propeller (RPM) up first**, then throttle (manifold pressure).
+**Decreasing**: **throttle (manifold pressure) down first**, then propeller (RPM).
+N: The goal is to avoid high manifold pressure with low RPM, which overstresses the cylinders.
+
+Q: How does a **float-type carburetor** meter fuel?
+A: Air speeds up through a **venturi**, lowering its pressure. Fuel from the **float chamber** is drawn out through a discharge nozzle into the airstream and mixed with the air.
+F: faa:7-10
+
+Q: Why must you **lean the mixture** as you climb?
+A: The air gets **less dense** with altitude while the carburetor meters about the same fuel, so the mixture becomes **too rich**. Leaning restores the right fuel-air ratio. Enrich again as you descend.
+
+Q: What causes **carburetor ice**?
+A: **Fuel vaporization and the pressure drop in the venturi** cool the incoming air sharply. If it is moist, ice forms in the venturi and on the throttle valve, restricting the fuel-air flow.
+F: faa:7-11
+
+Q: Under what conditions is **carburetor ice** most likely?
+A: **Below about 70 °F (21 °C) with relative humidity above 80%**. It can form at temperatures up to **100 °F (38 °C)** with humidity as low as 50%, even in clear air.
+F: faa:7-12
+N: Low power settings, as in a descent, make it more likely because the throttle valve is partly closed.
+
+Q: What is the first sign of carburetor ice with a **fixed-pitch** propeller? With a **constant-speed** propeller?
+A: **Fixed-pitch**: a **drop in RPM**, then rough running.
+**Constant-speed**: a **drop in manifold pressure** (RPM stays the same).
+
+Q: You apply **carburetor heat** and the RPM **drops, then slowly rises**. What happened?
+A: **Carburetor ice was present**. The first drop comes from the less dense hot air (a richer mixture); the rise follows as the ice melts.
+N: If there was no ice, the RPM drops and stays lower until you turn the carburetor heat off.
+
+Q: What does carburetor heat do to the **mixture**?
+A: It makes the mixture **richer**, because heated air is less dense. It also reduces engine power slightly.
+
+Q: Give two advantages and two drawbacks of **fuel injection** compared with a carburetor.
+A: **Advantages**: far less chance of induction (evaporative) icing, better fuel distribution, more precise mixture control, quicker throttle response and easier cold starts.
+**Drawbacks**: **hard starts with a hot engine** and **vapor lock** on hot days.
+F: faa:7-13
+
+Q: What is the difference between a **supercharger** and a **turbocharger**?
+A: Both compress intake air to keep power up at altitude. A **supercharger** is driven by the engine (gears or belt); a **turbocharger** is driven by **exhaust gas** spinning a turbine.
+F: faa:7-15
+N: A turbocharger's wastegate controls how much exhaust goes through the turbine.
+
+Q: Why do aircraft engines have **dual magneto ignition**?
+A: For **safety and efficiency**: two independent magnetos each fire their own spark plug in every cylinder, so the engine keeps running if one fails, and two sparks burn the mixture more completely.
+F: faa:7-16
+
+Q: Does the ignition system need the airplane's **battery** to run the engine?
+A: **No.** Magnetos generate their own spark from engine rotation, so the engine keeps running with the master switch off.
+
+Q: The engine keeps running with the ignition switch **OFF**. What does it mean?
+A: A **magneto ground wire (P-lead) is broken or disconnected**, so a magneto is still "hot". Anyone touching the propeller could start the engine.
+
+Q: What is **detonation**?
+A: **Uncontrolled, explosive burning** of the fuel-air charge in the cylinder after normal ignition, instead of a smooth, even burn. It can cause cylinder head overheating, roughness and serious engine damage.
+F: faa:7-21
+
+Q: What causes detonation, and how do you correct it?
+A: **Causes**: fuel grade lower than specified, very high manifold pressure with low RPM, high power with an overly lean mixture, and extended high power with poor cooling (long steep climbs, ground runs).
+**Correct**: **enrich the mixture, reduce power, lower the nose** for more cooling airflow and **open cowl flaps** if installed.
+
+Q: What is **preignition**?
+A: The fuel-air mixture **ignites before the spark plug fires**, usually from a hot spot such as a carbon deposit or a cracked spark plug insulator.
+
+Q: What color is each **aviation fuel grade**?
+A: - **80**: red
+- **100**: green
+- **100LL**: blue
+- **Jet A**: colorless or straw
+F: faa:7-32
+N: Never use a lower grade than the minimum the manufacturer specifies. If the right grade is unavailable, a higher grade is an acceptable temporary substitute.
+
+Q: Why do you **drain the fuel sumps** before every flight?
+A: To check for **water and sediment**, which settle at the low points because they are heavier than fuel. Also confirm the fuel's color and smell.
+
+Q: How can you reduce **condensation** in fuel tanks overnight?
+A: **Fill the tanks** after the last flight of the day, leaving less air (and moisture) in them.
+
+Q: What is the difference between a **gravity-feed** and a **fuel-pump** fuel system?
+A: In a **gravity-feed** system (most high-wing airplanes) fuel flows down from the wing tanks. A **fuel-pump** system (low-wing airplanes) uses an **engine-driven pump** plus an **electric boost pump** for starting and as a backup.
+F: faa:7-30
+
+Q: Why must you know the **fuel selector** positions and their limits?
+A: Selecting the wrong tank or an empty tank can **starve the engine**. Follow the POH for which positions to use for takeoff, landing and cruise.
+F: faa:7-31
+
+Q: What are the jobs of **engine oil**?
+A: It **lubricates, cools, seals** (between pistons and cylinder walls), **cleans** away contaminants and **protects against corrosion**.
+F: faa:7-17
+
+Q: After starting, how soon should the **oil pressure** gauge show pressure?
+A: Within about **30 seconds** (longer in very cold weather, per the POH). If it does not, shut the engine down.
+F: faa:9-3
+R: PHAK ch. 7; AFH ch. 2
+
+Q: Name common causes of **high oil temperature** in flight.
+A: **Low oil quantity**, long climbs at **high power and low airspeed**, a **too-lean mixture**, closed cowl flaps and hot weather.
+
+Q: How is a typical light airplane engine **cooled**, and what can the pilot do if it runs hot?
+A: By **outside air** flowing over the finned cylinders inside the cowling, helped by the oil. If hot: **open cowl flaps**, **increase airspeed** (shallower climb), **enrich the mixture** and **reduce power**.
+
+Q: What is the advantage of an **alternator** over a generator?
+A: An alternator produces **enough current at low engine RPM**, such as at idle, to keep the battery charged.
+
+Q: What does the **split master switch** control?
+A: One half (**BAT**) connects the **battery**; the other half (**ALT**) turns on the **alternator field**.
+F: faa:7-33
+
+Q: What does an **ammeter** tell you?
+A: Whether the **battery is charging or discharging**. A **positive** reading means the alternator is charging the battery; a **negative** reading means the battery is supplying the load, as after an alternator failure.
+F: faa:7-35
+N: A loadmeter instead shows how much load the alternator is carrying.
+
+Q: What protects the electrical circuits from overload?
+A: **Circuit breakers or fuses**. A popped breaker may be reset once if the POH allows; repeated tripping means a fault.
+F: faa:7-34
+
+Q: Why is a **tailwheel (conventional gear)** airplane prone to **ground loops**?
+A: Its **center of gravity is behind the main wheels**, so any swerve tends to grow unless corrected promptly with rudder.
+F: faa:7-38
+
+Q: How is a light airplane steered on the ground?
+A: With the **rudder pedals** (connected to a steerable nosewheel or tailwheel) and **differential braking** using the toe brakes.
+F: faa:7-39
+
+Q: How can a cracked **exhaust system** endanger the occupants?
+A: Cabin heat often comes from a **shroud around the exhaust muffler**. A crack can let **carbon monoxide** into the cabin.
+N: If you smell exhaust or feel headache and drowsiness: cabin heat off, fresh air vents open, land as soon as possible.
+R: PHAK ch. 7, 17
+
+Q: What is **vapor lock**?
+A: Fuel **turning to vapor in the fuel lines** from heat, which interrupts fuel flow to the engine. Most common on hot days and with hot fuel-injected engines.

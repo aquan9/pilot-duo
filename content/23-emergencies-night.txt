@@ -1,0 +1,114 @@
+@unit 23
+@title Emergency Operations and Night Flying
+@short Emergencies and night
+@src Airplane Flying Handbook ch. 10 and 18
+@ref Airplane Flying Handbook (FAA-H-8083-3C), ch. 10 and 18
+@desc What to do when things go wrong (engine failure, fire, electrical and vacuum failures, off-airport landings, ditching) and how to fly safely at night, including reading other aircraft's lights.
+
+Q: The engine fails **right after takeoff** at low altitude. What do you do?
+A: **Lower the nose immediately** to hold best glide speed and **land more or less straight ahead**, turning only as needed (within about 30° each side) to avoid obstacles. Do **not** try to turn back to the runway without enough altitude.
+N: Turning back from low altitude often ends in a stall-spin. Brief your plan before every takeoff.
+R: AFH ch. 18
+
+Q: After an engine failure in flight, what comes after Airspeed, Best field and Checklist?
+A: **Declare** an emergency (Mayday on the frequency in use or 121.5, squawk 7700), then **Execute** the landing: secure the engine and fuel, brief passengers, and land at the slowest safe speed.
+R: AFH ch. 18
+
+Q: The engine runs **rough** in cruise. What is one of the first things to try in a carbureted airplane?
+A: **Carburetor heat** on. Then check the **mixture**, switch **fuel tanks**, check the **magnetos** (both, left, right) and the primer, as the checklist directs.
+R: AFH ch. 18; POH
+
+Q: What is the general procedure for an **engine fire in flight**?
+A: Cut off the fuel: **mixture idle cutoff, fuel selector off**, **master switch off**, **cabin heat and air off** (unless needed), then an **emergency descent** and a forced landing. Don't try to restart. Follow the POH.
+R: AFH ch. 18; POH
+
+Q: What is the general procedure for an **electrical fire** (smoke, burning insulation smell)?
+A: **Master switch off**, all other **electrical switches off**, close **vents** to avoid feeding the fire, use the **fire extinguisher**, then **ventilate** once the fire is out and **land as soon as possible**.
+R: AFH ch. 18; POH
+
+Q: The ammeter shows a **discharge** and the low-voltage light comes on. What is happening, and what do you do?
+A: The **alternator has failed**; the **battery** is carrying the load and will run down. Try a reset per the POH, **turn off nonessential equipment**, tell ATC if needed, and **land as soon as practical**.
+F: faa:7-35
+R: AFH ch. 18
+
+Q: How do you recognize a **vacuum system failure**, and what do you do?
+A: Low reading on the **suction gauge**; the **attitude and heading indicators** slowly become wrong (tumble or drift). **Cover them**, and fly using the **turn coordinator, airspeed, altimeter, VSI and compass**.
+R: AFH ch. 18; PHAK ch. 8
+
+Q: A **door pops open** in flight. What should you do?
+A: **Fly the airplane** first. An open door is usually just noisy and drafty. **Don't unbuckle** to close it; land when practical and close it on the ground.
+R: AFH ch. 18
+
+Q: What are the priorities for an **off-airport forced landing**?
+A: Keep **control** and land **under control** at the **slowest safe speed**, wings level, into the wind if possible. Pick the best field early. Keep the **cabin intact**: let wings and gear absorb energy, and avoid stalling above the ground.
+R: AFH ch. 18
+
+Q: How should you **ditch** in water?
+A: With light winds, land **parallel to the swells**; with strong winds, land **into the wind**. Touch down at the **slowest safe speed**, nose slightly up. **Unlatch the doors** before impact. Inflate **life vests only after leaving** the airplane.
+R: AFH ch. 18; AIM 6-3-3
+
+Q: Why should your **ELT be a 406 MHz** unit, and what should you do with it?
+A: Satellites **stopped monitoring 121.5 MHz in 2009**; they detect **406 MHz** ELTs, which also send an identification code (and often GPS position). **Register** a 406 MHz ELT with NOAA.
+R: AIM 6-2-4
+
+Q: You realize you are **low on fuel**. What do you do?
+A: **Land at the nearest suitable airport** to refuel. Tell ATC: "**minimum fuel**" if any delay could become an emergency, or **declare an emergency** if you will land with less than a safe reserve.
+R: Pilot/Controller Glossary; AIM 5-5-15
+
+Q: What position light is on each **wingtip** and on the **tail**?
+A: **Red** on the **left** wingtip, **green** on the **right** wingtip, **white** on the **tail**.
+R: 14 CFR 91.209; AFH ch. 10
+
+Q: At night you see these lights ahead at your altitude. Which way is the other aircraft going, and who should give way?
+F: svg:navlights t=red
+A: You see only its **red (left) wingtip light**: it is **crossing from your right to your left**. It is on your right, so it **has the right-of-way**: give way (turn right, behind it).
+N: Memory aid: red means you stop and give way.
+R: 14 CFR 91.113; AFH ch. 10
+
+Q: At night you see these lights ahead at your altitude. Which way is the other aircraft going?
+F: svg:navlights t=green
+A: You see only its **green (right) wingtip light**: it is **crossing from your left to your right**. You are on its right, so you have the right-of-way, but keep watching and be ready to act.
+R: 14 CFR 91.113; AFH ch. 10
+
+Q: At night you see these lights ahead at your altitude. What is happening?
+F: svg:navlights t=both
+A: **Red on your right and green on your left**: the aircraft is coming **head-on**. **Both turn right**.
+R: 14 CFR 91.113(e)
+
+Q: At night you see only a **white** light ahead at your altitude. What does it mean?
+F: svg:navlights t=white
+A: You see its **tail light**: it is **flying away from you**. If you are catching up, you are overtaking: pass **well clear on the right**.
+R: 14 CFR 91.113(f)
+
+Q: What extra equipment should you carry for **night flight**?
+A: At least one reliable **flashlight** (better two, one with a **red** or dimmable light) with **spare batteries**, and charts and checklists you can read in dim light.
+R: AFH ch. 10
+
+Q: How is **night preflight and taxi** different from daytime?
+A: Check **all lights** carefully; do the preflight with good lighting. Taxi **slowly**, use the **taxi light**, follow the **centerline**, and remember distances and speeds are hard to judge at night.
+R: AFH ch. 10
+
+Q: What is important on a **night takeoff**?
+A: Use the **runway edge lights and centerline** for direction, then after liftoff rely on the **flight instruments**: hold a positive climb on the **attitude indicator and VSI**, and don't turn until at a **safe altitude**.
+N: Over dark terrain there may be no visible horizon after liftoff.
+R: AFH ch. 10
+
+Q: How should you fly a **night approach and landing**?
+A: Fly a **normal, stabilized pattern** at the usual speeds; use the **VASI or PAPI** for the glidepath; use the **landing light**; and judge height from the runway lights rather than the darkness around them.
+R: AFH ch. 10
+
+Q: Landing at night **without a landing light**, when should you start the flare?
+A: When the **runway lights at the far end** seem to **rise higher than the airplane's nose**, so a smooth roundout begins at about the right height.
+R: AFH ch. 10
+
+Q: How do you prepare for an **engine failure at night**?
+A: Know where airports and **lit areas** are along your route; if it happens, fly **best glide**, head for an airport or a lighted open area, **declare an emergency**, use the **landing light** on final, and if you can't see the surface, keep a **wings-level, slow** attitude until touchdown.
+R: AFH ch. 10
+
+Q: Why does flying over **dark areas at night** call for instrument skills?
+A: With **no visible horizon** (over water, unlit terrain or under an overcast), you can easily become **spatially disoriented**. Cross-check the **attitude indicator** constantly.
+R: PHAK ch. 17; AFH ch. 10
+
+Q: Where can you find the night rules you need as a private pilot? (Review)
+A: **Night currency**: 3 full-stop landings in 90 days between 1 hour after sunset and 1 hour before sunrise (61.57). **Equipment**: FLAPS (91.205). **Fuel reserve**: 45 minutes (91.151). **Position lights**: sunset to sunrise (91.209). **Night VFR minimums**: see 91.155.
+R: 14 CFR 61.57, 91.151, 91.155, 91.205, 91.209

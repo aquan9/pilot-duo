@@ -1,2 +1,96 @@
 # pilot-duo
-An Anki style flashcard setup for folks learning how to become pilots. 
+An Anki style flashcard setup for folks learning how to become pilots.
+
+**Use it:** https://aquan9.github.io/pilot-duo/ (on an iPhone, open it in Safari and
+tap **Share > Add to Home Screen**; it then opens full screen and works offline).
+
+808 cards in 24 units follow the FAA curriculum in order: the 17 chapters of the
+Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), then regulations,
+cross-country planning, radio and ATC, maneuvers and ACS standards, emergencies
+and night flying, and the knowledge test and checkride.
+
+- **Scheduling:** Anki's SM-2 scheduler with Anki's default settings: learning
+  steps 1m 10m, graduating interval 1 day, easy interval 4 days, starting ease
+  250%, Again / Hard / Good / Easy with the next interval shown on each button,
+  leech detection, 4 AM day rollover. All settings can be changed in the app.
+- **Pictures:** 214 figures from the PHAK, plus 97 drawn instrument and chart
+  drills (altimeter, airspeed indicator, attitude indicator, turn coordinator,
+  heading indicator, VOR, VASI/PAPI, signs and markings, airspace, sectional
+  chart symbols, light gun signals, taxi wind, position lights, fronts).
+- **Offline:** a service worker caches the whole app (about 10 MB) on first visit.
+
+## Folders
+
+| Folder | What is in it |
+| --- | --- |
+| `content/` | The cards, one text file per unit. Edit these, then build. |
+| `docs/` | The finished web app, which GitHub Pages serves. `cards.js`, `sw.js` and `img/faa/` are generated. |
+| `figures/faa/` | Every cropped PHAK figure (WebP). The build copies the ones cards use into `docs/img/faa/`. |
+| `tools/` | `build.mjs` (builds the app from `content/`) and the offline service worker template. |
+| `test/` | Scheduler tests and screenshot scripts. |
+
+## Card format
+
+```
+@unit 8
+@title Flight Instruments
+@short Instruments
+@src PHAK chapter 8
+@ref PHAK (FAA-H-8083-25C), ch. 8
+
+Q: Which instruments use the **pitot-static system**?
+F: faa:8-1
+A: Airspeed indicator, altimeter and vertical speed indicator.
+N: Optional note shown under the answer.
+R: Optional source; defaults to the unit's @ref.
+```
+
+`F:` is a picture on the question side and `B:` one on the answer side. Use
+`faa:<figure>` for a PHAK figure in `figures/faa/`, or `svg:<drawing> key=value`
+for a drawn drill (see `docs/js/figs.js`). `**bold**` and `- ` bullet lines work.
+A card keeps its progress as long as its question (and question picture) stays
+the same.
+
+## Build and run
+
+Needs Node 18 or later and nothing else.
+
+```
+node tools/build.mjs --check   # validate the cards
+node tools/build.mjs           # rebuild docs/cards.js, docs/img/faa and docs/sw.js
+node test/sched.test.js        # scheduler tests
+cd docs && python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+Commit the rebuilt `docs/` folder and push: GitHub Pages updates the site within
+a minute or two, and installed copies pick up the new version the next time
+they are opened online.
+
+## GitHub Pages setup (once)
+
+In the repository's **Settings > Pages**, under **Build and deployment**, set
+**Source** to **Deploy from a branch**, then **Branch** to `main` and the folder
+to `/docs`, and save.
+
+## Progress
+
+Progress is saved on each device (the app asks the browser to keep it). To move
+it between devices, or between this site and the Claude version, use
+**Settings > Save a backup** and **Restore a backup**.
+
+## Sources and licences
+
+- Card content and figures: FAA Pilot's Handbook of Aeronautical Knowledge
+  (FAA-H-8083-25C), Airplane Flying Handbook (FAA-H-8083-3C), Aviation Weather
+  Handbook, Aeronautical Information Manual, 14 CFR (mainly parts 1, 61 and 91)
+  and 49 CFR part 830, FAA advisory circulars and the Private Pilot Airplane ACS
+  (FAA-S-ACS-6C). Each card names its source. FAA publications are US government
+  works and in the public domain. The content reflects FAA sources as of December
+  2026; rules change, so confirm against current FAA sources before a flight or
+  a test.
+- Fonts: B612 (Airbus / PolarSys) and Atkinson Hyperlegible Next (Braille
+  Institute), both under the SIL Open Font License 1.1.
+- Scheduling follows Anki's published SM-2 behaviour; no Anki code is used.
+
+This is a study aid, not flight instruction. Use it alongside an authorized
+flight instructor.

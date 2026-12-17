@@ -1,0 +1,156 @@
+// Builds docs/cards.js from content/*.txt, copies the FAA figures the cards use
+// into docs/img/faa/, and writes docs/sw.js with the offline file list.
+// docs/ is the finished web app; GitHub Pages serves it as the site.
+//   node tools/build.mjs            build
+//   node tools/build.mjs --check    validate only
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const CONTENT = path.join(ROOT, 'content');
+const APP = path.join(ROOT, 'docs');
+const FIGSRC = path.join(ROOT, 'figures', 'faa');
+const IMGOUT = path.join(APP, 'img', 'faa');
+const checkOnly = process.argv.includes('--check');
+const Figs = createRequire(import.meta.url)(path.join(APP, 'js', 'figs.js'));
+
+const errors = [];
+const err = (file, line, msg) => errors.push(`${path.basename(file)}:${line}: ${msg}`);
+const FIELDS = { 'Q': 'q', 'A': 'a', 'N': 'n', 'F': 'f', 'B': 'b', 'R': 'r', 'ID': 'id' };
+const LIST = new Set(['f', 'b']);
+
+function parse(file) {
+  const unit = { cards: [] };
+  let card = null, field = null, cardLine = 0;
+  const finish = () => {
+    if (!card) return;
+    if (!card.q) err(file, cardLine, 'card without Q:');
+    if (!card.a) err(file, cardLine, 'card without A:');
+    card._line = cardLine;
+    unit.cards.push(card); card = null; field = null;
+  };
+  const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+  lines.forEach((raw, i) => {
+    const ln = i + 1, line = raw.replace(/\s+$/, '');
+    if (/^\s*#/.test(line)) return;
+    if (!line.trim()) { field = null; return; }
+    const dir = line.match(/^@(\w+)\s+(.*)$/);
+    if (dir) {
+      finish();
+      const [, k, v] = dir;
+      if (k === 'unit') unit.n = Number(v);
+      else if (['title', 'short', 'src', 'ref', 'desc'].includes(k)) unit[k] = v.trim();
+      else err(file, ln, 'unknown directive @' + k);
+      return;
+    }
+    const m = line.match(/^(Q|A|N|F|B|R|ID):\s?(.*)$/);
+    if (m) {
+      const key = FIELDS[m[1]], val = m[2];
+      if (key === 'q') { finish(); card = {}; cardLine = ln; }
+      if (!card) { err(file, ln, 'field before the first Q:'); return; }
+      if (LIST.has(key)) { (card[key] = card[key] || []).push(val.trim()); field = null; }
+      else { if (card[key] != null) err(file, ln, `duplicate ${m[1]}:`); card[key] = val; field = key; }
+      return;
+    }
+    if (card && field && !LIST.has(field)) { card[field] += '\n' + line.trim(); return; }
+    err(file, ln, 'line outside a field: ' + line.slice(0, 50));
+  });
+  finish();
+  return unit;
+}
+
+const files = fs.readdirSync(CONTENT).filter(f => /^\d+.*\.txt$/.test(f)).sort();
+const units = [];
+const figUse = new Map();
+let svgCount = 0;
+for (const f of files) {
+  const file = path.join(CONTENT, f);
+  const u = parse(file);
+  if (!u.n) err(file, 1, 'missing @unit');
+  for (const k of ['title', 'short', 'src', 'ref', 'desc']) if (!u[k]) err(file, 1, 'missing @' + k);
+  u.id = 'u' + String(u.n).padStart(2, '0');
+  const seen = new Set();
+  for (const c of u.cards) {
+    c.id = c.id ? c.id.trim() : u.id + '-' + crypto.createHash('sha1').update(c.q.trim().toLowerCase() + (c.f ? '|' + c.f.join('|') : '')).digest('hex').slice(0, 6);
+    if (seen.has(c.id)) err(file, c._line, 'duplicate card id ' + c.id + ' (same question and picture twice?)');
+    seen.add(c.id);
+    for (const spec of [...(c.f || []), ...(c.b || [])]) {
+      if (spec.startsWith('faa:')) {
+        const id = spec.slice(4);
+        if (!/^\d+-\d+$/.test(id) || !fs.existsSync(path.join(FIGSRC, id + '.webp'))) err(file, c._line, 'missing FAA figure ' + id);
+        else figUse.set(id, (figUse.get(id) || 0) + 1);
+      } else if (spec.startsWith('svg:')) {
+        const name = spec.slice(4).trim().split(/\s+/)[0];
+        if (!Figs.names.includes(name)) err(file, c._line, 'unknown drawing ' + name);
+        else {
+          let out = '';
+          try { out = Figs.render(spec.slice(4)); } catch (e) { err(file, c._line, 'drawing failed: ' + spec + ' ' + e.message); }
+          if (!out.includes('<svg')) err(file, c._line, 'drawing produced nothing: ' + spec);
+          svgCount++;
+        }
+      } else err(file, c._line, 'bad figure spec ' + spec);
+    }
+    for (const k of ['q', 'a', 'n']) if (c[k]) {
+      c[k] = c[k].trim();
+      if ((c[k].match(/\*\*/g) || []).length % 2) err(file, c._line, 'unbalanced ** in ' + k);
+    }
+  }
+  units.push(u);
+}
+units.sort((a, b) => a.n - b.n);
+units.forEach((u, i) => { if (u.n !== i + 1) err(CONTENT + '/' + u.id, 1, `unit numbers must run 1..N, found ${u.n} at position ${i + 1}`); });
+
+if (errors.length) { console.error(errors.join('\n')); console.error(`\n${errors.length} problem(s).`); process.exit(1); }
+
+const total = units.reduce((s, u) => s + u.cards.length, 0);
+const out = {
+  version: '',
+  units: units.map(u => ({
+    id: u.id, n: u.n, title: u.title, short: u.short, src: u.src, desc: u.desc,
+    cards: u.cards.map(c => {
+      const o = { id: c.id, q: c.q, a: c.a };
+      if (c.n) o.n = c.n;
+      if (c.f) o.f = c.f;
+      if (c.b) o.b = c.b;
+      o.r = c.r ? c.r.trim() : u.ref;
+      return o;
+    }),
+  })),
+};
+const body = JSON.stringify(out.units);
+out.version = new Date().toISOString().slice(0, 10) + '.' + crypto.createHash('sha1').update(body).digest('hex').slice(0, 6);
+console.log(units.map(u => `${String(u.n).padStart(2)}. ${u.title.padEnd(48)} ${String(u.cards.length).padStart(3)} cards`).join('\n'));
+console.log(`\n${total} cards in ${units.length} units; ${figUse.size} FAA figures, ${svgCount} drawings.`);
+if (checkOnly) process.exit(0);
+
+fs.writeFileSync(path.join(APP, 'cards.js'), '/* Generated by tools/build.mjs from content/*.txt. Do not edit by hand. */\nwindow.PPF_DATA = ' + JSON.stringify(out) + ';\n');
+fs.mkdirSync(IMGOUT, { recursive: true });
+for (const f of fs.readdirSync(IMGOUT)) if (!figUse.has(f.replace(/\.webp$/, ''))) fs.unlinkSync(path.join(IMGOUT, f));
+for (const id of figUse.keys()) fs.copyFileSync(path.join(FIGSRC, id + '.webp'), path.join(IMGOUT, id + '.webp'));
+
+// Offline file list for the service worker (used when the app is hosted on its own, e.g. GitHub Pages).
+const list = [];
+const walk = (dir, rel) => {
+  for (const f of fs.readdirSync(dir).sort()) {
+    const p = path.join(dir, f), r = rel ? rel + '/' + f : f;
+    if (fs.statSync(p).isDirectory()) walk(p, r);
+    else if (r !== 'sw.js' && !f.startsWith('.')) list.push(r);
+  }
+};
+walk(APP, '');
+const core = list.filter(f => !f.startsWith('img/'));
+const imgs = list.filter(f => f.startsWith('img/'));
+// The cache name changes whenever any app file changes, so an installed copy picks up new code as well as new cards.
+const fileHash = crypto.createHash('sha1');
+for (const f of list) fileHash.update(f + '\0').update(fs.readFileSync(path.join(APP, f)));
+const cacheVersion = out.version + '.' + fileHash.digest('hex').slice(0, 6);
+const sw = fs.readFileSync(path.join(ROOT, 'tools', 'sw.template.js'), 'utf8')
+  .replace('__VERSION__', cacheVersion)
+  .replace('__CORE__', JSON.stringify(['./', ...core]))
+  .replace('__IMAGES__', JSON.stringify(imgs));
+fs.writeFileSync(path.join(APP, 'sw.js'), sw);
+const size = list.reduce((s, f) => s + fs.statSync(path.join(APP, f)).size, 0);
+console.log(`Wrote docs/cards.js (version ${out.version}), ${figUse.size} images, sw.js with ${list.length} files (${(size / 1048576).toFixed(1)} MB).`);

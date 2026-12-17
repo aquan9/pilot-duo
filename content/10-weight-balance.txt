@@ -1,0 +1,91 @@
+@unit 10
+@title Weight and Balance
+@short Weight and balance
+@src PHAK chapter 10
+@ref PHAK (FAA-H-8083-25C), ch. 10; Aircraft Weight and Balance Handbook (FAA-H-8083-1)
+@desc Weights, arms and moments, finding the center of gravity, what forward and aft CG do to the airplane, and practice calculations.
+
+Q: What is the **datum** in weight and balance?
+A: An imaginary **vertical reference plane**, chosen by the manufacturer, from which all horizontal distances (arms) are measured.
+F: faa:10-4
+
+Q: What is an **arm**, and what does its sign mean?
+A: The **horizontal distance from the datum**, in inches. **Positive (+) is aft** of the datum, **negative (−) is forward**.
+
+Q: What is a **moment**?
+A: **Weight × arm**, in pound-inches. Charts often show moment ÷ 1,000 to keep numbers small.
+F: faa:10-3
+
+Q: How do you find the **center of gravity (CG)**?
+A: **CG = total moment ÷ total weight**.
+F: faa:10-5
+
+Q: What are the standard weights of **avgas, jet fuel, oil and water**?
+A: - **Avgas**: 6 lb per gallon
+- **Jet A**: 6.7 lb per gallon
+- **Oil**: 7.5 lb per gallon
+- **Water**: 8.35 lb per gallon
+
+Q: What is **basic empty weight**?
+A: Standard empty weight plus installed optional equipment. It includes **unusable fuel, full operating fluids and full engine oil**.
+N: Older airplanes may list "licensed empty weight", which does not include full oil. Check which one your airplane's records use.
+
+Q: What is **useful load**?
+A: **Maximum weight minus basic empty weight**: what you can add in pilot, passengers, baggage and usable fuel.
+
+Q: What is **payload**?
+A: The weight of **occupants, cargo and baggage**: what the flight is carrying.
+
+Q: List the effects of flying an **overloaded** airplane.
+A: Higher takeoff speed and **longer takeoff run**, **lower rate and angle of climb**, lower ceiling, shorter range, reduced maneuverability, **higher stall speed**, longer landing roll, and possible **structural overstress**.
+
+Q: What are the effects of a **forward CG**?
+A: **Higher stall speed**, **lower cruise speed**, more stability and **heavier elevator forces**, making it harder to rotate and to flare. Beyond the forward limit you may not be able to raise the nose to land.
+N: A forward CG needs more tail-down force, so the wing has to carry more load.
+
+Q: What are the effects of an **aft CG**?
+A: **Lower stall speed**, slightly **higher cruise speed**, but **less stability**. Stall and spin recovery get harder, and beyond the aft limit the airplane can become uncontrollable.
+
+Q: What is **lateral imbalance**, and what usually causes it?
+A: Weight unevenly distributed **left to right**, most often from **uneven fuel** in the wing tanks. It makes the airplane want to roll toward the heavy wing.
+F: faa:10-1
+
+Q: What is the formula for the CG change when you **shift weight** within the airplane?
+A: **Weight shifted ÷ total weight = change in CG ÷ distance the weight moved**.
+
+Q: What is the formula for the CG change when you **add or remove weight**?
+A: **Weight added (or removed) ÷ new total weight = change in CG ÷ distance between the weight's arm and the old CG**.
+N: Or simply recompute: new total moment ÷ new total weight.
+
+Q: A 170-lb pilot sits at an arm of 37 inches. What is the **moment**?
+A: **6,290 lb-in** (170 × 37).
+
+Q: An airplane weighs **2,300 lb** with a total moment of **94,300 lb-in**. Where is the CG?
+A: **41.0 inches** aft of the datum (94,300 ÷ 2,300).
+
+Q: How much do **30 gallons of 100LL** weigh?
+A: **180 lb** (30 × 6).
+
+Q: You burn **8 gallons per hour** for **2.5 hours**. How much weight have you burned off?
+A: **120 lb** of fuel (20 gallons × 6 lb).
+
+Q: An airplane weighs **2,400 lb** with the CG at **84 in**. You move **60 lb** of baggage from an arm of **140 in** to **80 in**. Where is the new CG?
+A: **82.5 inches**. The weight moved 60 in forward: 60 × 60 ÷ 2,400 = 1.5 in forward.
+
+Q: An airplane weighs **2,000 lb** with the CG at **80 in**. You add **100 lb** at an arm of **120 in**. Where is the new CG?
+A: About **81.9 inches**. Moment: 160,000 + 12,000 = 172,000; weight 2,100; 172,000 ÷ 2,100 ≈ 81.9.
+
+Q: A 2,000-lb airplane's CG is **1 inch aft of the limit**. How much weight must move from the baggage area (arm 120 in) to the front seat (arm 40 in) to fix it?
+A: **25 lb**. Distance moved: 80 in. 2,000 × 1 ÷ 80 = 25.
+
+Q: How do you use a **loading graph** like this one?
+A: Find each item's **weight** on the vertical scale, go across to its **line** (pilot and front passenger, rear seats, fuel, baggage), and read the **moment** (÷ 1,000) below. Add up the weights and moments.
+F: faa:10-7
+
+Q: How do you check a **CG moment envelope**?
+A: Plot the **total weight against the total moment** (÷ 1,000). If the point falls **inside the envelope**, the airplane is within weight and CG limits.
+F: faa:10-8
+N: Check both the takeoff condition and the landing condition (less fuel).
+
+Q: Why must you check weight and balance for the **landing** as well as the takeoff?
+A: Burning fuel changes both weight and CG, and the CG can **move out of limits** as fuel burns, depending on where the tanks are.

@@ -1,0 +1,132 @@
+@unit 21
+@title Radio Communications and ATC
+@short Radio and ATC
+@src AIM chapters 4 and 6
+@ref AIM ch. 4; Pilot/Controller Glossary
+@desc Talking on the radio: the phonetic alphabet, numbers and phraseology, calling ATC, readbacks, traffic calls, taxi and takeoff instructions, emergencies and what to do if your radio fails.
+
+Q: Say the **phonetic alphabet** from A to M.
+A: **Alfa, Bravo, Charlie, Delta, Echo, Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike**.
+F: faa:14-41
+R: AIM 4-2-7
+
+Q: Say the **phonetic alphabet** from N to Z.
+A: **November, Oscar, Papa, Quebec, Romeo, Sierra, Tango, Uniform, Victor, Whiskey, X-ray, Yankee, Zulu**.
+F: faa:14-41
+R: AIM 4-2-7
+
+Q: How are the numbers **3, 5 and 9** pronounced on the radio?
+A: **"Tree", "fife" and "niner"**.
+R: AIM 4-2-7
+
+Q: How do you say an altitude of **12,500 feet** and a **heading of 050°** on the radio?
+A: "**One two thousand five hundred**" and "**heading zero five zero**".
+R: AIM 4-2-9, 4-2-10
+
+Q: How do you say **runway 27** on the radio?
+A: "**Runway two seven**", one digit at a time.
+R: AIM ch. 4
+
+Q: What four things go into an **initial call** to ATC?
+A: **Who you are calling, who you are, where you are, and what you want** (plus the ATIS code if there is one).
+N: Example: "Springfield Tower, Skyhawk one two three four five, ten miles south, three thousand five hundred, inbound for landing with information Bravo."
+R: AIM 4-2-3
+
+Q: When may you **shorten your call sign**?
+A: Only **after ATC has shortened it first** (for example, "Skyhawk four five").
+R: AIM 4-2-4
+
+Q: What do **"Roger"** and **"Wilco"** mean?
+A: **Roger**: "I have **received** all of your last transmission" (not yes or no). **Wilco**: "I have received your message, **understand, and will comply**."
+R: Pilot/Controller Glossary
+
+Q: What do **"Affirmative"**, **"Negative"**, **"Say again"** and **"Unable"** mean?
+A: **Affirmative**: yes. **Negative**: no, or permission not granted. **Say again**: repeat your last transmission. **Unable**: I can't comply.
+R: Pilot/Controller Glossary
+
+Q: What does ATC want when it says **"Squawk ident"**?
+A: Press the **IDENT** button on the transponder, which highlights your target on the controller's screen. "Squawk 4521" means set code 4521.
+R: AIM 4-1-20
+
+Q: Does **"radar contact"** mean you're cleared into Class B airspace or that ATC will keep you clear of terrain and clouds?
+A: **No.** It only means ATC **sees you on radar**. You still need a clearance for Class B, and **you** remain responsible for terrain, clouds and other traffic in VFR.
+R: Pilot/Controller Glossary
+
+Q: What does **"resume own navigation"** mean?
+A: ATC has stopped giving you radar vectors: **navigate on your own** again.
+R: Pilot/Controller Glossary
+
+Q: What does **"Radar service terminated, squawk VFR, frequency change approved"** mean?
+A: ATC is **ending flight following**: set **1200** and you may leave the frequency.
+
+Q: ATC says "**Traffic, two o'clock, five miles, eastbound, altitude indicates three thousand five hundred**". Where do you look?
+A: To the **right and slightly ahead**: two o'clock **relative to your ground track**. If you are crabbing for wind, adjust where you look.
+F: faa:14-44
+R: AIM 4-1-15
+
+Q: How do you answer a traffic call?
+A: "**Traffic in sight**" if you see it, or "**Negative contact**" (or "looking") if you don't. Don't say "Roger" alone.
+R: AIM 4-1-15
+
+Q: Which ATC instructions must you **read back**?
+A: All **hold short** instructions must be read back. It's also good practice to read back runway assignments, altitudes, headings, squawk codes and frequencies.
+R: AIM 4-3-18, 4-4-7
+
+Q: Ground control says: "**Taxi to runway three four via Alpha, hold short of runway two seven.**" What do you read back?
+A: "**Runway three four via Alpha, hold short of runway two seven**", followed by your call sign.
+R: AIM 4-3-18
+
+Q: What does **"line up and wait"** mean?
+A: **Taxi onto the runway** and wait in position for takeoff. It is **not** a takeoff clearance.
+R: Pilot/Controller Glossary; AIM ch. 5
+
+Q: What does **"cleared for the option"** allow?
+A: Your choice of a **touch-and-go, low approach, missed approach, stop-and-go or full-stop landing**.
+R: AIM 4-3-22
+
+Q: The tower says "**Cleared for immediate takeoff**". What is expected, and can you decline?
+A: Begin the takeoff **without delay** (taxi onto the runway and go). If you are **not ready**, say "**unable**".
+R: Pilot/Controller Glossary
+
+Q: You're told "**Number two, follow the Cessna on base**". Are you cleared to land?
+A: **No.** Follow the other airplane and wait for "**cleared to land**" (or "cleared for the option").
+
+Q: What are the two levels of emergency, and how do you announce them on the radio?
+A: **Distress** (serious or imminent danger, immediate help needed): "**MAYDAY, MAYDAY, MAYDAY**". **Urgency** (concern for safety, help needed soon but not immediately): "**PAN-PAN, PAN-PAN, PAN-PAN**".
+R: AIM 6-3-1, 6-3-2
+
+Q: What frequency and transponder code should you use in an emergency if you can't reach anyone else?
+A: **121.5 MHz** and transponder code **7700**.
+R: AIM 6-2-2, 6-3-1
+
+Q: What should you say in a distress or urgency call?
+A: As much as time allows: **call sign and type**, **nature of the emergency**, **weather**, **your intentions**, **position and heading**, **altitude**, **fuel remaining in minutes**, **souls on board** and anything else useful.
+R: AIM 6-3-2
+
+Q: Your radio fails and you need to land at a **towered airport**. What do you do?
+A: Squawk **7600**, stay **outside or above** Class D until you know the traffic flow, **join the pattern**, and watch the tower for **light gun signals**.
+R: AIM 4-2-13
+
+Q: How do you **acknowledge** tower light signals with no radio?
+A: **In the air**: by **day**, **rock your wings**; at **night**, **flash the landing or navigation lights**. **On the ground**: by day, **move the ailerons or rudder**; at night, flash the landing or navigation lights.
+R: AIM 4-2-13
+
+Q: What are **UNICOM** and **MULTICOM**?
+A: **UNICOM** is a non-government advisory station at an airport (fuel, wind, airport info), on frequencies like 122.7, 122.8, 122.95, 123.0 or 123.05. **MULTICOM (122.9)** is for self-announcing at airports with no tower, FSS or UNICOM.
+R: AIM 4-1-9, 4-1-11
+
+Q: What is a **CTAF**?
+A: The **common traffic advisory frequency** for an airport without an operating tower: the tower frequency when it's closed, a UNICOM or MULTICOM frequency, or an FSS frequency. It's shown with a circled C on charts.
+R: AIM 4-1-9
+
+Q: How should you make a radio call so it is **clear and short**?
+A: **Listen first** so you don't interrupt, **think** about what you'll say, press the mic button **before** speaking, and speak clearly at a normal pace.
+R: AIM 4-2-2
+
+Q: How do you report your position in the traffic pattern on the CTAF?
+A: Say the **airport name** at the start and end, your **call sign**, **position** and **intentions**. Example: "Smallville traffic, Skyhawk one two three, left downwind runway two seven, full stop, Smallville."
+R: AIM 4-1-9
+
+Q: What time is used on the radio and in flight plans, and how is it written?
+A: **Coordinated Universal Time (UTC, "Zulu")**, on the **24-hour clock**: 2:30 p.m. UTC is "1430Z".
+R: AIM 4-2-12

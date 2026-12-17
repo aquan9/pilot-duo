@@ -1,0 +1,99 @@
+@unit 20
+@title Cross-Country Flight Planning
+@short Cross-country planning
+@src PHAK ch. 16; AIM ch. 5
+@ref PHAK (FAA-H-8083-25C), ch. 16; AIM ch. 5
+@desc Planning a VFR cross-country from start to finish: route and checkpoints, the navigation log, wind and fuel calculations, flight plans, flight following, transponder codes and staying found. Includes worked problems.
+
+Q: List the main steps of planning a **VFR cross-country** flight.
+A: Draw the **route** and pick **checkpoints**; measure **true course and distances**; check **airspace, terrain, TFRs and NOTAMs**; get a **weather briefing** and winds aloft; compute **headings, groundspeeds, times and fuel**; check **weight and balance and performance**; plan **alternates**; file a **flight plan**.
+F: faa:16-26
+
+Q: What makes a good **checkpoint**?
+A: An **easy-to-identify landmark** that can't be confused with others nearby: a town with a distinctive shape, a highway or railroad crossing, a lake, a large tower. Space them a few minutes apart.
+
+Q: What goes on a **navigation log**?
+A: For each leg: **checkpoint, course, wind correction, true/magnetic/compass heading, distance, groundspeed, estimated time, fuel**, and spaces for actual times over each point.
+F: faa:16-26
+
+Q: True course **090°**, true airspeed **100 knots**, wind from **360° at 20 knots**. Estimate the wind correction angle, true heading and groundspeed.
+A: Crab **about 11–12° left** (into the wind): true heading about **079°**. Groundspeed about **98 knots** (a pure crosswind barely changes it).
+N: Quick estimate of the largest correction: crosswind ÷ TAS × 60 = 20 ÷ 100 × 60 = 12°.
+
+Q: True course **180°**, TAS **120 knots**, wind from **180° at 30 knots**. What are the heading and groundspeed?
+A: Heading **180°** (no crosswind) and groundspeed **90 knots** (a direct headwind subtracts fully).
+
+Q: A leg is **135 NM** with a groundspeed of **90 knots**, burning **8 gallons per hour**. How long does it take, and what fuel do you need with the day VFR reserve?
+A: **1.5 hours**, **12 gallons** for the leg, plus **4 gallons** for the 30-minute reserve: at least **16 gallons**, plus fuel for taxi and climb.
+R: 14 CFR 91.151
+
+Q: Why should you include **climb fuel and time** in your plan?
+A: The climb burns **more fuel** at **lower groundspeed** than cruise. Use the POH's **time, fuel and distance to climb** chart, and add fuel for start, taxi and runup.
+F: faa:11-25
+
+Q: How do you use a **cruise performance chart**?
+A: Enter with **pressure altitude, temperature and power setting** to find **true airspeed and fuel flow** for planning.
+F: faa:11-30
+
+Q: You are **3 NM off course** after **30 NM**. How much should you turn to get back on course in another 30 NM?
+A: About **12°** toward the course: **6°** to correct the heading error (3 NM in 30 NM is 6° by the 1-in-60 rule) plus **6°** to converge back to the course over the next 30 NM.
+
+Q: Is a **VFR flight plan** required?
+A: Usually **no**, but it is **strongly recommended**: it starts a search if you don't arrive. It is required in some cases, such as crossing an **ADIZ**.
+R: AIM 5-1-4
+
+Q: How do you **open and close** a VFR flight plan, and when does a search begin?
+A: **Open** it with **Flight Service** after takeoff (it is not opened automatically). **Close** it after landing. If you have not closed it within **30 minutes after your ETA**, search and rescue procedures begin.
+R: AIM 5-1-4, 6-2-7
+
+Q: On a VFR flight plan, what speed do you enter, and how do you enter fuel on board?
+A: **True airspeed** in knots. Fuel on board in **hours and minutes** of endurance.
+R: AIM 5-1-4
+
+Q: What is **VFR flight following**?
+A: **Radar traffic advisories** from ATC for VFR pilots, given **workload permitting**. Ask approach or center, give your position, altitude and destination, and you get a squawk code.
+N: It does not relieve you of seeing and avoiding traffic, and ATC may end it at any time.
+R: AIM 4-1-15
+
+Q: What are the special **transponder codes**?
+A: - **1200**: VFR
+- **7500**: hijack
+- **7600**: lost communications
+- **7700**: emergency
+R: AIM 4-1-20, 6-2-2
+
+Q: How should you avoid accidentally squawking an emergency code while changing the transponder?
+A: Avoid passing through **7500, 7600 and 7700** when changing codes (for example, going from 1200 to 7200 through 7700). Change the digits in an order that skips them.
+R: AIM 4-1-20
+
+Q: What information in the **Chart Supplement** do you check for each airport?
+A: **Runway lengths and surfaces**, **lighting**, **frequencies**, **fuel and services**, **traffic pattern** direction and altitude, **airport remarks** (birds, noise abatement, closed hours) and the **airport diagram** if available.
+F: faa:16-24
+
+Q: What are **FDC NOTAMs**?
+A: NOTAMs issued by the FAA's National Flight Data Center for **regulatory** information: **temporary flight restrictions**, changes to instrument procedures and charts.
+R: AIM 5-1-3
+
+Q: How do you choose a **cruising altitude** for a VFR cross-country?
+A: Follow the **VFR cruising altitude rule** for your magnetic course, then consider **terrain and obstacle clearance** (MEFs), **clouds and visibility**, **winds aloft**, **airspace** along the route, and your airplane's **performance**.
+R: 14 CFR 91.159
+
+Q: Why plan **alternates** and decision points before departure?
+A: So you can divert **early and calmly** if the weather, fuel, a mechanical problem or fatigue becomes an issue. A plan made on the ground is better than one made under pressure.
+
+Q: Your **radio fails** on a VFR cross-country. What do you do?
+A: Squawk **7600**, stay in **VFR conditions**, and land at the **nearest suitable airport**. At a towered airport, enter the pattern and watch for **light gun signals**.
+R: AIM 4-2-13
+
+Q: What should you check about **daylight** when planning a long flight?
+A: The **sunset time** at your destination, because night brings different currency rules, fuel reserves, equipment requirements and your own personal minimums.
+
+Q: Why recompute **weight and balance** for a cross-country?
+A: Full fuel, extra passengers and baggage can put you **over maximum weight or outside CG limits**, and the CG moves as fuel burns.
+R: PHAK ch. 10
+
+Q: What should you do if you are **behind schedule** or burning more fuel than planned?
+A: **Recompute** groundspeed and fuel at the next checkpoint. If your reserve will be smaller than planned, **land and refuel early** rather than stretching it.
+
+Q: How do you use an **electronic flight bag (EFB) or GPS** on a VFR cross-country?
+A: As a great aid for **position, airspace and weather**, but keep **pilotage and dead reckoning skills** sharp, cross-check it against the chart, and have a backup if the device fails.

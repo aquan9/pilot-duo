@@ -1,0 +1,22 @@
+[
+ {"eval":"localStorage.clear(); location.reload(); 1","after":1500},
+ {"eval":"window.__go=function(p,r,max){for(let i=0;i<(max||300);i++){if(p())return i;const m=document.querySelector('#more10');if(m){m.click();continue;}const s=document.querySelector('#showAns');if(s)s.click();const b=document.querySelector('[data-r=\"'+(r||4)+'\"]');if(b)b.click();else return -1;}return -2;};1"},
+ {"shot":"40-decks"},
+ {"eval":"document.querySelector('#goAll').click(); 1","after":500},
+ {"eval":"document.querySelector('#showAns').click(); 1","after":500},
+ {"eval":"document.querySelector('#sMore').click(); 1","after":500},
+ {"shot":"41-study-menu"},
+ {"eval":"document.querySelector('#sheet').click(); 1","after":300},
+ {"eval":"__go(()=>document.querySelector('.done'), 4, 100)","after":600},
+ {"eval":"document.querySelector('#backDecks').click(); 1","after":600},
+ {"shot":"42-decks-done"},
+ {"eval":"location.hash='browse'; 1","after":700},
+ {"shot":"43-browse"},
+ {"eval":"const r=document.querySelector('#main [data-id]'); r && r.click(); !!r","after":600},
+ {"shot":"44-browse-preview"},
+ {"dark":true},
+ {"eval":"document.querySelector('#sheet').click(); location.hash='decks'; 1","after":700},
+ {"shot":"45-decks-done-dark"},
+ {"eval":"location.hash='prefs'; 1","after":700},
+ {"shot":"46-prefs-dark"}
+]

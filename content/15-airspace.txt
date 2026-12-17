@@ -1,0 +1,198 @@
+@unit 15
+@title Airspace
+@short Airspace
+@src PHAK chapter 15
+@ref PHAK (FAA-H-8083-25C), ch. 15; AIM ch. 3; 14 CFR 91.155
+@desc The classes of airspace, what you need to enter each one, VFR weather minimums, speed limits, special use airspace, TFRs and transponder and ADS-B rules.
+
+Q: Which airspace class is highlighted, and what are its limits?
+F: svg:airspace hl=A
+A: **Class A**: from **18,000 feet MSL up to and including FL600**.
+N: All flights in Class A must be **IFR**, with an instrument-rated pilot, an ATC clearance, a Mode C transponder and ADS-B Out. Private pilots without an instrument rating stay below 18,000 ft.
+B: faa:15-1
+R: 14 CFR 71.33, 91.135
+
+Q: Which airspace class is highlighted, and what is its typical shape?
+F: svg:airspace hl=B
+A: **Class B**: from the **surface to about 10,000 ft MSL** around the busiest airports, shaped like an **upside-down wedding cake** with shelves.
+R: AIM 3-2-3
+
+Q: What do you need to fly VFR in **Class B** airspace?
+A: - An **ATC clearance** ("cleared into the Class Bravo airspace")
+- A **private pilot certificate**, or a student pilot with the required **training and endorsement**
+- **Two-way radio**, a **Mode C transponder** and **ADS-B Out**
+R: 14 CFR 91.131; 61.95
+
+Q: What are the VFR weather minimums in **Class B** airspace?
+A: **3 statute miles** visibility and **clear of clouds**.
+R: 14 CFR 91.155
+
+Q: Is "Radar contact" permission to **enter Class B** airspace?
+A: **No.** You must hear the words **"cleared into the Class Bravo airspace"** (or "cleared through"). Without them, stay out.
+R: AIM 3-2-3
+
+Q: What must a **student pilot** have to fly solo in Class B airspace?
+A: Ground and flight training **for that specific Class B airspace**, and a logbook **endorsement within the preceding 90 days**. Some of the busiest Class B airports do not allow student pilot takeoffs and landings at all.
+R: 14 CFR 61.95, 91.131(b)(2)
+
+Q: What is the **Mode C veil**?
+A: The airspace within **30 NM of a Class B primary airport**, from the surface up to **10,000 ft MSL**, where you need a **Mode C transponder and ADS-B Out**.
+R: 14 CFR 91.215, 91.225
+
+Q: Which airspace class is highlighted, and what are its typical dimensions?
+F: svg:airspace hl=C
+A: **Class C**: a **5 NM radius core** from the surface to **4,000 ft above the airport**, and a **10 NM radius shelf** from **1,200 ft** to 4,000 ft above the airport (charted in MSL).
+N: An outer area out to 20 NM offers radar service but is not part of Class C.
+R: AIM 3-2-4
+
+Q: What do you need to enter **Class C** airspace?
+A: **Two-way radio communication established** with ATC before entering, a **Mode C transponder** and **ADS-B Out** (also required above Class C, up to 10,000 ft MSL).
+R: 14 CFR 91.130, 91.215, 91.225
+
+Q: You call approach before entering Class C (or D) airspace. Which replies **establish** two-way communication?
+A: Any reply that **uses your call sign**, such as "N1234X, standby". A reply without your call sign ("Aircraft calling, standby") **does not**, so stay outside.
+N: If ATC says "N1234X, remain outside the Class Charlie airspace", you must stay out.
+R: AIM 3-2-4, 3-2-5
+
+Q: What are the VFR weather minimums in **Class C and Class D** airspace?
+A: **3 statute miles** visibility; **500 ft below, 1,000 ft above and 2,000 ft horizontal** from clouds.
+R: 14 CFR 91.155
+
+Q: Which airspace class is highlighted, and what are its typical limits?
+F: svg:airspace hl=D
+A: **Class D**: around an airport with an operating **control tower**, from the surface to about **2,500 ft above the airport** (charted in MSL), usually about 4 NM in radius.
+N: You need two-way radio communication with the tower before entering.
+R: AIM 3-2-5; 14 CFR 91.129
+
+Q: What happens to **Class D** airspace when the tower closes?
+A: It usually becomes **Class E** (if weather reporting is available) or **Class G**. Check the Chart Supplement for the airport.
+R: AIM 3-2-5
+
+Q: Which airspace class is highlighted?
+F: svg:airspace hl=E
+A: **Class E**: **controlled airspace** that is not A, B, C or D. In most of the country it begins at **700 ft or 1,200 ft AGL**, at the **surface** around some airports, or at **14,500 ft MSL**, and goes up to (not including) 18,000 ft MSL.
+R: AIM 3-2-6
+
+Q: How wide are **Victor airways**, and where do they start?
+A: **4 NM each side** of the centerline, from **1,200 ft AGL** up to but not including **18,000 ft MSL**. They are Class E airspace.
+R: AIM 3-2-6
+
+Q: What are the VFR weather minimums in **Class E below 10,000 ft MSL**?
+A: **3 SM** visibility; **500 ft below, 1,000 ft above, 2,000 ft horizontal** from clouds.
+F: faa:15-8
+R: 14 CFR 91.155
+
+Q: What are the VFR weather minimums in **Class E at or above 10,000 ft MSL**?
+A: **5 SM** visibility; **1,000 ft below, 1,000 ft above, 1 SM horizontal** from clouds.
+F: faa:15-8
+R: 14 CFR 91.155
+
+Q: Which airspace class is highlighted?
+F: svg:airspace hl=G
+A: **Class G**: **uncontrolled airspace**, the airspace not designated A, B, C, D or E. Usually it lies close to the ground, below 700 or 1,200 ft AGL.
+R: AIM 3-3-1
+
+Q: What are the VFR minimums in **Class G, 1,200 ft AGL or below, by day**?
+A: **1 SM** visibility and **clear of clouds**.
+F: faa:15-8
+R: 14 CFR 91.155
+
+Q: What are the VFR minimums in **Class G, 1,200 ft AGL or below, at night**?
+A: **3 SM**; **500 ft below, 1,000 ft above, 2,000 ft horizontal**.
+N: Exception: in a traffic pattern within ½ mile of the runway, 1 SM and clear of clouds.
+R: 14 CFR 91.155
+
+Q: What are the VFR minimums in **Class G above 1,200 ft AGL but below 10,000 ft MSL**?
+A: **Day**: **1 SM**; 500 below, 1,000 above, 2,000 horizontal.
+**Night**: **3 SM**; 500 below, 1,000 above, 2,000 horizontal.
+R: 14 CFR 91.155
+
+Q: What are the VFR minimums in **Class G above 1,200 ft AGL and at or above 10,000 ft MSL**?
+A: **5 SM**; **1,000 ft below, 1,000 ft above, 1 SM horizontal**.
+R: 14 CFR 91.155
+
+Q: What weather do you need to fly VFR in the **surface area** of Class B, C, D or E airspace (without special VFR)?
+A: A **ceiling of at least 1,000 ft** and **ground visibility of at least 3 SM** (or flight visibility of 3 SM if no ground visibility is reported).
+R: 14 CFR 91.155(c), (d)
+
+Q: What is **special VFR**, and what are its minimums?
+A: An **ATC clearance** to fly VFR in a **surface area** of controlled airspace when the weather is below basic VFR: at least **1 SM** visibility and **clear of clouds**.
+R: 14 CFR 91.157
+
+Q: What do you need for **special VFR at night**?
+A: An **instrument rating** and an airplane **equipped for IFR**. (Night means sunset to sunrise here.)
+R: 14 CFR 91.157
+
+Q: What are the **speed limits** for airplanes?
+A: - **250 knots** below 10,000 ft MSL
+- **200 knots** at or below 2,500 ft AGL within 4 NM of the primary airport of Class C or D airspace
+- **200 knots** under a Class B shelf or in a VFR corridor through Class B
+R: 14 CFR 91.117
+
+Q: What is a **prohibited area**?
+A: Airspace where flight is **prohibited** for national security, such as **P-56** over the White House.
+R: AIM 3-4-2
+
+Q: What is a **restricted area**, and may you fly through it?
+A: Airspace with **invisible hazards** like artillery firing or missiles. You may not enter when it is **active** without permission from the **controlling agency**.
+F: faa:15-3
+N: The chart or Chart Supplement lists its times of use and controlling agency.
+R: AIM 3-4-3
+
+Q: What is a **warning area**?
+A: Airspace like a restricted area but over **international waters**, beginning **3 NM** from the U.S. coast, where hazardous activity may occur.
+R: AIM 3-4-4
+
+Q: What is a **MOA**, and can you fly VFR through it?
+A: A **military operations area** that separates military training from IFR traffic. VFR flight is **allowed**, but be very alert and **contact the controlling agency** or flight service for activity.
+F: faa:15-5
+R: AIM 3-4-5
+
+Q: What is an **alert area**?
+A: Airspace with a **high volume of pilot training** or unusual aerial activity. No permission is needed, but all pilots must be extra vigilant.
+F: faa:15-6
+R: AIM 3-4-6
+
+Q: What is a **controlled firing area**?
+A: An area with hazardous activities that are **suspended when an aircraft approaches**, detected by spotters or radar. They are **not charted** because they don't need to be avoided.
+R: AIM 3-4-8
+
+Q: What is a **national security area (NSA)**?
+A: Airspace where pilots are **asked to voluntarily avoid flying**. It can be made temporarily prohibited by NOTAM.
+R: AIM 3-4-8
+
+Q: How are **military training routes** numbered?
+A: **IR** (IFR) or **VR** (VFR) plus a number. **4-digit** routes are flown **at or below 1,500 ft AGL**; **3-digit** routes have segments **above 1,500 ft AGL**.
+F: faa:15-7
+R: AIM 3-5-2
+
+Q: What is a **TFR**, and how do you learn about one?
+A: A **temporary flight restriction** for events such as VIP movements, disasters, wildfires, space launches or stadium events. It is issued by **NOTAM**: check before every flight.
+R: 14 CFR 91.137 to 91.145; AIM 3-5-3
+
+Q: What training do you need to fly VFR near **Washington, DC**?
+A: FAA **special awareness training** to fly VFR within **60 NM of the DCA VOR**. The area includes the DC SFRA and the more restrictive Flight Restricted Zone.
+R: 14 CFR 91.161
+
+Q: What is an **ADIZ**?
+A: An **Air Defense Identification Zone**: airspace where aircraft must be **identified** (flight plan, two-way radio, transponder) before entering the U.S.
+R: AIM 5-6-4
+
+Q: Is participation required in a **TRSA**?
+A: **No.** TRSA radar service is **voluntary for VFR** pilots, though recommended.
+R: AIM 3-5-6
+
+Q: Where is **ADS-B Out** required?
+A: - **Class A, B and C** airspace
+- Within **30 NM** of a Class B primary airport, surface to 10,000 ft MSL
+- **Above** the ceiling and within the lateral limits of Class B or C, up to 10,000 ft MSL
+- **Class E at and above 10,000 ft MSL**, except at and below 2,500 ft AGL
+- Class E over the Gulf of Mexico at and above 3,000 ft MSL within 12 NM of the coast
+R: 14 CFR 91.225
+
+Q: Summarize the entry requirements for Class A, B, C and D.
+A: - **A**: IFR clearance and instrument rating
+- **B**: ATC clearance; private certificate (or endorsed student)
+- **C**: two-way radio communication established
+- **D**: two-way radio communication established
+F: faa:15-9

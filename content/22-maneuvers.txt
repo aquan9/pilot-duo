@@ -1,0 +1,152 @@
+@unit 22
+@title Flight Maneuvers and ACS Standards
+@short Maneuvers
+@src Airplane Flying Handbook and Private Pilot ACS
+@ref Airplane Flying Handbook (FAA-H-8083-3C); Private Pilot Airplane ACS (FAA-S-ACS-6C)
+@desc How to fly the checkride maneuvers and the standards the examiner holds you to: takeoffs and landings, steep turns, slow flight, stalls and spin awareness, ground reference maneuvers, go-arounds and flying by instruments.
+
+Q: What is the **positive exchange of flight controls**?
+A: A three-step handover so it's always clear who is flying: "**You have the flight controls.**" "**I have the flight controls.**" "**You have the flight controls.**"
+R: AFH ch. 1
+
+Q: Why do you make **clearing turns** before practice maneuvers?
+A: To **look for other traffic** around and below you before you start, and to check the area is clear.
+R: AFH; ACS
+
+Q: What is the **minimum altitude** for steep turns, slow flight and stalls on the private checkride?
+A: Fly them **no lower than 1,500 ft AGL**.
+R: Private Pilot ACS (FAA-S-ACS-6C)
+
+Q: What are the ACS standards for **steep turns** (private pilot)?
+A: **45° of bank ±5°**, hold the entry **altitude ±100 ft** and **airspeed ±10 knots**, and roll out on the **entry heading ±10°**.
+N: Enter at or below VA. Add back pressure and some power as you roll in, and hold a little opposite aileron against the overbanking tendency. Start the rollout about half the bank angle (about 20°) before the heading.
+R: Private Pilot ACS, PA.V.A
+
+Q: What is **slow flight**, by the ACS definition?
+A: Flying at an airspeed where any **further increase in angle of attack, load factor, or reduction in power** would cause a **stall warning** (horn, buffet).
+R: Private Pilot ACS, PA.VII.A
+
+Q: What are the ACS standards for **slow flight**?
+A: **Altitude ±100 ft**, **heading ±10°**, **airspeed +10/−0 knots**, and the specified **bank ±10°**, in straight flight, turns, climbs and descents.
+R: Private Pilot ACS, PA.VII.A
+
+Q: What does a **power-off stall** simulate, and how is it set up?
+A: An **approach and landing**: reduce power, set the **landing configuration** at approach speed, then raise the nose smoothly to increase angle of attack until the airplane **stalls**, and recover.
+R: AFH ch. 5
+
+Q: What does a **power-on stall** simulate, and how is it set up?
+A: A **takeoff or departure climb**: slow to liftoff speed in the takeoff configuration, set **at least 65% power** (or as recommended), and raise the nose to a high pitch until the airplane **stalls**, then recover.
+R: AFH ch. 5; ACS PA.VII.C
+
+Q: What are the ACS standards for **power-off and power-on stalls**?
+A: Hold **heading ±10°** in straight flight, or a bank of **no more than 20°, ±10°** in turning flight; acknowledge the cues of the impending stall, then **recover promptly after a full stall**.
+R: Private Pilot ACS, PA.VII.B and C
+
+Q: What are the steps of **stall recovery**?
+A: 1. Disconnect the autopilot (if engaged)
+2. **Reduce the angle of attack**: pitch nose-down until the stall warning stops
+3. **Level the wings**
+4. **Add power** as needed
+5. Return to the desired flight path
+N: The key is reducing angle of attack first. Adding power or leveling the wings won't break a stall.
+R: AFH ch. 5
+
+Q: What is a **spin**?
+A: An aggravated stall that results in **autorotation**: the airplane descends in a corkscrew path. It needs **both a stall and yaw** (uncoordinated flight).
+N: Most spins start from a stall with too much rudder, as in a skidding turn from base to final.
+R: AFH ch. 5
+
+Q: What is the general **spin recovery** procedure (PARE)?
+A: **P**ower to idle, **A**ilerons neutral, **R**udder full opposite the rotation, **E**levator forward briskly to break the stall. When rotation stops, neutralize the rudder and recover smoothly from the dive. Always follow the POH.
+R: AFH ch. 5
+
+Q: How do you fly a **normal takeoff**?
+A: Line up on the centerline, apply **full power** smoothly, use **right rudder** to stay straight, **rotate at VR**, and climb at **VY**.
+R: AFH ch. 6
+
+Q: How do you fly a **short-field takeoff**?
+A: Use **every bit of runway**, set flaps as the POH says, hold the brakes and apply **full power**, release, rotate at the recommended speed and climb at **VX** until clear of the **obstacle**, then accelerate to **VY**.
+R: AFH ch. 6
+
+Q: How do you fly a **soft-field takeoff**?
+A: Keep **moving** (don't stop on soft ground), hold **full back elevator** to lift the nosewheel early, **lift off at the lowest possible speed**, then **stay in ground effect** to accelerate to VX or VY before climbing.
+R: AFH ch. 6
+
+Q: What are the ACS touchdown standards for **normal** and **short-field** landings?
+A: **Normal** landing: touch down **within 400 ft beyond (or on) the specified point**. **Short-field** landing: **within 200 ft beyond (or on) the point**. Both at a proper pitch attitude with no side drift, aligned with the centerline.
+R: Private Pilot ACS, PA.IV.B and F
+
+Q: How do you fly a **short-field landing**?
+A: A stabilized approach at the **recommended approach speed** (often about 1.3 VS0) with full flaps, a steeper descent over the obstacle, **minimal float**, touch down at the point, then **brake firmly** (and retract flaps if the POH says so).
+R: AFH ch. 9
+
+Q: How do you fly a **soft-field landing**?
+A: Touch down at the **slowest possible speed** with the **nosewheel held off**, sometimes using a little **power** to cushion the touchdown, then keep the nosewheel light and **keep moving** on the soft surface.
+R: AFH ch. 9
+
+Q: How do you land in a **crosswind** with the **wing-low (sideslip) method**?
+A: Lower the **upwind wing** with aileron and hold **opposite rudder** to keep the nose **aligned with the runway**. Touch down on the **upwind main wheel first**, then keep adding aileron into the wind as you slow.
+R: AFH ch. 9
+
+Q: How do you handle a **crosswind on takeoff**?
+A: Start with **full aileron into the wind**, then **reduce it** as speed builds, keep straight with **rudder**, and lift off cleanly. After liftoff, crab into the wind to track the centerline.
+R: AFH ch. 6
+
+Q: What is a **forward slip** for, and how do you do it?
+A: To **lose altitude quickly without gaining airspeed**. Lower one wing with aileron and apply **opposite rudder** so the nose points away from the low wing, keeping the airplane on the approach path.
+N: The ACS standard for a forward slip to landing: touch down within 400 ft beyond the point. Some POHs restrict slips with flaps extended.
+R: AFH ch. 9; ACS PA.IV.M
+
+Q: What is a **stabilized approach**?
+A: On final, the airplane is in the **landing configuration**, on a **constant glidepath** and **airspeed**, with a steady rate of descent and only small corrections. If it isn't stable by a set height, **go around**.
+R: AFH ch. 9
+
+Q: How do you fly a **go-around**?
+A: **Full power** (carb heat off), **pitch up** to stop the descent and climb, **retract flaps in steps** (first to an intermediate setting), climb at VX or VY, and move slightly to the side to keep any traffic in sight.
+N: Decide early. A go-around is always a good option.
+R: AFH ch. 9
+
+Q: What is a **rectangular course**, and what does it teach?
+A: Flying a rectangle around a field (like a traffic pattern) at a constant distance, using **crab angles on the legs** and **varying bank in the turns** to correct for wind.
+N: The steepest bank is where groundspeed is highest, turning from the downwind leg.
+R: AFH ch. 7
+
+Q: During **turns around a point**, where is the bank **steepest** and where **shallowest**?
+A: **Steepest** when flying **directly downwind** (highest groundspeed); **shallowest** when flying **directly upwind** (lowest groundspeed).
+R: AFH ch. 7
+
+Q: What are the ACS standards for **ground reference maneuvers**?
+A: Hold **altitude ±100 ft** and **airspeed ±10 knots**, typically flown at **600 to 1,000 ft AGL**, while correcting for wind to keep the ground track.
+R: Private Pilot ACS, PA.V.B; AFH ch. 7
+
+Q: What does an **S-turn** across a road teach?
+A: How to fly **equal half-circles** on each side of a straight reference line while correcting for wind: steepest bank when headed downwind, shallowest when headed upwind, wings level crossing the line.
+R: AFH ch. 7
+
+Q: You lose power in flight. What are the first actions? (ABC)
+A: **A**irspeed: pitch for **best glide** and trim. **B**est field: pick a landing site within gliding distance. **C**hecklist: try to restart (fuel selector, mixture, carb heat, magnetos, primer, fuel pump). Then declare an emergency and prepare to land.
+R: AFH ch. 18
+
+Q: How do you fly an **emergency descent**?
+A: Power to **idle**, roll into **30° to 45° of bank** to keep a positive load factor and look for traffic, and set the configuration and airspeed the **POH** recommends (often gear and flaps extended, below VFE/VLE).
+R: AFH ch. 18; ACS PA.IX.A
+
+Q: What are the ACS standards for **basic instrument maneuvers** (straight-and-level, climbs, descents, turns)?
+A: **Altitude ±200 ft**, **heading ±20°**, **airspeed ±10 knots**.
+R: Private Pilot ACS, PA.VIII
+
+Q: How do you recover from a **nose-high unusual attitude** by instruments?
+A: **Add power**, **lower the nose** to the horizon, and **level the wings**, in that general order, to avoid a stall.
+R: AFH ch. 4; Instrument Flying Handbook
+
+Q: How do you recover from a **nose-low unusual attitude** (diving spiral) by instruments?
+A: **Reduce power**, **level the wings**, then **raise the nose** smoothly to level flight. Leveling the wings first keeps you from tightening the spiral.
+R: AFH ch. 4; Instrument Flying Handbook
+
+Q: You inadvertently fly into clouds. How do you make a **180° turn** back to VFR?
+A: Focus on the **instruments** (attitude indicator first), make a **standard-rate turn** (about **1 minute** for 180°) at a constant altitude, and ask ATC for help.
+R: AFH ch. 4
+
+Q: What do you check during the **engine runup**?
+A: **Magnetos** (RPM drop and difference within POH limits), **carburetor heat** (RPM drops), **engine instruments** in the green, **suction**, **ammeter**, and flight controls free and correct, per the checklist.
+R: AFH ch. 2; POH

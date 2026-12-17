@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:B612;src:url(../docs/fonts/b612-700.woff2) format('woff2');font-weight:700}
+@font-face{font-family:B612;src:url(../docs/fonts/b612-400.woff2) format('woff2');font-weight:400}
+body{margin:0;background:#fff;font:12px B612,sans-serif;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:6px;width:1800px}
+div{border:1px solid #ccc;padding:4px}svg{width:100%;height:auto;display:block}
+</style></head><body><script src="../docs/js/figs.js"></script><script>
+const specs = (location.hash.slice(1) ? decodeURIComponent(location.hash.slice(1)) : '').split(';').filter(Boolean);
+for (const s of specs) { const d = document.createElement('div'); d.innerHTML = Figs.render(s) + '<b>' + s + '</b>'; document.body.appendChild(d); }
+</script></body></html>

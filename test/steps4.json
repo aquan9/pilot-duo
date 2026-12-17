@@ -1,0 +1,9 @@
+[
+ {"eval":"location.hash='prefs'; location.reload(); 1","after":1500},
+ {"eval":"const d=document.querySelector('#main details'); d.open=true; d.scrollIntoView(); 1","after":500},
+ {"shot":"50-prefs-sched"},
+ {"eval":"location.hash='browse'; 1","after":700},
+ {"eval":"document.querySelector('#main [data-id]').click(); 1","after":500},
+ {"eval":"const b=[...document.querySelectorAll('#sheet button')].find(x=>/Card info/.test(x.textContent)); b && b.click(); !!b","after":500},
+ {"shot":"51-card-info"}
+]

@@ -1,0 +1,175 @@
+@unit 19
+@title Regulations: Operating Rules
+@short Regs: operating rules
+@src 14 CFR Part 91 and NTSB Part 830
+@ref 14 CFR Part 91
+@desc The Part 91 rules you use on every flight: PIC authority, preflight action, right-of-way, minimum altitudes, fuel, cruising altitudes, required equipment, lights, oxygen, alcohol, aerobatics and parachutes, plus accident reporting under NTSB Part 830.
+
+Q: Who is **directly responsible** for, and the final authority on, the operation of an aircraft?
+A: The **pilot in command**.
+R: 14 CFR 91.3(a)
+
+Q: In an **emergency**, what may the PIC do, and what may the FAA ask for afterward?
+A: The PIC may **deviate from any rule** as needed to meet the emergency. If asked, the PIC must send the FAA a **written report** of the deviation.
+R: 14 CFR 91.3(b), (c)
+
+Q: What does **14 CFR 91.103 (preflight action)** require for every flight?
+A: Become familiar with **all available information** concerning the flight, including **runway lengths** at airports of intended use and **takeoff and landing distance** data.
+For flights **not in the vicinity of an airport** (and all IFR flights), also: **weather reports and forecasts, fuel requirements, alternatives** if the flight can't be completed, and **known traffic delays**.
+N: Memory aid: NWKRAFT (NOTAMs, Weather, Known delays, Runway lengths, Alternatives, Fuel, Takeoff and landing distances).
+R: 14 CFR 91.103
+
+Q: When must crewmembers keep their **seat belts** fastened, and when their **shoulder harnesses**?
+A: **Seat belts**: at their stations **during the whole flight** (unless absent for duties). **Shoulder harnesses**: during **takeoff and landing**.
+R: 14 CFR 91.105
+
+Q: What must the PIC make sure **passengers** know about seat belts?
+A: That each person is **briefed on how to fasten and unfasten** the seat belt and shoulder harness, and is **told to fasten** them for **taxi, takeoff and landing**.
+N: A child under 2 may be held in an adult's lap.
+R: 14 CFR 91.107
+
+Q: May you fly in **formation** with another aircraft?
+A: Only **by arrangement with the PIC of each aircraft**, and **never** in formation flight **carrying passengers for hire**.
+R: 14 CFR 91.111
+
+Q: Which aircraft has the **right-of-way** over all others?
+A: An aircraft **in distress**.
+R: 14 CFR 91.113(c)
+
+Q: Two aircraft of the same category are **converging** at about the same altitude. Who has the right-of-way?
+A: The aircraft **on the right**.
+R: 14 CFR 91.113(d)
+
+Q: Rank these by **right-of-way** when converging: airplane, balloon, glider, airship.
+A: **Balloon**, then **glider**, then **airship**, then **airplane** (and rotorcraft). The less maneuverable aircraft has the right-of-way.
+N: An aircraft towing or refueling another aircraft has the right-of-way over all other engine-driven aircraft.
+R: 14 CFR 91.113(d)
+
+Q: Two aircraft are approaching **head-on**. What does each do?
+A: **Each alters course to the right**.
+R: 14 CFR 91.113(e)
+
+Q: You are **overtaking** another aircraft. Who has the right-of-way, and how do you pass?
+A: The aircraft **being overtaken** has the right-of-way. The overtaking aircraft passes **well clear on the right**.
+R: 14 CFR 91.113(f)
+
+Q: Two aircraft are **approaching to land**. Who has the right-of-way?
+A: The **lower** aircraft, but it may not use this rule to **cut in front of** another on final or to overtake it. Aircraft landing or on final have the right-of-way over aircraft in flight or on the surface.
+R: 14 CFR 91.113(g)
+
+Q: What is the **minimum safe altitude** over a **congested area** (city, town, open-air assembly of people)?
+A: **1,000 ft above the highest obstacle** within a horizontal radius of **2,000 ft** of the aircraft.
+R: 14 CFR 91.119(b)
+
+Q: What is the minimum safe altitude over **other than congested areas**?
+A: **500 ft above the surface**. Over open water or sparsely populated areas, no closer than **500 ft to any person, vessel, vehicle or structure**.
+R: 14 CFR 91.119(c)
+
+Q: What minimum altitude applies **everywhere**, except for takeoff and landing?
+A: An altitude that allows an **emergency landing without undue hazard** to people or property on the surface if a power unit fails.
+R: 14 CFR 91.119(a)
+
+Q: When may you **deviate from an ATC clearance**?
+A: Only when you get an **amended clearance**, in an **emergency**, or to follow a **TCAS resolution advisory**. If a clearance would make you break a rule (such as flying into a cloud while VFR), tell ATC and ask for a new one. If ATC gave you priority in an emergency, they may ask for a report within **48 hours**.
+R: 14 CFR 91.123
+
+Q: What is the **VFR fuel reserve** required by day and by night?
+A: Enough fuel to fly to the first point of intended landing and then, at normal cruise, for **30 minutes by day** or **45 minutes at night**.
+R: 14 CFR 91.151
+
+Q: What are the **VFR cruising altitudes** above 3,000 ft AGL?
+A: Based on **magnetic course**:
+- **0° to 179°**: **odd thousands + 500 ft** (3,500, 5,500, 7,500…)
+- **180° to 359°**: **even thousands + 500 ft** (4,500, 6,500, 8,500…)
+N: Memory aid: "east is odd, west is even". It applies above 3,000 ft AGL and below 18,000 ft MSL.
+R: 14 CFR 91.159
+
+Q: Your magnetic course is **095°**. Which VFR cruising altitudes may you use above 3,000 ft AGL?
+A: **Odd thousands + 500**: 3,500, 5,500, 7,500, 9,500 ft and so on.
+R: 14 CFR 91.159
+
+Q: Your magnetic course is **265°**. Which VFR cruising altitudes may you use above 3,000 ft AGL?
+A: **Even thousands + 500**: 4,500, 6,500, 8,500 ft and so on.
+R: 14 CFR 91.159
+
+Q: What instruments and equipment are required for **VFR day** flight? (TOMATO FLAMES)
+A: **T**achometer for each engine, **O**il pressure gauge, **M**anifold pressure gauge (for each altitude engine), **A**ltimeter, **T**emperature gauge (liquid-cooled engines), **O**il temperature gauge (air-cooled engines), **F**uel gauge for each tank, **L**anding gear position indicator (retractable), **A**irspeed indicator, **M**agnetic compass, **E**LT (if required), **S**eat belts (and shoulder harnesses where required). Plus **anticollision lights** for airplanes certificated after March 11, 1996.
+R: 14 CFR 91.205(b)
+
+Q: What equipment is added for **VFR night**? (FLAPS)
+A: **F**uses (a spare set, if fuses are used), **L**anding light (if flying for hire), **A**nticollision lights, **P**osition lights, and an adequate **S**ource of electrical power.
+R: 14 CFR 91.205(c)
+
+Q: When must **position lights** be on, and what about **anticollision lights**?
+A: **Position lights**: from **sunset to sunrise**. **Anticollision lights**: during **all operations**, unless the PIC turns them off for safety (for example, in clouds).
+R: 14 CFR 91.209
+
+Q: When is **supplemental oxygen** required in an unpressurized airplane?
+A: - Above **12,500 ft** up to **14,000 ft MSL**: the **required crew** must use it for any time over **30 minutes**
+- Above **14,000 ft**: the required crew must use it **the whole time**
+- Above **15,000 ft**: **every occupant** must be **provided** oxygen
+R: 14 CFR 91.211
+
+Q: When is an **ELT** not required?
+A: Exceptions include **training flights within 50 NM** of the airport, **ferry flights** for installing or repairing an ELT, and certain other operations listed in 91.207. Otherwise most U.S. civil airplanes must carry one.
+R: 14 CFR 91.207
+
+Q: When may you **test an ELT**?
+A: During the **first 5 minutes after the hour**, for no more than **three sweeps**.
+R: AIM 6-2-4
+
+Q: What are the **alcohol and drug** rules in 14 CFR 91.17?
+A: No acting as a crewmember within **8 hours** after drinking, while **under the influence**, with a **blood alcohol of 0.04%** or more, or while using any **drug that affects your faculties** contrary to safety. Except in an emergency, don't carry a passenger who appears to be **intoxicated** or under the influence of drugs (a medical patient under proper care is allowed).
+R: 14 CFR 91.17
+
+Q: May you **drop an object** from an aircraft in flight?
+A: **Yes**, if you take **reasonable precautions** to avoid injury or damage to people or property on the surface.
+R: 14 CFR 91.15
+
+Q: Where is **aerobatic flight** prohibited?
+A: Over a **congested area** or an open-air **assembly of people**; within the lateral limits of **Class B, C, D or E surface areas** designated for an airport; within **4 NM of a Victor airway** centerline; **below 1,500 ft AGL**; or with flight visibility below **3 SM**.
+R: 14 CFR 91.303
+
+Q: When must each occupant wear an approved **parachute**?
+A: When carrying anyone other than crew in a maneuver that exceeds **60° of bank** or **30° nose-up or nose-down**, except during flight tests for a certificate or rating, or spin and other training given by an instructor.
+R: 14 CFR 91.307
+
+Q: Which **NTSB** part covers accident reporting, and what must you report **immediately**?
+A: **49 CFR Part 830.** Immediately notify the NTSB of any **accident** (death, serious injury or substantial damage) and certain **serious incidents**, such as a **flight control system failure**, a crewmember unable to perform duties, an **in-flight fire**, a **midair collision**, or an **overdue aircraft** believed to be in an accident.
+R: 49 CFR 830.5
+
+Q: When must the written NTSB **accident report** (Form 6120.1) be filed?
+A: Within **10 days** after an accident, or after **7 days** if an overdue aircraft is still missing. An **incident** report is filed only if the NTSB **asks** for one.
+R: 49 CFR 830.15
+
+Q: Under NTSB Part 830, what counts as **substantial damage**?
+A: Damage that **adversely affects structural strength, performance or flight characteristics** and would normally need major repair. **Not**: engine failure confined to the engine, bent fairings, small dents or punctures, or damage to tires, brakes, wingtips or propeller blades.
+R: 49 CFR 830.2
+
+Q: When may **aircraft wreckage** be moved before the NTSB takes custody?
+A: Only to **remove people**, to **protect the wreckage** from further damage, or to **protect the public** from injury.
+R: 49 CFR 830.10
+
+Q: What is the **NASA Aviation Safety Reporting System (ASRS)**, and why file a report?
+A: A confidential program for reporting safety problems. Filing within **10 days** of an inadvertent violation can protect you from a **civil penalty or certificate suspension** (though the FAA can still find a violation).
+R: AC 00-46; 14 CFR 91.25
+
+Q: Define **VS0, VS1, VFE, VNO, VNE**.
+A: - **VS0**: stall speed in the **landing configuration**
+- **VS1**: stall speed in a **specified configuration** (usually clean)
+- **VFE**: maximum **flap extended** speed
+- **VNO**: maximum **structural cruising** speed
+- **VNE**: **never-exceed** speed
+R: 14 CFR Part 1
+
+Q: Define **VA, VX, VY, VLO and VLE**.
+A: - **VA**: design **maneuvering** speed
+- **VX**: best **angle** of climb speed
+- **VY**: best **rate** of climb speed
+- **VLO**: maximum landing gear **operating** speed
+- **VLE**: maximum landing gear **extended** speed
+R: 14 CFR Part 1
+
+Q: What does **flight time** mean for logging?
+A: Time from when the aircraft **first moves under its own power for the purpose of flight** until it **comes to rest after landing**.
+R: 14 CFR Part 1

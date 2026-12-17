@@ -1,0 +1,130 @@
+@unit 9
+@title Flight Manuals and Other Documents
+@short Manuals and documents
+@src PHAK chapter 9
+@ref PHAK (FAA-H-8083-25C), ch. 9
+@desc The pilot's operating handbook, required aircraft documents, inspections, airworthiness directives, preventive maintenance and flying with inoperative equipment.
+
+Q: What is the difference between an **AFM** and a **POH**?
+A: The **Airplane Flight Manual (AFM)** is the **FAA-approved** document for a specific airplane. A **Pilot's Operating Handbook (POH)** is the manufacturer's document; when it contains the FAA-approved material, it can serve as the AFM.
+
+Q: Name the standard sections of a **POH** in order.
+A: 1 General, 2 **Limitations**, 3 **Emergency procedures**, 4 **Normal procedures**, 5 **Performance**, 6 **Weight and balance / equipment list**, 7 Systems description, 8 Handling, service and maintenance, 9 **Supplements** (10 Safety tips, optional).
+
+Q: What is in the POH **Limitations** section?
+A: FAA-approved limits: **airspeed limits, powerplant limits, weight and loading distribution, flight limits** (approved maneuvers, load factors) and **placards**.
+F: faa:9-5
+
+Q: How are **engine instruments** color-coded?
+A: **Green arc**: normal operating range. **Yellow arc**: caution range. **Red line**: maximum (or minimum) limit.
+F: faa:9-3
+
+Q: What is in the POH **Supplements** section?
+A: Information for **optional equipment** installed in that particular airplane, such as a GPS or autopilot, and its limits and procedures.
+
+Q: Which documents must be **on board** an airplane? (Memory aid: ARROW)
+A: - **A**irworthiness certificate
+- **R**egistration certificate
+- **R**adio station license (only for **international** flights)
+- **O**perating limitations (AFM/POH, placards, markings)
+- **W**eight and balance data
+R: 14 CFR 91.9, 91.203; PHAK ch. 9
+
+Q: Where must the **airworthiness certificate** be displayed?
+A: At the **cabin or cockpit entrance**, where it is **legible to passengers or crew**.
+F: faa:9-9
+R: 14 CFR 91.203
+
+Q: How long does a **standard airworthiness certificate** remain valid?
+A: As long as the airplane is **maintained and inspected** as the regulations require and is not altered beyond its type design. It transfers with the airplane when it is sold.
+F: faa:9-9
+
+Q: How long is an **aircraft registration certificate** valid?
+A: **7 years**. It also ends if the airplane is sold, so a new owner must register it again.
+F: faa:9-8
+N: The FAA extended registrations from 3 to 7 years in January 2023.
+R: 14 CFR 47.40
+
+Q: What is a **special airworthiness certificate**?
+A: An airworthiness certificate for aircraft outside the standard categories, such as **experimental, light-sport, restricted, primary or special flight permits**.
+F: faa:9-10
+
+Q: What is a **special flight permit** ("ferry permit")?
+A: Permission to fly an aircraft that **does not currently meet airworthiness requirements but is capable of safe flight**, for example to a base where repairs or an inspection can be done.
+R: 14 CFR 21.197
+
+Q: Who is primarily responsible for keeping an aircraft in an **airworthy condition**, including complying with ADs?
+A: The **owner or operator**.
+R: 14 CFR 91.403
+
+Q: Who decides whether an aircraft is in condition for **safe flight**?
+A: The **pilot in command**, who must end the flight when an unairworthy mechanical, electrical or structural condition occurs.
+R: 14 CFR 91.7
+
+Q: How often is an **annual inspection** required, and who can do it?
+A: Within the preceding **12 calendar months**, by an **A&P mechanic with Inspection Authorization (IA)** or an appropriately rated repair station.
+R: 14 CFR 91.409
+
+Q: When is a **100-hour inspection** required?
+A: When the aircraft **carries any person for hire** or is **provided by the instructor for flight instruction for hire**: every **100 hours of time in service**.
+N: An annual inspection also counts as a 100-hour inspection.
+R: 14 CFR 91.409(b)
+
+Q: Can the **100-hour** limit be exceeded?
+A: By **up to 10 hours**, only to fly to a place where the inspection can be done. The extra time is **subtracted** from the next 100 hours.
+R: 14 CFR 91.409(b)
+
+Q: How often must the **ELT** be inspected, and when must its battery be replaced?
+A: Inspected within the preceding **12 calendar months**. Batteries are replaced after **1 cumulative hour of use** or when **50% of their useful life** has expired.
+R: 14 CFR 91.207
+
+Q: How often must the **transponder** be tested and inspected?
+A: Within the preceding **24 calendar months**, to use it in airspace where a transponder is required.
+R: 14 CFR 91.413
+
+Q: What inspection must be current for the **altimeter and static system**, and for what kind of flight?
+A: A test within the preceding **24 calendar months**, required for **IFR** flight in controlled airspace.
+R: 14 CFR 91.411
+
+Q: What is an **Airworthiness Directive (AD)**?
+A: A **mandatory** FAA notice requiring action to correct an unsafe condition in an aircraft, engine, propeller or appliance. It can be a one-time or a recurring action.
+N: Compliance must be recorded in the maintenance records. Flying with an AD not complied with makes the aircraft unairworthy.
+R: 14 CFR Part 39
+
+Q: Who may perform **preventive maintenance**, and what must they do afterward?
+A: A certificated pilot (**private or higher**) may perform the preventive maintenance listed in **14 CFR 43 Appendix A** on an aircraft they own or operate (not used in air carrier service). They must make an **entry in the maintenance records**.
+N: Examples: changing oil, replacing tires, servicing landing gear struts, replacing safety belts, replenishing hydraulic fluid.
+R: 14 CFR 43.3(g), 43.9, Part 43 App. A
+
+Q: What must a preventive maintenance **record entry** include?
+A: A **description of the work**, the **date**, the **name, signature, certificate number and kind of certificate** of the person who did it.
+R: 14 CFR 43.9
+
+Q: What form documents a **major repair or major alteration**?
+A: **FAA Form 337**.
+
+Q: Without an MEL, when may you fly with **inoperative equipment**? (14 CFR 91.213(d))
+A: Only if the equipment is **not required** by:
+- the airplane's **VFR-day type certification** or equipment list
+- **14 CFR 91.205** or another rule for the kind of flight
+- the **kinds of operations equipment list** in the AFM
+- an **AD**
+And it must be **removed or deactivated and placarded "Inoperative"**, and a pilot or mechanic must decide it is **not a hazard**.
+R: 14 CFR 91.213(d)
+
+Q: What is a **Minimum Equipment List (MEL)**?
+A: An FAA-approved list for a specific aircraft showing which equipment may be inoperative for flight and under what conditions. Part 91 operators need a **letter of authorization** to use one.
+R: 14 CFR 91.213
+
+Q: What do the **maintenance records** have to show?
+A: Records of maintenance and inspections, plus **total time in service**, status of **life-limited parts**, time since **overhaul**, current **AD status** and **major alterations** (Form 337).
+R: 14 CFR 91.417
+
+Q: Where in the POH do you look for the **stall speed** at different bank angles and flap settings?
+A: The **Performance** section, in the stall speed chart.
+F: faa:9-6
+N: Stall speed rises with bank angle (load factor) and is highest with flaps up.
+
+Q: Which documents prove an airplane's **inspections** are current?
+A: The airplane's **maintenance records (logbooks)**: airframe, engine and propeller logbooks with signed entries.
+R: 14 CFR 91.417

@@ -1,0 +1,756 @@
+/* Private Pilot flashcards: app shell, storage, sync and views. */
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const MIN = 60000;
+
+  /* ---------------- content ---------------- */
+  const DATA = window.PPF_DATA || { units: [], version: '0' };
+  const UNITS = DATA.units;
+  const CARDS = [];
+  const BYID = new Map();
+  UNITS.forEach((u, ui) => u.cards.forEach((c, ci) => { c.u = u; c.ord = ui * 10000 + ci; CARDS.push(c); BYID.set(c.id, c); }));
+
+  /* ---------------- icons ---------------- */
+  const I = {
+    x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    more: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>',
+    undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
+    plane: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6c.9 0 1.5.8 1.5 1.8v5.4l8 4.9v2.2l-8-2.4v5.1l2.3 1.7v1.6L12 21.1l-3.8 1.1v-1.6l2.3-1.7v-5.1l-8 2.4v-2.2l8-4.9V3.4c0-1 .6-1.8 1.5-1.8z"/></svg>',
+    play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
+    zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+    bury: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h18M6 16h12M9 20h6M12 3v6M9 6l3 3 3-3"/></svg>',
+    pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>',
+    info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
+  };
+
+  /* ---------------- local storage ---------------- */
+  const LS = 'ppf1.';
+  const lsGet = k => { try { return JSON.parse(localStorage.getItem(LS + k) || 'null'); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(LS + k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+  const store = { cards: lsGet('cards') || {}, days: lsGet('days') || {}, prefs: lsGet('prefs') || {} };
+  const P = () => Object.assign({}, Sched.DEFAULTS, store.prefs);
+  let saveT = 0;
+  function saveLocal() {
+    clearTimeout(saveT);
+    saveT = setTimeout(() => { lsSet('cards', store.cards); lsSet('days', store.days); lsSet('prefs', store.prefs); }, 120);
+  }
+  addEventListener('pagehide', () => { lsSet('cards', store.cards); lsSet('days', store.days); lsSet('prefs', store.prefs); Remote.flushNow(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { lsSet('cards', store.cards); lsSet('days', store.days); Remote.flushNow(); } else refresh(); });
+
+  const today = (now = Date.now()) => Sched.dayNum(now, P().rollover);
+  const todayKey = (now = Date.now()) => Sched.dayKey(today(now));
+  const dayStats = (key = todayKey()) => store.days[key] || { n: 0, r: 0, l: 0, a: 0, ok: 0, t: 0, c: 0 };
+  const unitOff = id => !!(store.prefs.off && store.prefs.off[id]);
+  function extraNew() { const e = store.prefs.extraNew; return e && e.day === todayKey() ? e.n : 0; }
+
+  /* ---------------- sync with the Claude account (artifact db) ---------------- */
+  const Remote = {
+    db: null, base: '', live: false, exists: new Set(), remoteMod: {}, pend: {}, busy: {}, timer: 0, status: 'local',
+    async init() {
+      const C = window.claude;
+      if (!C || typeof C.use !== 'function') return;
+      let db = null, user = null;
+      try { [db, user] = await Promise.all([C.use('db'), C.use('user')]); } catch (e) { return; }
+      if (!db || !user) return;
+      let uid = null;
+      try { uid = await user.id(); } catch (e) { uid = null; }
+      if (!uid) return;
+      this.db = db; this.base = 'data/users/' + uid;
+      this.setStatus('syncing');
+      const loadTimer = setTimeout(() => { if (!this.live) this.setStatus('waiting'); }, 10000);
+      try {
+        db.collection(this.base).onSnapshot(snap => {
+          const changed = this.merge(snap);
+          if (!snap.metadata.fromCache && !this.live) {
+            this.live = true; clearTimeout(loadTimer);
+            this.pushNewer();
+            this.setStatus('synced');
+          }
+          if (changed) { saveLocal(); refresh(); }
+        }, err => { clearTimeout(loadTimer); this.setStatus('local'); });
+      } catch (e) { this.setStatus('local'); }
+    },
+    merge(snap) {
+      let changed = false;
+      for (const doc of snap.docs) {
+        const data = doc.data() || {};
+        this.exists.add(doc.id);
+        if (/^u\d+$/.test(doc.id) && data.cards) {
+          for (const [id, st] of Object.entries(data.cards)) {
+            if (!BYID.has(id) || !st) continue;
+            this.remoteMod[id] = st.mod || 0;
+            const loc = store.cards[id];
+            if (!loc || (st.mod || 0) > (loc.mod || 0)) { store.cards[id] = Object.assign({}, st); changed = true; }
+          }
+        } else if (doc.id === 'days' && data.d) {
+          for (const [k, v] of Object.entries(data.d)) {
+            const loc = store.days[k];
+            if (v && (!loc || (v.c || 0) > (loc.c || 0))) { store.days[k] = Object.assign({}, v); changed = true; }
+          }
+        } else if (doc.id === 'prefs' && data.p && (data.mod || 0) > (store.prefs._mod || 0)) {
+          store.prefs = Object.assign({}, data.p, { _mod: data.mod }); changed = true;
+        }
+      }
+      return changed;
+    },
+    pushNewer() {
+      for (const [id, st] of Object.entries(store.cards)) {
+        const c = BYID.get(id);
+        if (c && (st.mod || 0) > (this.remoteMod[id] || 0)) this.queueCard(c, st, true);
+      }
+      const days = {};
+      for (const [k, v] of Object.entries(store.days)) days[k] = v;
+      if (Object.keys(days).length) (this.pend.days = this.pend.days || {}, Object.assign(this.pend.days, days));
+      if (store.prefs._mod) this.pend.prefs = true;
+      this.kick(400);
+    },
+    queueCard(c, st, quiet) { const k = c.u.id; (this.pend[k] = this.pend[k] || {})[c.id] = Object.assign({}, st); if (!quiet) this.kick(); },
+    queueDay(key, d) { (this.pend.days = this.pend.days || {})[key] = Object.assign({}, d); this.kick(); },
+    queuePrefs() { this.pend.prefs = true; this.kick(); },
+    kick(ms) { clearTimeout(this.timer); this.timer = setTimeout(() => this.flushNow(), ms || 1500); },
+    flushNow() { if (!this.db || !this.live) return; for (const k of Object.keys(this.pend)) this.write(k); },
+    async write(docId) {
+      if (this.busy[docId] || !this.pend[docId]) return;
+      const batch = this.pend[docId]; delete this.pend[docId];
+      this.busy[docId] = true;
+      const ref = this.db.doc(this.base + '/' + docId);
+      try {
+        if (docId === 'prefs') {
+          const p = Object.assign({}, store.prefs); const mod = p._mod || Date.now(); delete p._mod;
+          await ref.set({ p, mod });
+          this.exists.add(docId);
+        } else {
+          const field = docId === 'days' ? 'd' : 'cards';
+          if (this.exists.has(docId)) await ref.update({ [field]: batch });
+          else { await ref.set({ [field]: batch }); this.exists.add(docId); }
+          if (field === 'cards') for (const [id, st] of Object.entries(batch)) this.remoteMod[id] = st.mod || 0;
+        }
+        this.setStatus('synced');
+      } catch (e) {
+        if (docId !== 'prefs') this.pend[docId] = Object.assign(batch, this.pend[docId] || {});
+        else this.pend.prefs = true;
+        if (e && e.code === 'quota_exceeded') toast('Your progress could not be saved online: storage is full.');
+        this.setStatus(e && (e.code === 'revoked' || e.code === 'not_granted') ? 'local' : 'retry');
+        if (!(e && (e.code === 'revoked' || e.code === 'not_granted'))) setTimeout(() => this.write(docId), 15000);
+      } finally {
+        this.busy[docId] = false;
+        if (this.pend[docId] && this.status !== 'retry') setTimeout(() => this.write(docId), 250);
+      }
+    },
+    async replaceAll() {
+      if (!this.db || !this.live) return;
+      const byUnit = {};
+      for (const u of UNITS) byUnit[u.id] = {};
+      for (const [id, st] of Object.entries(store.cards)) { const c = BYID.get(id); if (c) byUnit[c.u.id][id] = st; }
+      for (const u of UNITS) {
+        if (!this.exists.has(u.id) && !Object.keys(byUnit[u.id]).length) continue;
+        try { await this.db.doc(this.base + '/' + u.id).set({ cards: byUnit[u.id] }); this.exists.add(u.id); } catch (e) { /* retried by next answer */ }
+      }
+      try { await this.db.doc(this.base + '/days').set({ d: store.days }); this.exists.add('days'); } catch (e) { }
+      this.queuePrefs();
+    },
+    setStatus(s) { this.status = s; const el = $('#syncState'); if (el) el.textContent = syncText(); },
+  };
+  function syncText() {
+    return {
+      local: lsOK ? 'Saved on this device.' : 'Progress is kept until you close this page (storage is blocked here).',
+      syncing: 'Connecting to your Claude account…', waiting: 'Still connecting to your Claude account. Your answers are kept and will sync.',
+      synced: 'Synced to your Claude account, so it follows you between devices.', retry: 'Offline right now. Answers are kept and will sync when the connection is back.',
+    }[Remote.status] || '';
+  }
+  const lsOK = lsSet('probe', 1);
+
+  /* ---------------- queues ---------------- */
+  function scopeCards(scope) {
+    return scope === 'all' ? CARDS.filter(c => !unitOff(c.u.id)) : CARDS.filter(c => c.u.id === scope);
+  }
+  function queues(scope, now = Date.now()) {
+    const cfg = P(), t = Sched.dayNum(now, cfg.rollover), d = dayStats(Sched.dayKey(t));
+    const learn = [], rev = [], fresh = [];
+    for (const c of scopeCards(scope)) {
+      const s = store.cards[c.id];
+      if (s && (s.susp || s.bury === t)) continue;
+      if (!s || !s.q) fresh.push(c);
+      else if (s.q === 1 || s.q === 3) learn.push(c);
+      else if (s.due <= t) rev.push(c);
+    }
+    learn.sort((a, b) => store.cards[a.id].due - store.cards[b.id].due);
+    rev.sort((a, b) => (store.cards[a.id].due - store.cards[b.id].due) || (Sched.seeded(a.id + t) - Sched.seeded(b.id + t)));
+    if (cfg.newOrder === 'random') fresh.sort((a, b) => Sched.seeded(a.id + 'n') - Sched.seeded(b.id + 'n'));
+    const newLeft = Math.max(0, cfg.newPerDay + extraNew() - (d.n || 0));
+    const revLeft = Math.max(0, cfg.revPerDay - (d.r || 0));
+    const eod = Sched.dayStartMs(t + 1, cfg.rollover);
+    return {
+      learnNow: learn.filter(c => store.cards[c.id].due <= now),
+      learnAhead: learn.filter(c => store.cards[c.id].due <= now + cfg.learnAhead * MIN),
+      learnToday: learn.filter(c => store.cards[c.id].due < eod),
+      learnLater: learn.filter(c => store.cards[c.id].due < eod && store.cards[c.id].due > now + cfg.learnAhead * MIN),
+      rev: rev.slice(0, revLeft), fresh: fresh.slice(0, newLeft), unseen: fresh.length, revAll: rev.length,
+    };
+  }
+  function counts(scope) { const q = queues(scope); return { n: q.fresh.length, l: q.learnToday.length, d: q.rev.length }; }
+
+  /* ---------------- text and figures ---------------- */
+  function md(s) {
+    if (!s) return '';
+    const lines = esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').split('\n');
+    let out = '', list = false;
+    for (const ln of lines) {
+      const m = ln.match(/^\s*[-•]\s+(.*)$/);
+      if (m) { if (!list) { out += '<ul>'; list = true; } out += '<li>' + m[1] + '</li>'; continue; }
+      if (list) { out += '</ul>'; list = false; } else if (out) out += '<br>';
+      out += ln;
+    }
+    return list ? out + '</ul>' : out;
+  }
+  function figHTML(spec) {
+    spec = String(spec || '').trim();
+    if (spec.startsWith('svg:')) return `<figure class="fig" data-fig="${esc(spec)}">${Figs.render(spec.slice(4))}<span class="zoom">${I.zoom}</span></figure>`;
+    if (spec.startsWith('faa:')) {
+      const id = spec.slice(4);
+      return `<figure class="fig" data-fig="${esc(spec)}"><img src="img/faa/${esc(id)}.webp" alt="FAA handbook figure ${esc(id)}" loading="lazy" decoding="async"><figcaption>FAA Pilot's Handbook of Aeronautical Knowledge, <span class="nw">figure ${esc(id)}</span></figcaption><span class="zoom">${I.zoom}</span></figure>`;
+    }
+    return '';
+  }
+
+  /* ---------------- toast, sheets, dialogs ---------------- */
+  let toastT = 0;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.hidden = false;
+    clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3200);
+  }
+  function openSheet(html, onClick) {
+    const s = $('#sheet');
+    s.innerHTML = `<div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div>`;
+    s.hidden = false;
+    s.onclick = e => { if (e.target === s) closeSheet(); else if (onClick) onClick(e); };
+  }
+  function closeSheet() { const s = $('#sheet'); s.hidden = true; s.innerHTML = ''; }
+  function confirmBox(title, text, okLabel, danger) {
+    return new Promise(res => {
+      const d = $('#dialog');
+      d.innerHTML = `<div class="sheet" role="alertdialog" aria-modal="true"><h2>${esc(title)}</h2><p class="muted">${esc(text)}</p>
+        <div class="btns"><button class="btn" data-a="no">Cancel</button><button class="btn ${danger ? 'danger' : 'pri'}" data-a="yes">${esc(okLabel)}</button></div></div>`;
+      d.hidden = false;
+      d.onclick = e => {
+        const a = e.target.closest('[data-a]');
+        if (e.target === d || a) { d.hidden = true; d.innerHTML = ''; res(!!(a && a.dataset.a === 'yes')); }
+      };
+      $('[data-a=yes]', d).focus();
+    });
+  }
+
+  /* ---------------- image viewer ---------------- */
+  let zoom = 1;
+  function openViewer(spec) {
+    const v = $('#viewer');
+    const inner = spec.startsWith('faa:') ? `<img src="img/faa/${esc(spec.slice(4))}.webp" alt="FAA figure">` : Figs.render(spec.slice(4));
+    v.innerHTML = `<div class="vb"><button class="ib" data-z="-1" aria-label="Zoom out">${I.minus}</button><div style="display:flex;gap:8px"><button class="ib" data-z="1" aria-label="Zoom in">${I.plus}</button><button class="ib" data-close aria-label="Close">${I.x}</button></div></div><div class="pane"><div>${inner}</div></div>`;
+    v.hidden = false; zoom = 1; applyZoom();
+    v.onclick = e => {
+      const z = e.target.closest('[data-z]');
+      if (z) { zoom = Math.max(1, Math.min(4, zoom + (+z.dataset.z))); applyZoom(); }
+      if (e.target.closest('[data-close]')) closeViewer();
+    };
+    $('.pane', v).ondblclick = () => { zoom = zoom >= 3 ? 1 : zoom + 1; applyZoom(); };
+  }
+  function applyZoom() { const d = $('#viewer .pane > div'); if (d) d.style.width = (zoom === 1 ? 'min(100%, 1100px)' : (zoom * 100) + '%'); }
+  function closeViewer() { const v = $('#viewer'); v.hidden = true; v.innerHTML = ''; }
+
+  /* ---------------- views ---------------- */
+  let view = 'decks';
+  const main = () => $('#main');
+  function setView(v) {
+    view = ['decks', 'browse', 'stats', 'prefs'].includes(v) ? v : 'decks';
+    $$('#tabs a').forEach(a => { if (a.dataset.v === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    render();
+    main().scrollTop = 0;
+  }
+  function render() {
+    if (view === 'decks') renderDecks();
+    else if (view === 'browse') renderBrowse();
+    else if (view === 'stats') renderStats();
+    else renderPrefs();
+  }
+  function refresh() {
+    if (!$('#study').hidden) { renderStudyCounts(); return; }
+    if (view === 'decks' || view === 'stats') render();
+  }
+
+  const heroArt = `<svg class="bgart" viewBox="0 0 420 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g stroke="#fff" stroke-opacity=".07" stroke-width="1">${[40, 100, 160, 220, 280, 340, 400].map(x => `<path d="M${x} 0V320"/>`).join('')}${[50, 110, 170, 230, 290].map(y => `<path d="M0 ${y}H420"/>`).join('')}</g>
+    <g stroke="#fff" stroke-opacity=".08">${Array.from({ length: 42 }, (_, i) => `<path d="M${i * 10} 168v6"/>`).join('')}</g>
+    <g transform="translate(352 86)" fill="none" stroke="#fff" stroke-opacity=".2">
+      <circle r="78"/><circle r="56" stroke-opacity=".12"/>
+      ${Array.from({ length: 36 }, (_, i) => `<path d="M0 ${-78}v${i % 3 ? 6 : 13}" transform="rotate(${i * 10})"/>`).join('')}
+      <path d="M0 -92l6 14h-12z" fill="#fff" fill-opacity=".25" stroke="none"/>
+    </g>
+    <path d="M-20 300L150 214L300 178L440 120" stroke="#ff62b6" stroke-opacity=".55" stroke-width="4" fill="none"/>
+    <g fill="none" stroke="#ff62b6" stroke-opacity=".6" stroke-width="3"><circle cx="150" cy="214" r="7"/><circle cx="300" cy="178" r="7"/></g>
+  </svg>`;
+
+  function unitProgress(u) {
+    let seen = 0;
+    for (const c of u.cards) { const s = store.cards[c.id]; if (s && s.q) seen++; }
+    return seen;
+  }
+  function renderDecks() {
+    const q = queues('all');
+    const n = q.fresh.length, l = q.learnToday.length, d = q.rev.length;
+    const total = CARDS.length;
+    let seen = 0; for (const c of CARDS) { const s = store.cards[c.id]; if (s && s.q) seen++; }
+    const pct = total ? Math.round(seen / total * 100) : 0;
+    const any = n + l + d > 0 || q.learnAhead.length > 0;
+    const cur = UNITS.find(u => !unitOff(u.id) && unitProgress(u) < u.cards.length);
+    const nextLearn = q.learnLater.length ? Math.ceil((store.cards[q.learnLater[0].id].due - Date.now()) / MIN) : 0;
+    const goLabel = any ? 'Study now' : nextLearn ? `Next card in ${nextLearn} min` : q.unseen ? 'Done for today' : 'All caught up';
+    let html = `<section class="hero">${heroArt}<div class="wrap">
+      <div class="plat"><claude-comment></claude-comment><claude-share></claude-share></div>
+      <h1>Private Pilot</h1><p class="sub">Ground school flashcards in FAA curriculum order</p>
+      <div class="today"><div class="n"><b>${n}</b><span>New</span></div><div class="l"><b>${l}</b><span>Learning</span></div><div class="d"><b>${d}</b><span>To review</span></div></div>
+      <button class="go" id="goAll" ${any ? '' : 'disabled'}>${any ? I.play : ''}${esc(goLabel)}</button>
+      <div class="course">${seen} of ${total} cards started · ${pct}% of the course<div class="bar"><i style="width:${pct}%"></i></div></div>
+      ${!any && q.unseen ? `<div class="btns"><button class="btn" id="moreNew" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)">Learn 10 more new cards today</button></div>` : ''}
+    </div></section>
+    <div class="wrap"><div class="sect"><h2>Your route</h2><small>${UNITS.length} units</small></div><ol class="route">`;
+    for (const u of UNITS) {
+      const c = counts(u.id), done = unitProgress(u), off = unitOff(u.id);
+      const cls = off ? 'off' : u === cur ? 'now' : done >= u.cards.length ? 'done' : done ? 'part' : '';
+      const z = v => `<span class="${v[1]}${v[0] ? '' : ' z'}">${v[0]}</span>`;
+      html += `<li><button class="unit" data-unit="${u.id}" aria-label="${esc(u.title)}">
+        <span class="wp ${cls}">${cls === 'now' ? I.plane : '<i></i>'}</span>
+        <span><span class="t">${u.n}. ${esc(u.title)}</span><span class="m">${esc(u.src)} · ${u.cards.length} cards${off ? ' · not in daily study' : ''}</span>
+        <span class="pb" style="display:block"><i style="width:${Math.round(done / u.cards.length * 100)}%"></i></span></span>
+        <span class="cnt">${z([c.n, 'c-n'])}${z([c.l, 'c-l'])}${z([c.d, 'c-d'])}</span></button></li>`;
+    }
+    html += `</ol><p class="note">Cards follow the FAA's Pilot's Handbook of Aeronautical Knowledge chapter by chapter, then the regulations, charts, radio work, maneuvers and the checkride. Blue numbers are new cards, red are cards you are learning, green are reviews due today.</p><div style="height:20px"></div></div>`;
+    main().innerHTML = html;
+  }
+
+  function openUnit(id) {
+    const u = UNITS.find(x => x.id === id); if (!u) return;
+    const c = counts(id), done = unitProgress(u);
+    openSheet(`<h2>${u.n}. ${esc(u.title)}</h2><p class="muted" style="margin:0 0 10px">${esc(u.desc || '')}</p>
+      <p class="note">${esc(u.src)} · ${done} of ${u.cards.length} cards started · <span class="c-n">${c.n} new</span>, <span class="c-l">${c.l} learning</span>, <span class="c-d">${c.d} to review</span></p>
+      <div class="btns"><button class="btn pri" data-act="study">${I.play} Study this unit</button><button class="btn" data-act="browse">${I.book} See its cards</button></div>
+      <div class="row" style="margin-top:12px"><label for="incl">Include in “Study now”<small>When off, this unit's cards only appear when you study the unit itself.</small></label><input type="checkbox" class="switch" id="incl" ${unitOff(id) ? '' : 'checked'}></div>`,
+      e => {
+        const a = e.target.closest('[data-act]');
+        if (a && a.dataset.act === 'study') { closeSheet(); openStudy(id); }
+        if (a && a.dataset.act === 'browse') { closeSheet(); B.unit = id; B.limit = 80; location.hash = 'browse'; if (view === 'browse') renderBrowse(); }
+      });
+    $('#incl').onchange = e => {
+      store.prefs.off = Object.assign({}, store.prefs.off); if (e.target.checked) delete store.prefs.off[id]; else store.prefs.off[id] = 1;
+      prefsChanged(); renderDecks();
+    };
+  }
+
+  /* ---------------- study ---------------- */
+  const S = { scope: 'all', card: null, revealed: false, shownAt: 0, sinceNew: 0, done0: 0, answered: 0, undo: [], timer: 0 };
+  function openStudy(scope, keepCard) {
+    S.scope = scope || 'all'; S.sinceNew = 0; S.answered = 0;
+    const c = counts(S.scope); S.done0 = c.n + c.l + c.d;
+    const st = $('#study'); st.hidden = false;
+    st.innerHTML = `<div class="sbar"><button class="ib" id="sClose" aria-label="Close">${I.x}</button><div class="ttl" id="sTitle"></div><div class="cnt" id="sCnt"></div><button class="ib" id="sMore" aria-label="More actions">${I.more}</button></div>
+      <div class="prog"><i id="sProg" style="width:0"></i></div><div class="stage" id="stage"></div><div class="bbar" id="bbar"></div>`;
+    $('#sClose').onclick = closeStudy;
+    $('#sMore').onclick = studyMenu;
+    $('#stage').onclick = e => {
+      const f = e.target.closest('.fig'); if (f) { openViewer(f.dataset.fig); return; }
+      if (!S.revealed && S.card && !e.target.closest('a,button')) reveal();
+    };
+    if (keepCard && BYID.has(keepCard)) { S.card = BYID.get(keepCard); S.revealed = false; S.shownAt = Date.now(); renderStudy(); }
+    else nextCard();
+  }
+  function closeStudy() { const st = $('#study'); st.hidden = true; st.innerHTML = ''; clearTimeout(S.timer); S.card = null; render(); }
+  function pick(now = Date.now()) {
+    const q = queues(S.scope, now);
+    if (q.learnNow.length) return { c: q.learnNow[0], k: 'l' };
+    const r = q.rev.length, n = q.fresh.length;
+    if (r || n) {
+      const takeNew = n > 0 && (r === 0 || S.sinceNew >= Math.max(1, Math.floor(r / n)));
+      if (takeNew) { S.sinceNew = 0; return { c: q.fresh[0], k: 'n' }; }
+      S.sinceNew++; return { c: q.rev[0], k: 'd' };
+    }
+    if (q.learnAhead.length) return { c: q.learnAhead[0], k: 'l' };
+    return null;
+  }
+  function nextCard() {
+    const p = pick();
+    S.card = p ? p.c : null; S.kind = p ? p.k : ''; S.revealed = false; S.shownAt = Date.now();
+    renderStudy();
+  }
+  function renderStudyCounts() {
+    const c = counts(S.scope);
+    const s = S.card && store.cards[S.card.id];
+    const k = !S.card ? '' : !s || !s.q ? 'n' : s.q === 2 ? 'd' : 'l';
+    const el = $('#sCnt'); if (!el) return;
+    el.innerHTML = `<span class="c-n ${k === 'n' ? 'cur' : ''}">${c.n}</span><span class="c-l ${k === 'l' ? 'cur' : ''}">${c.l}</span><span class="c-d ${k === 'd' ? 'cur' : ''}">${c.d}</span>`;
+    const left = c.n + c.l + c.d, tot = Math.max(S.done0, S.answered + left);
+    $('#sProg').style.width = (tot ? Math.round(S.answered / tot * 100) : 100) + '%';
+  }
+  function renderStudy() {
+    const u = S.scope === 'all' ? null : UNITS.find(x => x.id === S.scope);
+    $('#sTitle').textContent = u ? u.n + '. ' + u.short : 'All units';
+    renderStudyCounts();
+    const stage = $('#stage'), bbar = $('#bbar');
+    clearTimeout(S.timer);
+    if (!S.card) {
+      const q = queues(S.scope);
+      const later = q.learnToday.filter(c => store.cards[c.id].due > Date.now());
+      const mins = later.length ? Math.ceil((store.cards[later[0].id].due - Date.now()) / MIN) : 0;
+      stage.innerHTML = `<div class="done">${I.plane}<h2>${later.length ? 'Done for now' : 'Done for today'}</h2>
+        <p class="muted">${later.length ? `${later.length} learning card${later.length > 1 ? 's' : ''} will be ready in about ${mins} minute${mins > 1 ? 's' : ''}. Keep this open or come back later.` : `You studied ${S.answered} card${S.answered === 1 ? '' : 's'} in this session. Reviews are scheduled for the days ahead.`}</p>
+        <div class="btns" style="justify-content:center">${q.unseen ? '<button class="btn pri" id="more10">Learn 10 more new cards</button>' : ''}<button class="btn" id="backDecks">Back to decks</button></div></div>`;
+      bbar.innerHTML = '';
+      const m = $('#more10'); if (m) m.onclick = () => { addNew(10); nextCard(); };
+      $('#backDecks').onclick = closeStudy;
+      if (later.length) S.timer = setTimeout(nextCard, Math.max(5000, store.cards[later[0].id].due - Date.now() - Sched.DEFAULTS.learnAhead * MIN + 500));
+      return;
+    }
+    const c = S.card;
+    const fronts = (c.f || []).map(figHTML).join('');
+    const backs = S.revealed ? (c.b || []).map(figHTML).join('') : '';
+    stage.innerHTML = `<article class="qa"><div class="tag">${c.u.n}. ${esc(c.u.short)}</div>
+      <div class="q">${md(c.q)}</div>${fronts}
+      ${S.revealed ? `<section class="ans"><div class="a">${md(c.a)}</div>${c.n ? `<div class="n">${md(c.n)}</div>` : ''}${backs}${c.r ? `<div class="ref">Source: ${esc(c.r)}</div>` : ''}</section>` : ''}</article>`;
+    stage.scrollTop = 0;
+    if (!S.revealed) {
+      bbar.innerHTML = `<button class="show" id="showAns">Show answer</button>`;
+      $('#showAns').onclick = reveal;
+    } else {
+      const pv = Sched.preview(store.cards[c.id], Date.now(), P(), c.id);
+      const L = ['Again', 'Hard', 'Good', 'Easy'];
+      bbar.innerHTML = `<div class="rate">${L.map((l, i) => `<button class="r${i + 1}" data-r="${i + 1}" aria-label="${l}, next in ${pv[i]}"><small>${pv[i]}</small>${l}</button>`).join('')}</div>`;
+      bbar.onclick = e => { const b = e.target.closest('[data-r]'); if (b) rate(+b.dataset.r); };
+    }
+  }
+  function reveal() {
+    if (!S.card || S.revealed) return;
+    S.revealed = true; renderStudy();
+    const ans = $('.ans'); if (ans && ans.getBoundingClientRect().top > innerHeight * .55) ans.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  function rate(r) {
+    const c = S.card; if (!c || !S.revealed) return;
+    const now = Date.now(), cfg = P(), prev = store.cards[c.id];
+    const prevQ = prev ? prev.q : 0;
+    const res = Sched.answer(prev, r, now, cfg, c.id);
+    const key = todayKey(now);
+    const d = Object.assign({ n: 0, r: 0, l: 0, a: 0, ok: 0, t: 0, c: 0 }, store.days[key]);
+    S.undo.push({ id: c.id, prev: prev ? Object.assign({}, prev) : null, key, dprev: store.days[key] ? Object.assign({}, store.days[key]) : null, sinceNew: S.sinceNew });
+    if (S.undo.length > 30) S.undo.shift();
+    if (!prevQ) d.n++;
+    else if (prevQ === 2) { d.r++; if (r > 1) d.ok++; else d.a++; }
+    else d.l++;
+    d.c++; d.t += Math.min(60000, now - S.shownAt);
+    store.days[key] = d;
+    store.cards[c.id] = res.card;
+    saveLocal(); Remote.queueCard(c, res.card); Remote.queueDay(key, d);
+    S.answered++;
+    if (res.leech) toast('Leech: you have forgotten this card ' + res.card.lapses + ' times. Re-read the source for it.');
+    nextCard();
+  }
+  function undo() {
+    const u = S.undo.pop(); if (!u) { toast('Nothing to undo.'); return; }
+    const c = BYID.get(u.id);
+    if (u.prev) store.cards[u.id] = Object.assign({}, u.prev, { mod: Date.now() }); else { store.cards[u.id] = Object.assign(Sched.blank(), { mod: Date.now() }); }
+    if (u.dprev) store.days[u.key] = Object.assign({}, u.dprev, { c: (store.days[u.key] || {}).c || 0 }); else delete store.days[u.key];
+    // keep "c" monotonic for sync, but take back the other counters
+    if (u.dprev) store.days[u.key].c = Math.max(u.dprev.c, (store.days[u.key].c || 0));
+    saveLocal(); Remote.queueCard(c, store.cards[u.id]); if (store.days[u.key]) Remote.queueDay(u.key, store.days[u.key]);
+    S.answered = Math.max(0, S.answered - 1); S.sinceNew = u.sinceNew;
+    S.card = c; S.revealed = false; S.shownAt = Date.now();
+    if ($('#study').hidden) openStudy(S.scope, c.id); else renderStudy();
+    toast('Undone.');
+  }
+  function addNew(n) {
+    const key = todayKey();
+    const e = store.prefs.extraNew && store.prefs.extraNew.day === key ? store.prefs.extraNew.n : 0;
+    store.prefs.extraNew = { day: key, n: e + n }; prefsChanged();
+  }
+  function studyMenu() {
+    const c = S.card;
+    openSheet(`<div class="menu">
+      <button data-m="undo">${I.undo} Undo last answer</button>
+      ${c ? `<button data-m="bury">${I.bury} Bury this card until tomorrow</button><button data-m="susp">${I.pause} Suspend this card</button><button data-m="info">${I.info} Card info</button>` : ''}
+    </div>`, e => {
+      const m = e.target.closest('[data-m]'); if (!m) return;
+      closeSheet();
+      const act = m.dataset.m;
+      if (act === 'undo') undo();
+      if (act === 'bury' && c) { setFlag(c, 'bury', today()); toast('Buried until tomorrow.'); nextCard(); }
+      if (act === 'susp' && c) { setFlag(c, 'susp', 1); toast('Suspended. Find it under Browse to bring it back.'); nextCard(); }
+      if (act === 'info' && c) cardInfo(c);
+    });
+  }
+  function setFlag(c, k, v) {
+    const s = Object.assign(Sched.blank(), store.cards[c.id] || {}); s[k] = v; s.mod = Date.now();
+    store.cards[c.id] = s; saveLocal(); Remote.queueCard(c, s);
+  }
+  function describeState(s) {
+    if (!s || !s.q) return ['New', 'new'];
+    if (s.susp) return ['Suspended', 'susp'];
+    if (s.q === 1 || s.q === 3) return [s.q === 3 ? 'Relearning' : 'Learning', 'learn'];
+    const d = s.due - today();
+    return [d <= 0 ? 'Due today' : d === 1 ? 'Due tomorrow' : 'In ' + Sched.spanDays(d), 'rev'];
+  }
+  function cardInfo(c) {
+    const s = store.cards[c.id];
+    const st = describeState(s)[0];
+    const rows = [['State', st], ['Reviews', s ? s.reps : 0], ['Lapses', s ? s.lapses : 0], ['Ease', s && s.ease ? Math.round(s.ease * 100) + '%' : '–'], ['Interval', s && s.q === 2 ? Sched.spanDays(s.ivl) : '–'], ['Leech', s && s.leech ? 'Yes' : 'No']];
+    openSheet(`<h2>Card info</h2><p class="muted" style="margin:0 0 8px">${esc(c.u.n + '. ' + c.u.title)}</p>${rows.map(r => `<div class="row"><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}
+      <div class="btns">${s && s.susp ? '<button class="btn" data-c="unsusp">Unsuspend</button>' : '<button class="btn" data-c="susp">Suspend</button>'}<button class="btn danger" data-c="reset">Forget this card</button></div>`, async e => {
+      const b = e.target.closest('[data-c]'); if (!b) return;
+      if (b.dataset.c === 'susp') { setFlag(c, 'susp', 1); toast('Suspended.'); }
+      if (b.dataset.c === 'unsusp') { setFlag(c, 'susp', 0); toast('Back in rotation.'); }
+      if (b.dataset.c === 'reset') {
+        closeSheet();
+        if (!(await confirmBox('Forget this card?', 'It becomes a new card again, with its review history cleared.', 'Forget', true))) return;
+        store.cards[c.id] = Object.assign(Sched.blank(), { mod: Date.now() }); saveLocal(); Remote.queueCard(c, store.cards[c.id]); toast('Card reset to new.');
+      }
+      closeSheet(); if (!$('#study').hidden) { if (S.card && store.cards[S.card.id] && store.cards[S.card.id].susp) nextCard(); else renderStudyCounts(); } else render();
+    });
+  }
+
+  /* ---------------- browse ---------------- */
+  const B = { q: '', unit: 'all', st: 'all', limit: 80 };
+  function renderBrowse() {
+    main().innerHTML = `<div class="wrap page"><h1>Browse</h1>
+      <div class="filters"><input type="search" id="bq" placeholder="Search questions and answers" value="${esc(B.q)}" autocomplete="off">
+      <select id="bu" aria-label="Unit"><option value="all">All units</option>${UNITS.map(u => `<option value="${u.id}" ${B.unit === u.id ? 'selected' : ''}>${u.n}. ${esc(u.short)}</option>`).join('')}</select>
+      <select id="bs" aria-label="Status">${[['all', 'Any status'], ['new', 'New'], ['learn', 'Learning'], ['rev', 'In review'], ['due', 'Due today'], ['susp', 'Suspended'], ['leech', 'Leeches']].map(o => `<option value="${o[0]}" ${B.st === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select></div>
+      <p class="note" id="bn"></p><ul class="list" id="bl"></ul><button class="btn more" id="bmore" hidden>Show more</button></div>`;
+    $('#bq').oninput = e => { B.q = e.target.value; B.limit = 80; listBrowse(); };
+    $('#bu').onchange = e => { B.unit = e.target.value; B.limit = 80; listBrowse(); };
+    $('#bs').onchange = e => { B.st = e.target.value; B.limit = 80; listBrowse(); };
+    $('#bmore').onclick = () => { B.limit += 120; listBrowse(); };
+    $('#bl').onclick = e => { const b = e.target.closest('[data-id]'); if (b) previewCard(BYID.get(b.dataset.id)); };
+    listBrowse();
+  }
+  function listBrowse() {
+    const words = B.q.toLowerCase().split(/\s+/).filter(Boolean), t = today();
+    const res = CARDS.filter(c => {
+      if (B.unit !== 'all' && c.u.id !== B.unit) return false;
+      const s = store.cards[c.id];
+      if (B.st === 'new' && s && s.q) return false;
+      if (B.st === 'learn' && !(s && (s.q === 1 || s.q === 3))) return false;
+      if (B.st === 'rev' && !(s && s.q === 2)) return false;
+      if (B.st === 'due' && !(s && s.q === 2 && s.due <= t)) return false;
+      if (B.st === 'susp' && !(s && s.susp)) return false;
+      if (B.st === 'leech' && !(s && s.leech)) return false;
+      if (words.length) { const h = (c.q + ' ' + c.a + ' ' + (c.n || '')).toLowerCase(); return words.every(w => h.includes(w)); }
+      return true;
+    });
+    $('#bn').textContent = res.length + (res.length === 1 ? ' card' : ' cards');
+    $('#bl').innerHTML = res.slice(0, B.limit).map(c => {
+      const [lab, cls] = describeState(store.cards[c.id]);
+      return `<li><button data-id="${c.id}"><span><span class="lq">${esc(c.q.replace(/\*\*|`/g, ''))}</span><span class="lu" style="display:block">${c.u.n}. ${esc(c.u.short)}</span></span><span class="pill ${cls}">${esc(lab)}</span></button></li>`;
+    }).join('');
+    $('#bmore').hidden = res.length <= B.limit;
+  }
+  function previewCard(c) {
+    if (!c) return;
+    const s = store.cards[c.id];
+    openSheet(`<div class="tag">${c.u.n}. ${esc(c.u.short)}</div><div class="q" style="font-size:20px">${md(c.q)}</div>${(c.f || []).map(figHTML).join('')}
+      <section class="ans"><div class="a" style="font-size:18px">${md(c.a)}</div>${c.n ? `<div class="n">${md(c.n)}</div>` : ''}${(c.b || []).map(figHTML).join('')}${c.r ? `<div class="ref">Source: ${esc(c.r)}</div>` : ''}</section>
+      <div class="btns"><button class="btn" data-p="info">${I.info} Card info</button>${s && s.susp ? '<button class="btn" data-p="unsusp">Unsuspend</button>' : ''}</div>`, e => {
+      const f = e.target.closest('.fig'); if (f) { openViewer(f.dataset.fig); return; }
+      const b = e.target.closest('[data-p]'); if (!b) return;
+      if (b.dataset.p === 'info') cardInfo(c);
+      if (b.dataset.p === 'unsusp') { setFlag(c, 'susp', 0); closeSheet(); toast('Back in rotation.'); listBrowse(); }
+    });
+  }
+
+  /* ---------------- stats ---------------- */
+  function renderStats() {
+    const t = today(), d = dayStats();
+    let nw = 0, lr = 0, young = 0, mature = 0, susp = 0;
+    for (const c of CARDS) {
+      const s = store.cards[c.id];
+      if (s && s.susp) susp++;
+      else if (!s || !s.q) nw++;
+      else if (s.q === 1 || s.q === 3) lr++;
+      else if (s.ivl >= 21) mature++; else young++;
+    }
+    const tot = CARDS.length || 1;
+    // forecast for the next 14 days
+    const fc = Array(14).fill(0);
+    for (const s of Object.values(store.cards)) if (s && s.q === 2 && !s.susp) { const k = Math.max(0, s.due - t); if (k < 14) fc[k]++; }
+    const fmax = Math.max(1, ...fc);
+    // last 30 days retention and streak
+    let rv = 0, ok = 0, streak = 0;
+    for (let i = 0; i < 30; i++) { const x = store.days[Sched.dayKey(t - i)]; if (x) { rv += x.r || 0; ok += x.ok || 0; } }
+    for (let i = 0; i < 3650; i++) { const x = store.days[Sched.dayKey(t - i)]; if (x && x.c) streak++; else if (i > 0) break; }
+    const mins = Math.round((d.t || 0) / MIN);
+    const seg = [[nw, 'var(--new)', 'New'], [lr, 'var(--learn)', 'Learning'], [young, '#7cc98f', 'Young (reviews under 3 weeks apart)'], [mature, 'var(--due)', 'Mature (3 weeks or more)'], [susp, 'var(--hard)', 'Suspended']];
+    const wd = i => new Date(Sched.dayStartMs(t + i, P().rollover)).toLocaleDateString(undefined, { weekday: 'narrow' });
+    const anyDue = fc.some(v => v > 0);
+    main().innerHTML = `<div class="wrap page"><h1>Stats</h1>
+      <div class="kpis"><div class="kpi"><b>${d.c || 0}</b><span>answers today${mins ? `, ${mins} min` : ''}</span></div>
+      <div class="kpi"><b>${streak}</b><span>day streak</span></div>
+      <div class="kpi"><b>${rv ? Math.round(ok / rv * 100) + '%' : '–'}</b><span>reviews remembered, last 30 days</span></div>
+      <div class="kpi"><b>${Math.round((tot - nw) / tot * 100)}%</b><span>of the course started</span></div></div>
+      <div class="panel"><h3>Your ${CARDS.length} cards</h3><div class="stack">${seg.map(s => s[0] ? `<i style="width:${s[0] / tot * 100}%;background:${s[1]}"></i>` : '').join('')}</div>
+      <div class="legend">${seg.map(s => `<span><i style="background:${s[1]}"></i>${s[2]}<b>${s[0]}</b></span>`).join('')}</div></div>
+      <div class="panel"><h3>Reviews due, next 14 days</h3>${anyDue ? `<div class="bars">${fc.map((v, i) => `<div><em>${v || ''}</em><i style="height:${Math.round(v / fmax * 100)}%"></i><small class="${i ? '' : 'td'}">${wd(i)}</small></div>`).join('')}</div><p class="note" style="margin:8px 0 0">Starting today, on the left.</p>` : `<p class="empty">Nothing scheduled yet. Cards you learn today come back for review tomorrow and on later days.</p>`}</div>
+      <div class="panel"><h3>Today</h3><div class="row"><span>New cards learned</span><b>${d.n || 0}</b></div><div class="row"><span>Reviews</span><b>${d.r || 0}</b></div><div class="row"><span>Forgotten (Again on a review)</span><b>${d.a || 0}</b></div><div class="row"><span>Learning steps</span><b>${d.l || 0}</b></div></div>
+    </div>`;
+  }
+
+  /* ---------------- settings ---------------- */
+  function prefsChanged() { store.prefs._mod = Date.now(); saveLocal(); Remote.queuePrefs(); }
+  const fmtSteps = a => a.map(m => m >= 1440 && m % 1440 === 0 ? m / 1440 + 'd' : m >= 60 && m % 60 === 0 ? m / 60 + 'h' : m + 'm').join(' ');
+  function parseSteps(s) {
+    const out = [];
+    for (const t of String(s).trim().split(/[\s,]+/).filter(Boolean)) {
+      const m = t.match(/^(\d+(?:\.\d+)?)([smhd]?)$/i); if (!m) return null;
+      const v = +m[1], u = (m[2] || 'm').toLowerCase();
+      out.push(u === 's' ? v / 60 : u === 'h' ? v * 60 : u === 'd' ? v * 1440 : v);
+    }
+    return out;
+  }
+  function renderPrefs() {
+    const c = P();
+    const num = (id, label, help, val, min, max, step) => `<div class="row"><label for="${id}">${label}<small>${help}</small></label><input type="number" id="${id}" value="${val}" min="${min}" max="${max}" step="${step || 1}" inputmode="decimal"></div>`;
+    main().innerHTML = `<div class="wrap page"><h1>Settings</h1>
+      <div class="panel"><h3>Daily study</h3>
+        ${num('pNew', 'New cards per day', 'Introduced in curriculum order. Anki default: 20.', c.newPerDay, 0, 9999)}
+        ${num('pRev', 'Maximum reviews per day', 'Anki default: 200.', c.revPerDay, 0, 99999)}
+        <div class="row"><label for="pOrder">New card order<small>Curriculum order follows the FAA handbook chapter by chapter.</small></label><select id="pOrder"><option value="curriculum" ${c.newOrder !== 'random' ? 'selected' : ''}>Curriculum order</option><option value="random" ${c.newOrder === 'random' ? 'selected' : ''}>Random</option></select></div>
+      </div>
+      <div class="panel"><details><summary>Scheduling: Anki SM-2 settings</summary>
+        <p class="note">These match Anki's defaults. A new card moves through the learning steps; pressing Good on the last step graduates it to review. Each review multiplies the interval by the card's ease, which Again, Hard and Easy adjust.</p>
+        <div class="row"><label for="pLs">Learning steps<small>Default: 1m 10m</small></label><input type="text" id="pLs" value="${fmtSteps(c.learnSteps)}" style="width:120px"></div>
+        <div class="row"><label for="pRs">Relearning steps<small>Default: 10m</small></label><input type="text" id="pRs" value="${fmtSteps(c.relearnSteps)}" style="width:120px"></div>
+        ${num('pGrad', 'Graduating interval (days)', 'Default: 1', c.gradIvl, 1, 365)}
+        ${num('pEasy', 'Easy interval (days)', 'Default: 4', c.easyIvl, 1, 365)}
+        ${num('pStart', 'Starting ease (%)', 'Default: 250', Math.round(c.startEase * 100), 131, 500)}
+        ${num('pBonus', 'Easy bonus (%)', 'Default: 130', Math.round(c.easyBonus * 100), 100, 500)}
+        ${num('pHard', 'Hard interval (%)', 'Default: 120', Math.round(c.hardMult * 100), 100, 200)}
+        ${num('pMod', 'Interval modifier (%)', 'Default: 100', Math.round(c.ivlMod * 100), 50, 200)}
+        ${num('pLapse', 'New interval after a lapse (%)', 'Default: 0', Math.round(c.lapseMult * 100), 0, 100)}
+        ${num('pMax', 'Maximum interval (days)', 'Default: 36500', c.maxIvl, 1, 36500)}
+        ${num('pLeech', 'Leech threshold (lapses)', 'Default: 8', c.leechThreshold, 1, 99)}
+        ${num('pRoll', 'Next day starts at (hour)', 'Default: 4 (4 AM)', c.rollover, 0, 23)}
+        <div class="btns"><button class="btn" id="pDefaults">Restore Anki defaults</button></div>
+      </details></div>
+      <div class="panel"><h3>Your progress</h3><p class="note" id="syncState">${esc(syncText())}</p>
+        <div class="btns"><button class="btn" id="pExport">Save a backup</button><button class="btn" id="pCopy">Copy backup</button><button class="btn" id="pImport">Restore a backup</button><button class="btn danger" id="pReset">Reset all progress</button></div>
+        <input type="file" id="pFile" accept="application/json,.json" hidden></div>
+      <div class="panel"><h3>About</h3><p class="note">${CARDS.length} cards in ${UNITS.length} units, content version ${esc(DATA.version)}. Figures come from the FAA's Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), a U.S. government work; instrument, sign and chart drawings are original. Scheduling follows Anki's SM-2 algorithm.</p>
+      <p class="note">A study aid, not a substitute for the FAA handbooks, the regulations (14 CFR), the AIM, your aircraft's POH or your flight instructor. Check current rules before you fly.</p></div>
+    </div>`;
+    const bind = (id, fn) => { const el = $('#' + id); el.onchange = () => { const v = fn(el.value); if (v === false) { toast('That value was not accepted.'); renderPrefs(); return; } prefsChanged(); }; };
+    const n = (v, lo, hi) => { const x = Number(v); return Number.isFinite(x) ? Math.min(hi, Math.max(lo, x)) : null; };
+    bind('pNew', v => { const x = n(v, 0, 9999); if (x === null) return false; store.prefs.newPerDay = Math.round(x); });
+    bind('pRev', v => { const x = n(v, 0, 99999); if (x === null) return false; store.prefs.revPerDay = Math.round(x); });
+    bind('pOrder', v => { store.prefs.newOrder = v; });
+    bind('pLs', v => { const s = parseSteps(v); if (!s) return false; store.prefs.learnSteps = s; });
+    bind('pRs', v => { const s = parseSteps(v); if (!s) return false; store.prefs.relearnSteps = s; });
+    bind('pGrad', v => { const x = n(v, 1, 365); if (x === null) return false; store.prefs.gradIvl = Math.round(x); });
+    bind('pEasy', v => { const x = n(v, 1, 365); if (x === null) return false; store.prefs.easyIvl = Math.round(x); });
+    bind('pStart', v => { const x = n(v, 131, 500); if (x === null) return false; store.prefs.startEase = x / 100; });
+    bind('pBonus', v => { const x = n(v, 100, 500); if (x === null) return false; store.prefs.easyBonus = x / 100; });
+    bind('pHard', v => { const x = n(v, 100, 200); if (x === null) return false; store.prefs.hardMult = x / 100; });
+    bind('pMod', v => { const x = n(v, 50, 200); if (x === null) return false; store.prefs.ivlMod = x / 100; });
+    bind('pLapse', v => { const x = n(v, 0, 100); if (x === null) return false; store.prefs.lapseMult = x / 100; });
+    bind('pMax', v => { const x = n(v, 1, 36500); if (x === null) return false; store.prefs.maxIvl = Math.round(x); });
+    bind('pLeech', v => { const x = n(v, 1, 99); if (x === null) return false; store.prefs.leechThreshold = Math.round(x); });
+    bind('pRoll', v => { const x = n(v, 0, 23); if (x === null) return false; store.prefs.rollover = Math.round(x); });
+    $('#pDefaults').onclick = () => {
+      const keep = { off: store.prefs.off, extraNew: store.prefs.extraNew, newPerDay: store.prefs.newPerDay, revPerDay: store.prefs.revPerDay, newOrder: store.prefs.newOrder };
+      store.prefs = {}; for (const [k, v] of Object.entries(keep)) if (v !== undefined) store.prefs[k] = v;
+      prefsChanged(); renderPrefs(); toast('Scheduling set back to Anki defaults.');
+    };
+    $('#pExport').onclick = exportBackup;
+    $('#pCopy').onclick = async () => { try { await navigator.clipboard.writeText(backupJSON()); toast('Backup copied. Paste it somewhere safe, like Notes.'); } catch (e) { pasteBox(backupJSON(), true); } };
+    $('#pImport').onclick = () => importChooser();
+    $('#pFile').onchange = async e => { const f = e.target.files[0]; if (f) restore(await f.text()); e.target.value = ''; };
+    $('#pReset').onclick = async () => {
+      if (!(await confirmBox('Reset all progress?', 'Every card becomes new again and your study history is cleared. Save a backup first if you might want it back.', 'Reset everything', true))) return;
+      store.cards = {}; store.days = {}; saveLocal(); await Remote.replaceAll(); toast('Progress reset.'); renderPrefs();
+    };
+  }
+  function backupJSON() { return JSON.stringify({ app: 'private-pilot-flashcards', v: 1, at: new Date().toISOString(), cards: store.cards, days: store.days, prefs: store.prefs }); }
+  let DL = null;
+  if (window.claude && typeof window.claude.use === 'function') window.claude.use('downloads').then(d => { DL = d; }, () => { });
+  async function exportBackup() {
+    const name = 'pilot-flashcards-backup-' + todayKey() + '.json', data = backupJSON();
+    if (window.claude && typeof window.claude.use === 'function') {
+      // Inside Claude the frame blocks ordinary downloads: use the downloads capability, or show the text to copy.
+      if (!DL) { pasteBox(data, true); return; }
+      try { await DL.save({ filename: name, data }); toast('Backup saved.'); }
+      catch (e) { pasteBox(data, true); }
+      return;
+    }
+    try {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      toast('Backup saved to your downloads.');
+    } catch (e) { pasteBox(data, true); }
+  }
+  function pasteBox(text, show) {
+    openSheet(`<h2>${show ? 'Your backup' : 'Restore a backup'}</h2><p class="note">${show ? 'Select all and copy this text, then keep it somewhere safe.' : 'Paste the backup text, or choose a backup file.'}</p>
+      <textarea id="bk" ${show ? 'readonly' : ''} aria-label="Backup text">${esc(text || '')}</textarea>
+      <div class="btns">${show ? '' : '<button class="btn" data-b="file">Choose a file</button><button class="btn pri" data-b="go">Restore</button>'}</div>`, e => {
+      const b = e.target.closest('[data-b]'); if (!b) return;
+      if (b.dataset.b === 'file') { closeSheet(); $('#pFile').click(); }
+      if (b.dataset.b === 'go') { const v = $('#bk').value; closeSheet(); restore(v); }
+    });
+  }
+  function importChooser() { pasteBox('', false); }
+  async function restore(text) {
+    let j;
+    try { j = JSON.parse(text); } catch (e) { toast('That is not a backup file.'); return; }
+    if (!j || j.app !== 'private-pilot-flashcards' || typeof j.cards !== 'object') { toast('That is not a backup from this app.'); return; }
+    const n = Object.keys(j.cards).filter(id => BYID.has(id)).length;
+    if (!(await confirmBox('Restore this backup?', `It holds progress for ${n} cards, saved ${String(j.at || '').slice(0, 10)}. Your current progress will be replaced.`, 'Restore'))) return;
+    const now = Date.now(); store.cards = {};
+    for (const [id, s] of Object.entries(j.cards)) if (BYID.has(id) && s && typeof s === 'object') store.cards[id] = Object.assign(Sched.blank(), s, { mod: now });
+    store.days = j.days && typeof j.days === 'object' ? j.days : {};
+    if (j.prefs && typeof j.prefs === 'object') store.prefs = Object.assign({}, j.prefs, { _mod: now });
+    saveLocal(); await Remote.replaceAll(); toast('Backup restored.'); render();
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('click', e => {
+    const u = e.target.closest('[data-unit]'); if (u) { openUnit(u.dataset.unit); return; }
+    if (e.target.closest('#goAll')) { openStudy('all'); return; }
+    if (e.target.closest('#moreNew')) { addNew(10); openStudy('all'); }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input,textarea,select')) return;
+    if (!$('#viewer').hidden) { if (e.key === 'Escape') closeViewer(); return; }
+    if (!$('#dialog').hidden || !$('#sheet').hidden) { if (e.key === 'Escape') { closeSheet(); } return; }
+    if ($('#study').hidden) return;
+    if (e.key === 'Escape') { closeStudy(); return; }
+    if ((e.key === 'z' && (e.metaKey || e.ctrlKey)) || e.key === 'u') { e.preventDefault(); undo(); return; }
+    if (!S.card) return;
+    if (!S.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); return; }
+    if (S.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); rate(3); return; }
+    if (S.revealed && /^[1-4]$/.test(e.key)) { e.preventDefault(); rate(+e.key); }
+  });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== view) setView(h); });
+
+  /* ---------------- boot ---------------- */
+  function start(saved) {
+    saved = saved || {};
+    const h = location.hash.slice(1);
+    setView(saved.v || h || 'decks');
+    if (saved.s) openStudy(saved.s, saved.c);
+    const hot = window.claude && window.claude.hot;
+    if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ v: view, s: $('#study').hidden ? '' : S.scope, c: S.card ? S.card.id : '' }));
+    Remote.init();
+    const standalone = !window.claude && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && 'serviceWorker' in navigator;
+    if (standalone) { navigator.serviceWorker.register('sw.js').catch(() => { }); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); }
+    setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+  }
+  const hot = window.claude && window.claude.hot;
+  if (hot && typeof hot.ready === 'function') hot.ready(start); else start(hot && hot.data || {});
+})();

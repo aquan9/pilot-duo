@@ -1,0 +1,100 @@
+@unit 24
+@title The Knowledge Test and the Checkride
+@short Checkride
+@src 14 CFR 61.35 to 61.49 and the Private Pilot ACS
+@ref Private Pilot Airplane ACS (FAA-S-ACS-6C); 14 CFR Part 61
+@desc How the FAA knowledge test and the practical test (checkride) work: eligibility, endorsements, what to bring, how the examiner evaluates you, what happens if a test is failed, and the classic examiner questions.
+
+Q: What is the format of the **private pilot (airplane) knowledge test**?
+A: **60 questions**, **2 hours** (120 minutes), and you need **70%** to pass.
+R: FAA airman testing matrix
+
+Q: What do you need to **take the knowledge test**?
+A: Be at least **15**, show acceptable **photo ID**, and have an **instructor's endorsement** (or a home-study course completion) saying you are prepared.
+R: 14 CFR 61.35; FAA testing matrix
+
+Q: How long is a passed knowledge test **valid** for taking the practical test?
+A: **24 calendar months**.
+R: 14 CFR 61.39(a)
+
+Q: What does your **Airman Knowledge Test Report** show besides the score?
+A: The **ACS codes** for the knowledge areas you **missed**. Your instructor must train you on them and endorse that you are now proficient, and the examiner will review them at the checkride.
+R: 14 CFR 61.39(a)(6)(iii); Private Pilot ACS
+
+Q: You **fail the knowledge test**. What do you need to retake it?
+A: An **instructor endorsement** stating you received the **additional training** needed and are competent to pass the retest.
+R: 14 CFR 61.49
+
+Q: What are the **prerequisites for the practical test**?
+A: - Passed the **knowledge test** within **24 calendar months**
+- Met the **aeronautical experience** of 61.109
+- Hold a **medical certificate** (or meet BasicMed if using it)
+- Meet the **age** (17) and **English** requirements
+- **Endorsement**: training in the preceding **2 calendar months** and **ready** for the test, plus training on knowledge test deficiencies
+R: 14 CFR 61.39
+
+Q: What should you **bring** to the checkride?
+A: **Photo ID**, **logbook** with all endorsements, **student pilot certificate**, **medical certificate**, **knowledge test report**, **IACRA application** (FAA Tracking Number), the examiner's fee, and the airplane's **documents and maintenance logbooks**, the **POH**, current **charts and Chart Supplement**, your **cross-country plan**, plotter and E6B, headset and a **view-limiting device**.
+
+Q: What must the **airplane** used for the practical test have?
+A: It must be **airworthy** with current inspections, have **fully functioning dual controls**, and have the equipment needed for every task (including a view-limiting device for the instrument tasks).
+R: 14 CFR 61.45
+
+Q: How is the **Airman Certification Standards** organized?
+A: Into **Areas of Operation**, each with **Tasks**. Each task lists **Knowledge, Risk management and Skill** elements with codes, such as PA.IV.B.S10.
+R: Private Pilot ACS (FAA-S-ACS-6C)
+
+Q: Name the **Areas of Operation** on the Private Pilot Airplane ACS.
+A: I Preflight Preparation · II Preflight Procedures · III Airport and Seaplane Base Operations · IV Takeoffs, Landings and Go-Arounds · V Performance and Ground Reference Maneuvers · VI Navigation · VII Slow Flight and Stalls · VIII Basic Instrument Maneuvers · IX Emergency Operations · X Multiengine Operations (multiengine only) · XI Night Operations · XII Postflight Procedures
+R: Private Pilot ACS (FAA-S-ACS-6C)
+
+Q: How does a checkride usually run?
+A: A **ground (oral) portion** first, often built around a **scenario** such as your planned cross-country, then the **flight** portion with takeoffs and landings, navigation and diversion, maneuvers, emergencies and instrument work.
+R: Private Pilot ACS
+
+Q: What is the examiner looking for beyond the maneuver tolerances?
+A: Sound **judgment and risk management**: good decisions, **single-pilot resource management**, use of checklists, **collision avoidance**, and never a doubt about who is in **control** of the airplane.
+R: Private Pilot ACS
+
+Q: What happens if you **fail** a task on the checkride?
+A: You get a **Notice of Disapproval**. After more training and a **new instructor endorsement**, you retest. If you retest within **60 days**, you normally only repeat the tasks you **failed** (and any the examiner chooses).
+R: 14 CFR 61.49; FAA Order 8900.2
+
+Q: What is a **Letter of Discontinuance**?
+A: Given when a test **stops for a reason other than failure**, such as weather, a mechanical problem or illness. You get credit for the tasks completed, normally for **60 days**.
+R: FAA Order 8900.2
+
+Q: After you pass, what certificate do you leave with, and how long is it valid?
+A: A **temporary airman certificate**, valid for **120 days**, until the plastic card arrives. Your private pilot privileges start **immediately**.
+R: 14 CFR 61.17
+
+Q: Examiner question: "Is this airplane **airworthy**, and how do you know?"
+A: - Documents on board: **ARROW**
+- Required **inspections** current (annual, 100-hour if used for hire, ELT, transponder)
+- **ADs** complied with
+- Required **equipment** working (TOMATO FLAMES, FLAPS at night), and any inoperative equipment handled under **91.213**
+- A **preflight** shows it's in condition for safe flight
+R: 14 CFR 91.7, 91.203, 91.205, 91.213, 91.409
+
+Q: What does the memory aid **AV1ATE** list?
+A: Required inspections: **A**nnual (12 months), **V**OR check (30 days, IFR), **1**00-hour (if for hire), **A**ltimeter and static system (24 months, IFR), **T**ransponder (24 months), **E**LT (12 months).
+R: 14 CFR 91.171, 91.207, 91.409, 91.411, 91.413
+
+Q: Examiner question: "Can you legally take your friend flying tonight?"
+A: Check **night currency** (3 full-stop landings in 90 days between 1 hour after sunset and 1 hour before sunrise), your **flight review** and **medical**, the airplane's **night equipment**, the weather against **night VFR minimums**, a **45-minute fuel reserve**, and your **personal minimums**. Your friend can pay **no more than an equal share** of the costs.
+R: 14 CFR 61.56, 61.57, 61.113, 91.151, 91.205
+
+Q: Examiner question: "The weather is getting worse ahead on the cross-country. What do you do?"
+A: Decide **early**: **turn around or divert** to an alternate while you still have good VFR, get updated weather (Flight Service, ATC, in-cockpit data), and never press on into clouds or lowering ceilings. Use **PAVE, 3P and personal minimums** to explain your choice.
+R: PHAK ch. 2; Private Pilot ACS
+
+Q: How should you approach a **simulated emergency** on the checkride?
+A: **Fly the airplane** first (best glide, control), then work the **checklist** out loud, choose a landing site, and **communicate**. Treat it as real until the examiner ends it; say what you would do at each step.
+R: Private Pilot ACS, Area IX
+
+Q: Should you say when you are **unsure** about something on the checkride?
+A: **Yes.** Say what you **would look up and where** (POH, regulations, Chart Supplement) and look it up. Good use of references counts; guessing does not.
+
+Q: What does the examiner do at the end of the flight, and what is **Area XII**?
+A: You finish with the **postflight procedures**: taxi and parking, securing the airplane, and the checklist. Then the examiner tells you the result and, if you pass, completes your **temporary certificate** in IACRA.
+R: Private Pilot ACS, Area XII

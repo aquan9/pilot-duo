@@ -1,0 +1,110 @@
+@unit 1
+@title Introduction to Flying
+@short Intro to flying
+@src PHAK chapter 1
+@ref PHAK (FAA-H-8083-25C), ch. 1
+@desc How pilot training works: the FAA, the rule books, pilot certificates, the people who train and test you, and where official flight information comes from.
+
+Q: Which government agency regulates civil aviation safety in the United States?
+A: The **Federal Aviation Administration (FAA)**, part of the Department of Transportation.
+N: The FAA certificates pilots, aircraft and mechanics, writes the regulations, and runs the air traffic control system.
+
+Q: What is a **FSDO**?
+A: A **Flight Standards District Office**: the local FAA office that handles airman certification, aircraft operations and safety programs in its area.
+
+Q: Where are the aviation regulations published, and what do pilots call them?
+A: In **Title 14 of the Code of Federal Regulations (14 CFR)**, often called the **FARs** (Federal Aviation Regulations).
+
+Q: What does 14 CFR **Part 1** contain?
+A: **Definitions and abbreviations** used throughout the regulations.
+
+Q: What does 14 CFR **Part 61** cover?
+A: **Certification of pilots, flight instructors and ground instructors**: eligibility, training, experience, privileges, limits and currency.
+
+Q: What does 14 CFR **Part 91** cover?
+A: **General operating and flight rules**: the rules every pilot follows when flying, such as right-of-way, weather minimums, equipment and fuel.
+
+Q: What does **49 CFR Part 830** cover?
+A: The NTSB rules for **notification and reporting of aircraft accidents, incidents and overdue aircraft**, and preserving wreckage.
+
+Q: What is the **Aeronautical Information Manual (AIM)**?
+A: The FAA's official guide to **basic flight information and ATC procedures** in the National Airspace System.
+N: The AIM is not regulatory by itself, but it explains how the regulations are applied and is the standard reference for procedures.
+
+Q: What is an **Advisory Circular (AC)**?
+A: **Non-regulatory FAA guidance** that explains how to comply with the rules or gives recommended practices.
+N: AC numbers follow the CFR subjects: 00 general, 60 airmen, 70 airspace, 90 air traffic and general operating rules.
+
+Q: What is the **Chart Supplement** and what will you find in it?
+A: An FAA publication (formerly the Airport/Facility Directory) with **details for every public airport**: runways, lighting, frequencies, services, traffic pattern notes and remarks.
+F: faa:1-18
+R: PHAK ch. 1; AIM 9-1-4
+
+Q: What is a **NOTAM**?
+A: A **Notice to Air Missions**: time-critical information about a change or hazard in the airspace system (closed runways, inoperative lights or navaids, temporary flight restrictions) that was not known early enough to be put on charts.
+F: faa:1-19
+N: Checking NOTAMs is part of the preflight action required by 14 CFR 91.103.
+
+Q: What is the difference between a **Part 61** and a **Part 141** flight school?
+A: **Part 141** schools teach an **FAA-approved, structured syllabus** and are inspected by the FAA, so the minimum hours for a private certificate are lower (35). **Part 61** training is more flexible, with a 40-hour minimum.
+N: Most students need more than either minimum. Both lead to the same certificate.
+
+Q: What is the role of a **CFI**?
+A: A **Certificated Flight Instructor** teaches you, signs your logbook for training, and gives the **endorsements** you need for solo, cross-country, the knowledge test and the practical test.
+
+Q: What is a **DPE**?
+A: A **Designated Pilot Examiner**: a private person the FAA authorizes to give **practical tests (checkrides)** and issue temporary certificates.
+
+Q: What is the **Airman Certification Standards (ACS)**?
+A: The FAA document that defines what you must **know, manage (risk) and do (skill)** for each Area of Operation and Task, for both the knowledge test and the checkride.
+N: Private Pilot Airplane ACS: FAA-S-ACS-6C. Each element has a code, like PA.I.A.K1, which also appears on your knowledge test report.
+R: Private Pilot Airplane ACS (FAA-S-ACS-6C)
+
+Q: In what order do pilot certificates progress, from least to most privileges?
+A: **Student → Sport → Recreational → Private → Commercial → Airline Transport Pilot (ATP)**.
+N: Most people go from student straight to private.
+
+Q: How old must you be to get a **student pilot certificate** for airplanes?
+A: **16**.
+R: 14 CFR 61.83
+
+Q: How old must you be to hold a **private pilot certificate**?
+A: **17**.
+R: 14 CFR 61.103
+
+Q: How old must you be to take the **private pilot knowledge test**?
+A: **15**.
+N: The test can be taken before you are old enough for the certificate. A pass is valid for 24 calendar months.
+R: FAA airman testing matrix
+
+Q: How do you apply for a **student pilot certificate**?
+A: Through **IACRA** (or FAA Form 8710-1) with a CFI, DPE, FSDO inspector or other authorized person, who checks your identity and English proficiency. The FAA mails the plastic certificate.
+N: A student pilot certificate issued since April 1, 2016 does not expire.
+R: 14 CFR 61.85, 61.19
+
+Q: What language requirement applies to every pilot certificate?
+A: You must be able to **read, speak, write and understand English**.
+R: 14 CFR 61.83, 61.103
+
+Q: For pilot certification, what is the difference between **category, class and type**?
+A: - **Category**: broad grouping, like airplane, rotorcraft or glider
+- **Class**: aircraft with similar characteristics within a category, like single-engine land or multiengine sea
+- **Type**: a specific make and model, like a Boeing 737
+R: 14 CFR 61.5; 14 CFR Part 1
+
+Q: Name the **categories** of aircraft for pilot certification.
+A: **Airplane, rotorcraft, glider, lighter-than-air, powered-lift, powered parachute and weight-shift-control**.
+R: 14 CFR 61.5
+
+Q: Which **classes** exist in the airplane category?
+A: **Single-engine land, multiengine land, single-engine sea and multiengine sea**.
+N: A typical private pilot certificate reads "Airplane Single-Engine Land" (ASEL).
+R: 14 CFR 61.5
+
+Q: What is the **FAASTeam** and its **WINGS** program?
+A: The **FAA Safety Team** runs safety seminars and online courses at faasafety.gov. **WINGS** is its pilot proficiency program; completing a WINGS phase also satisfies the flight review.
+R: PHAK ch. 1; 14 CFR 61.56(e)
+
+Q: Where does a student pilot record training and solo endorsements today?
+A: In the **pilot logbook**. Since 2016 the student pilot certificate itself carries no endorsements.
+R: 14 CFR 61.87, 61.93
