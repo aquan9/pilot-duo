@@ -598,7 +598,7 @@
     return svg(360, 168, `<defs>${s.d}</defs><rect width="360" height="168" fill="${s.f}"/><path d="M0 140H360V168H0Z" fill="#c3c9d1"/><path d="M0 140H360" stroke="#9aa3ae" stroke-width="1.5"/>
       <ellipse cx="186" cy="144" rx="138" ry="5" fill="#000" opacity=".14"/>
       ${sideOn('', 2, true)}<path d="M161 68V100M198 68V97M336 20l-9 50" fill="none" stroke="${INK}" stroke-width="1.2" opacity=".5"/>
-      <text x="262" y="86" font-size="16" font-weight="700" fill="${INK}" text-anchor="middle">${esc(n)}</text>`, 'High-wing airplane with the registration ' + n + ' on its side');
+      <text x="250" y="86" font-size="16" font-weight="700" fill="${INK}" text-anchor="middle">${esc(n)}</text>`, 'High-wing airplane with the registration ' + n + ' on its side');
   }
 
   /* taxi route at Lakeside, crossing one runway on the way to another */
@@ -607,7 +607,7 @@
     const route = 'M62 226V134H318V104';
     return svg(360, 300, `<rect width="360" height="300" fill="${GRASS}"/><path d="M0 40Q120 20 210 34T360 20V0H0Z" fill="#8aa768" opacity=".7"/>
       <path d="M14 196H132V290H14Z" fill="#9aa1a9"/><path d="M22 262H58V284H22ZM70 262H122V284H70Z" fill="#c9ced5" stroke="#7f8790" stroke-width="1.5"/>
-      ${edge('M62 200V134M36 134H326M36 142V66M318 142V66', 20)}${line('M62 200V134M36 134H318M36 134V80M318 134V80')}
+      ${edge('M62 200V134M36 66V134H318V66', 20)}${line('M62 200V134M36 134H318M36 134V80M318 134V80')}
       <path d="M10 48H350V80H10Z" fill="${PAVE}"/><path d="M52 64H308" stroke="#fff" stroke-width="2.2" stroke-dasharray="14 10"/><text x="334" y="64" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 334 64) translate(0 5.5)">27</text><text x="26" y="64" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(90 26 64) translate(0 5.5)">9</text>
       <path d="M176 100H208V292H176Z" fill="${PAVE}"/><path d="M192 132V264" stroke="#fff" stroke-width="2.2" stroke-dasharray="14 10"/><text x="192" y="284" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">36</text><text x="192" y="110" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(180 192 110) translate(0 4)">18</text>
       <path d="${route}" fill="none" stroke="#fff" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${route}" fill="none" stroke="${PINK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
