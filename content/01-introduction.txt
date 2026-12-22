@@ -11,39 +11,48 @@ N: The FAA certificates pilots, aircraft and mechanics, writes the regulations, 
 
 Q: What is a **FSDO**?
 A: A **Flight Standards District Office**: the local FAA office that handles airman certification, aircraft operations and safety programs in its area.
+B: faa:1-13
 
 Q: Where are the aviation regulations published, and what do pilots call them?
 A: In **Title 14 of the Code of Federal Regulations (14 CFR)**, often called the **FARs** (Federal Aviation Regulations).
+B: faa:1-12
 
 Q: What does 14 CFR **Part 1** contain?
 A: **Definitions and abbreviations** used throughout the regulations.
+B: faa:1-12
 
 Q: What does 14 CFR **Part 61** cover?
 A: **Certification of pilots, flight instructors and ground instructors**: eligibility, training, experience, privileges, limits and currency.
+B: faa:1-12
 
 Q: What does 14 CFR **Part 91** cover?
 A: **General operating and flight rules**: the rules every pilot follows when flying, such as right-of-way, weather minimums, equipment and fuel.
+B: faa:1-12
 
 Q: What does **49 CFR Part 830** cover?
 A: The NTSB rules for **notification and reporting of aircraft accidents, incidents and overdue aircraft**, and preserving wreckage.
 
 Q: What is the **Aeronautical Information Manual (AIM)**?
 A: The FAA's official guide to **basic flight information and ATC procedures** in the National Airspace System.
+B: faa:1-14
 N: The AIM is not regulatory by itself, but it explains how the regulations are applied and is the standard reference for procedures.
 
 Q: What is an **Advisory Circular (AC)**?
 A: **Non-regulatory FAA guidance** that explains how to comply with the rules or gives recommended practices.
+B: faa:1-17
 N: AC numbers follow the CFR subjects: 00 general, 60 airmen, 70 airspace, 90 air traffic and general operating rules.
 
 Q: What is the **Chart Supplement** and what will you find in it?
 A: An FAA publication (formerly the Airport/Facility Directory) with **details for every public airport**: runways, lighting, frequencies, services, traffic pattern notes and remarks.
-F: faa:1-18
+B: faa:1-18
 R: PHAK ch. 1; AIM 9-1-4
+ID: u01-e802ee
 
 Q: What is a **NOTAM**?
 A: A **Notice to Air Missions**: time-critical information about a change or hazard in the airspace system (closed runways, inoperative lights or navaids, temporary flight restrictions) that was not known early enough to be put on charts.
-F: faa:1-19
+B: faa:1-19
 N: Checking NOTAMs is part of the preflight action required by 14 CFR 91.103.
+ID: u01-99180c
 
 Q: What is the difference between a **Part 61** and a **Part 141** flight school?
 A: **Part 141** schools teach an **FAA-approved, structured syllabus** and are inspected by the FAA, so the minimum hours for a private certificate are lower (35). **Part 61** training is more flexible, with a 40-hour minimum.
@@ -51,12 +60,14 @@ N: Most students need more than either minimum. Both lead to the same certificat
 
 Q: What is the role of a **CFI**?
 A: A **Certificated Flight Instructor** teaches you, signs your logbook for training, and gives the **endorsements** you need for solo, cross-country, the knowledge test and the practical test.
+B: faa:afh-1-6
 
 Q: What is a **DPE**?
 A: A **Designated Pilot Examiner**: a private person the FAA authorizes to give **practical tests (checkrides)** and issue temporary certificates.
 
 Q: What is the **Airman Certification Standards (ACS)**?
 A: The FAA document that defines what you must **know, manage (risk) and do (skill)** for each Area of Operation and Task, for both the knowledge test and the checkride.
+B: faa:afh-1-9
 N: Private Pilot Airplane ACS: FAA-S-ACS-6C. Each element has a code, like PA.I.A.K1, which also appears on your knowledge test report.
 R: Private Pilot Airplane ACS (FAA-S-ACS-6C)
 
@@ -79,6 +90,7 @@ R: FAA airman testing matrix
 
 Q: How do you apply for a **student pilot certificate**?
 A: Through **IACRA** (or FAA Form 8710-1) with a CFI, DPE, FSDO inspector or other authorized person, who checks your identity and English proficiency. The FAA mails the plastic certificate.
+B: faa:1-20
 N: A student pilot certificate issued since April 1, 2016 does not expire.
 R: 14 CFR 61.85, 61.19
 

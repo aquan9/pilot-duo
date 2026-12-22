@@ -10,14 +10,17 @@ A: About **78% nitrogen, 21% oxygen and 1% other gases** (argon, carbon dioxide 
 
 Q: What are the **standard sea level temperature and pressure**?
 A: **15 °C (59 °F)** and **29.92 inches of mercury (1013.2 hPa)**.
-F: faa:4-3
+B: faa:4-3
+ID: u04-64798e
 
 Q: What is the **standard temperature lapse rate**?
 A: About **2 °C (3.5 °F) per 1,000 feet** of altitude gain.
+B: faa:4-3
 N: So standard temperature at 5,000 ft is about 5 °C.
 
 Q: About how much does pressure drop per 1,000 feet in the lower atmosphere?
 A: About **1 inch of mercury per 1,000 feet**.
+B: faa:4-3
 
 Q: What is **pressure altitude**?
 A: The altitude in the standard atmosphere that matches the current pressure: what the altimeter shows with **29.92 set** in the Kollsman window.
@@ -36,8 +39,9 @@ A: **Water vapor is lighter than dry air**, so humid air is less dense: higher d
 
 Q: State **Bernoulli's principle**.
 A: As the **velocity of a fluid increases, its pressure decreases**.
-F: faa:4-4
+B: faa:4-4
 N: In a venturi, air speeds up in the narrow throat and its pressure drops.
+ID: u04-8c4802
 
 Q: State **Newton's three laws of motion**.
 A: 1. A body at rest stays at rest, and a body in motion keeps moving in a straight line, unless acted on by a force (**inertia**).
@@ -49,11 +53,13 @@ A: The wing **deflects air downward (downwash)**, so the air pushes the wing upw
 
 Q: What are the **leading edge**, **trailing edge** and **chord line** of an airfoil?
 A: The leading edge is the **front**, the trailing edge is the **rear**, and the chord line is the **straight line joining them**.
-F: faa:4-5
+B: faa:4-5
+ID: u04-501792
 
 Q: What is **camber**?
 A: The **curvature** of the airfoil's upper and lower surfaces. The mean camber line lies halfway between them.
-F: faa:4-5
+B: faa:4-5
+ID: u04-795d09
 
 Q: What is **relative wind**?
 A: The airflow relative to the airfoil, **parallel to and opposite the flight path**.
@@ -68,18 +74,22 @@ N: Do not confuse it with angle of attack, which the pilot changes.
 
 Q: How does an airfoil produce lift, in terms of pressure?
 A: Air flowing over the curved upper surface **speeds up and its pressure drops**, while pressure under the wing is higher. The **pressure difference** pushes the wing up.
-F: faa:4-7
+B: faa:4-7
+ID: u04-ef4ef6
 
 Q: What is the **center of pressure**, and how does it move?
 A: The point where the total aerodynamic force effectively acts. In most airfoils it **moves forward as angle of attack increases** and aft as AOA decreases.
-F: faa:4-7
+B: faa:4-7
+ID: u04-7583a0
 
 Q: Name some common **airfoil shapes**.
 A: Thick, high-lift sections for slow airplanes; thinner sections for faster airplanes; laminar flow and symmetrical sections. Shape is chosen for the job the wing must do.
-F: faa:4-6
+B: faa:4-6
+ID: u04-3d5045
 
 Q: What happens to the pressure on the upper and lower surfaces of a wing at a positive angle of attack?
 A: **Lower pressure on top, higher pressure below**. Air from the high-pressure bottom curls around the wingtips toward the low-pressure top, forming wingtip vortices.
+B: faa:4-7
 R: PHAK ch. 4, 5
 
 Q: Why do airplanes perform worse on a hot day at a high-elevation airport?

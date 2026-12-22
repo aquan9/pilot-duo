@@ -16,13 +16,15 @@ A: From **Flight Service** (1-800-WX-BRIEF or 1800wxbrief.com), and from approve
 
 Q: What is a **METAR**, and what is a **SPECI**?
 A: A **METAR** is a routine **hourly surface observation** at an airport. A **SPECI** is an **unscheduled special report** issued when conditions change significantly.
-F: faa:13-5
+B: faa:13-5
+ID: u13-8020d0
 
 Q: In a METAR or TAF, is wind direction **true or magnetic**? What about ATIS and the tower?
 A: METARs, TAFs and winds aloft use **true** north. **ATIS and tower** report wind in **magnetic** degrees, to match the runway numbers.
 
 Q: Are cloud heights in a METAR given **AGL or MSL**?
 A: **AGL**, above the ground at the station, in hundreds of feet.
+B: faa:13-6
 
 Q: In a METAR, what does `21012G22KT` mean?
 A: Wind from **210° true at 12 knots, gusting to 22 knots**.
@@ -32,29 +34,35 @@ A: `VRB04KT`: wind **variable** in direction at **4 knots**. `00000KT`: **calm**
 
 Q: In a METAR, what does `1 1/2SM BR` mean?
 A: Visibility **1½ statute miles** in **mist**.
+B: faa:13-5
 
 Q: In a METAR, what do `-SHRA` and `+TSRA` mean?
 A: `-SHRA`: **light rain showers**. `+TSRA`: **thunderstorm with heavy rain**.
+B: faa:13-5
 N: − light, no sign moderate, + heavy. SH showers, TS thunderstorm, RA rain.
 
 Q: What do these METAR weather codes mean: `BR`, `FG`, `HZ`, `FU`, `DZ`, `SN`, `GR`, `FZ`, `VC`?
 A: **BR** mist, **FG** fog, **HZ** haze, **FU** smoke, **DZ** drizzle, **SN** snow, **GR** hail, **FZ** freezing, **VC** in the vicinity (5 to 10 SM from the station).
-F: faa:13-5
+B: faa:13-5
+ID: u13-ee56ea
 
 Q: What sky cover does each contraction mean: `FEW`, `SCT`, `BKN`, `OVC`?
 A: - **FEW**: more than 0 to 2/8 of the sky
 - **SCT** (scattered): 3/8 to 4/8
 - **BKN** (broken): 5/8 to 7/8
 - **OVC** (overcast): 8/8
-F: faa:13-6
+B: faa:13-6
+ID: u13-a035c1
 
 Q: What is a **ceiling**?
 A: The height above ground of the **lowest broken or overcast layer**, or the **vertical visibility** into an obscuration.
+B: faa:13-6
 R: 14 CFR Part 1
 
 Q: In a METAR, what does `OVC008` mean? And `VV002`?
 A: `OVC008`: **overcast at 800 ft AGL**, a ceiling of 800 feet.
 `VV002`: sky obscured, **vertical visibility 200 feet**: an indefinite ceiling of 200 ft.
+B: faa:13-6
 
 Q: In a METAR, what do `M02/M05` and `A3012` mean?
 A: Temperature **−2 °C**, dewpoint **−5 °C**. Altimeter setting **30.12 in Hg**.
@@ -70,6 +78,7 @@ A: - **LIFR**: ceiling below 500 ft and/or visibility below 1 SM
 - **IFR**: ceiling 500 to below 1,000 ft and/or visibility 1 to below 3 SM
 - **MVFR**: ceiling 1,000 to 3,000 ft and/or visibility 3 to 5 SM
 - **VFR**: ceiling above 3,000 ft and visibility above 5 SM
+B: faa:13-12
 
 Q: What is a **TAF**, how often is it issued, and what area does it cover?
 A: A **Terminal Aerodrome Forecast** for the area within **5 statute miles** of the center of an airport's runway complex. Issued **four times a day** (0000, 0600, 1200 and 1800 UTC), usually valid for **24 or 30 hours**.
@@ -88,26 +97,32 @@ A: **Low-level wind shear** at **1,000 ft AGL**, with wind at that height from *
 
 Q: Decode this winds aloft entry for 6,000 ft: `2316+05`.
 A: Wind from **230° true at 16 knots**, temperature **+5 °C**.
-F: faa:13-9
+B: faa:13-9
 N: The NWS retired the text winds aloft tables on November 3, 2026, and points pilots to the Graphical Forecasts for Aviation. The FAA knowledge test supplement still uses this format.
+ID: u13-dfcd83
 
 Q: Decode this winds aloft entry: `9900+10`.
 A: Wind **light and variable** (less than 5 knots), temperature **+10 °C**.
+B: faa:13-9
 
 Q: Decode this winds aloft entry for 30,000 ft: `731960`.
 A: Wind from **230° at 119 knots**, temperature **−60 °C**. A direction code of 51 to 86 means 100 knots or more: subtract 50 from the direction and add 100 to the speed.
+B: faa:13-9
 N: Above 24,000 ft temperatures are always negative, so no sign is printed.
 
 Q: Why does a winds aloft forecast leave out the lowest levels at some stations?
 A: **No wind** is forecast within **1,500 ft** of the station's elevation, and **no temperature** within **2,500 ft** of it, nor for the 3,000-ft level.
+B: faa:13-9
 
 Q: What is a **PIREP**, and how do `UA` and `UUA` differ?
 A: A **pilot weather report**. `UA` is a **routine** PIREP; `UUA` is an **urgent** PIREP (for example, severe turbulence or icing, low-level wind shear, hail).
-F: faa:13-7
+B: faa:13-7
+ID: u13-d21d1b
 
 Q: In a PIREP, what do `/OV`, `/TM`, `/FL`, `/TP`, `/SK`, `/TB` and `/IC` stand for?
 A: **/OV** location, **/TM** time (UTC), **/FL** altitude, **/TP** aircraft type, **/SK** sky cover, **/TB** turbulence, **/IC** icing. Others: /WX weather, /TA temperature, /WV wind, /RM remarks.
-F: faa:13-7
+B: faa:13-7
+ID: u13-ee8b97
 
 Q: What hazards do **G-AIRMETs** forecast, grouped as Sierra, Tango and Zulu?
 A: - **Sierra**: **IFR** conditions and **mountain obscuration**
@@ -132,26 +147,32 @@ A: An interactive tool on aviationweather.gov showing observations and forecasts
 
 Q: What does a **surface analysis chart** show?
 A: Current **fronts, high and low pressure centers, isobars** and **station models** with surface observations.
-F: faa:13-10
+B: faa:13-10
+ID: u13-df8616
 
 Q: What does a **station model** show?
 A: A station's **sky cover, wind (direction and speed barbs), temperature, dewpoint, pressure, visibility and present weather** in a compact symbol.
-F: faa:13-11
+B: faa:13-11
 N: Each full wind barb is 10 knots, a half barb 5 knots, and a pennant 50 knots.
+ID: u13-84c2e0
 
 Q: What does a **weather depiction chart** show?
 A: Areas of **IFR** (shaded), **MVFR** (outlined) and VFR conditions from surface observations, with fronts and station data. A quick way to see where the bad weather is.
+B: faa:13-12
 
 Q: What does the **low-level significant weather prog chart** show?
 A: Forecasts from the **surface to FL240** of **IFR and MVFR areas, moderate or greater turbulence and freezing levels**, valid at 12 and 24 hours.
-F: faa:13-13
+B: faa:13-13
+ID: u13-bbb698
 
 Q: What does a **radar** weather image show, and what does it not show?
 A: It shows **precipitation** and its **intensity**. It does **not show clouds**, fog or icing.
-F: faa:13-2
+B: faa:13-2
+ID: u13-9d9eee
 
 Q: What should you remember about **NEXRAD images in the cockpit** (FIS-B or satellite weather)?
 A: The image can be **many minutes old**, and storms move and grow. Use it to **stay well away from storms**, never to pick a path between cells.
+B: faa:13-17
 R: AIM 7-1-11
 
 Q: What is the difference between **ASOS** and **AWOS**?

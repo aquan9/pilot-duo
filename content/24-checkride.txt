@@ -42,10 +42,12 @@ R: 14 CFR 61.45
 
 Q: How is the **Airman Certification Standards** organized?
 A: Into **Areas of Operation**, each with **Tasks**. Each task lists **Knowledge, Risk management and Skill** elements with codes, such as PA.IV.B.S10.
+B: faa:afh-1-9
 R: Private Pilot ACS (FAA-S-ACS-6C)
 
 Q: Name the **Areas of Operation** on the Private Pilot Airplane ACS.
 A: I Preflight Preparation · II Preflight Procedures · III Airport and Seaplane Base Operations · IV Takeoffs, Landings and Go-Arounds · V Performance and Ground Reference Maneuvers · VI Navigation · VII Slow Flight and Stalls · VIII Basic Instrument Maneuvers · IX Emergency Operations · X Multiengine Operations (multiengine only) · XI Night Operations · XII Postflight Procedures
+B: faa:afh-1-9
 R: Private Pilot ACS (FAA-S-ACS-6C)
 
 Q: How does a checkride usually run?
@@ -66,6 +68,7 @@ R: FAA Order 8900.2
 
 Q: After you pass, what certificate do you leave with, and how long is it valid?
 A: A **temporary airman certificate**, valid for **120 days**, until the plastic card arrives. Your private pilot privileges start **immediately**.
+B: faa:1-20
 R: 14 CFR 61.17
 
 Q: Examiner question: "Is this airplane **airworthy**, and how do you know?"
@@ -74,6 +77,7 @@ A: - Documents on board: **ARROW**
 - **ADs** complied with
 - Required **equipment** working (TOMATO FLAMES, FLAPS at night), and any inoperative equipment handled under **91.213**
 - A **preflight** shows it's in condition for safe flight
+B: faa:9-9
 R: 14 CFR 91.7, 91.203, 91.205, 91.213, 91.409
 
 Q: What does the memory aid **AV1ATE** list?
@@ -90,6 +94,7 @@ R: PHAK ch. 2; Private Pilot ACS
 
 Q: How should you approach a **simulated emergency** on the checkride?
 A: **Fly the airplane** first (best glide, control), then work the **checklist** out loud, choose a landing site, and **communicate**. Treat it as real until the examiner ends it; say what you would do at each step.
+B: faa:afh-9-29
 R: Private Pilot ACS, Area IX
 
 Q: Should you say when you are **unsure** about something on the checkride?

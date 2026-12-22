@@ -209,12 +209,25 @@
     }
     return list ? out + '</ul>' : out;
   }
+  // Pictures for each side. When the answer shows and the back has a labeled copy of a front
+  // drawing ("svg:... lab=1"), the labels appear on that drawing in place instead of a second copy.
+  function sides(c, revealed) {
+    const b = revealed ? (c.b || []).slice() : [];
+    const f = (c.f || []).map(x => {
+      const i = revealed && x.startsWith('svg:') ? b.indexOf(x + ' lab=1') : -1;
+      return i < 0 ? x : b.splice(i, 1)[0];
+    });
+    return { f, b };
+  }
   function figHTML(spec) {
     spec = String(spec || '').trim();
     if (spec.startsWith('svg:')) return `<figure class="fig" data-fig="${esc(spec)}">${Figs.render(spec.slice(4))}<span class="zoom">${I.zoom}</span></figure>`;
     if (spec.startsWith('faa:')) {
       const id = spec.slice(4);
-      return `<figure class="fig" data-fig="${esc(spec)}"><img src="img/faa/${esc(id)}.webp" alt="FAA handbook figure ${esc(id)}" loading="lazy" decoding="async"><figcaption>FAA Pilot's Handbook of Aeronautical Knowledge, <span class="nw">figure ${esc(id)}</span></figcaption><span class="zoom">${I.zoom}</span></figure>`;
+      // faa:3-1 is a Pilot's Handbook of Aeronautical Knowledge figure, faa:afh-3-1 one from the Airplane Flying Handbook
+      const afh = id.startsWith('afh-'), num = afh ? id.slice(4) : id;
+      const book = afh ? 'Airplane Flying Handbook' : "Pilot's Handbook of Aeronautical Knowledge";
+      return `<figure class="fig" data-fig="${esc(spec)}"><img src="img/faa/${esc(id)}.webp" alt="FAA ${book} figure ${esc(num)}" loading="lazy" decoding="async"><figcaption>FAA ${book}, <span class="nw">figure ${esc(num)}</span></figcaption><span class="zoom">${I.zoom}</span></figure>`;
     }
     return '';
   }
@@ -415,8 +428,9 @@
       return;
     }
     const c = S.card;
-    const fronts = (c.f || []).map(figHTML).join('');
-    const backs = S.revealed ? (c.b || []).map(figHTML).join('') : '';
+    const pics = sides(c, S.revealed);
+    const fronts = pics.f.map(figHTML).join('');
+    const backs = pics.b.map(figHTML).join('');
     stage.innerHTML = `<article class="qa"><div class="tag">${c.u.n}. ${esc(c.u.short)}</div>
       <div class="q">${md(c.q)}</div>${fronts}
       ${S.revealed ? `<section class="ans"><div class="a">${md(c.a)}</div>${c.n ? `<div class="n">${md(c.n)}</div>` : ''}${backs}${c.r ? `<div class="ref">Source: ${esc(c.r)}</div>` : ''}</section>` : ''}</article>`;
@@ -557,8 +571,9 @@
   function previewCard(c) {
     if (!c) return;
     const s = store.cards[c.id];
-    openSheet(`<div class="tag">${c.u.n}. ${esc(c.u.short)}</div><div class="q" style="font-size:20px">${md(c.q)}</div>${(c.f || []).map(figHTML).join('')}
-      <section class="ans"><div class="a" style="font-size:18px">${md(c.a)}</div>${c.n ? `<div class="n">${md(c.n)}</div>` : ''}${(c.b || []).map(figHTML).join('')}${c.r ? `<div class="ref">Source: ${esc(c.r)}</div>` : ''}</section>
+    const pics = sides(c, true);
+    openSheet(`<div class="tag">${c.u.n}. ${esc(c.u.short)}</div><div class="q" style="font-size:20px">${md(c.q)}</div>${pics.f.map(figHTML).join('')}
+      <section class="ans"><div class="a" style="font-size:18px">${md(c.a)}</div>${c.n ? `<div class="n">${md(c.n)}</div>` : ''}${pics.b.map(figHTML).join('')}${c.r ? `<div class="ref">Source: ${esc(c.r)}</div>` : ''}</section>
       <div class="btns"><button class="btn" data-p="info">${I.info} Card info</button>${s && s.susp ? '<button class="btn" data-p="unsusp">Unsuspend</button>' : ''}</div>`, e => {
       const f = e.target.closest('.fig'); if (f) { openViewer(f.dataset.fig); return; }
       const b = e.target.closest('[data-p]'); if (!b) return;
@@ -643,7 +658,7 @@
       <div class="panel"><h3>Your progress</h3><p class="note" id="syncState">${esc(syncText())}</p>
         <div class="btns"><button class="btn" id="pExport">Save a backup</button><button class="btn" id="pCopy">Copy backup</button><button class="btn" id="pImport">Restore a backup</button><button class="btn danger" id="pReset">Reset all progress</button></div>
         <input type="file" id="pFile" accept="application/json,.json" hidden></div>
-      <div class="panel"><h3>About</h3><p class="note">${CARDS.length} cards in ${UNITS.length} units, content version ${esc(DATA.version)}. Figures come from the FAA's Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), a U.S. government work; instrument, sign and chart drawings are original. Scheduling follows Anki's SM-2 algorithm.</p>
+      <div class="panel"><h3>About</h3><p class="note">${CARDS.length} cards in ${UNITS.length} units, content version ${esc(DATA.version)}. Figures come from the FAA's Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C) and Airplane Flying Handbook (FAA-H-8083-3C), U.S. government works; instrument, sign and chart drawings are original. Scheduling follows Anki's SM-2 algorithm.</p>
       <p class="note">A study aid, not a substitute for the FAA handbooks, the regulations (14 CFR), the AIM, your aircraft's POH or your flight instructor. Check current rules before you fly.</p></div>
     </div>`;
     const bind = (id, fn) => { const el = $('#' + id); el.onchange = () => { const v = fn(el.value); if (v === false) { toast('That value was not accepted.'); renderPrefs(); return; } prefsChanged(); }; };

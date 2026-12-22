@@ -7,6 +7,7 @@
 
 Q: What is **hypoxia**?
 A: A state of **oxygen deficiency** in the body that impairs the brain and other organs.
+B: faa:17-1
 
 Q: Name the four types of **hypoxia**.
 A: - **Hypoxic**: not enough oxygen available (**altitude**)
@@ -20,10 +21,12 @@ N: Symptoms vary by person and can be pleasant at first, which is what makes hyp
 
 Q: What is the **time of useful consciousness**, and roughly how long is it at 25,000 ft?
 A: The time you can still perform useful tasks after losing your oxygen supply. At **25,000 ft** it is about **3 to 5 minutes**; higher up it is much shorter.
-F: faa:17-1
+B: faa:17-1
+ID: u17-bb8ea3
 
 Q: When does the AIM recommend **supplemental oxygen** even though it is not required?
 A: Above **10,000 ft** in the day and above **5,000 ft at night**, for best performance and night vision.
+B: faa:7-44
 R: AIM 8-1-2
 
 Q: What is **hyperventilation**, and how do you treat it?
@@ -32,25 +35,31 @@ N: If you're not sure whether it's hypoxia or hyperventilation, use oxygen first
 
 Q: Why should you avoid flying with a **cold or sinus infection**?
 A: Swollen tissue can **block the Eustachian tube or sinuses**, so pressure can't equalize, especially during **descent**. This causes severe pain and can damage the eardrum.
-F: faa:17-2
+B: faa:17-2
+ID: u17-0a5d41
 
 Q: Which organ senses rotation, and why can it fool you?
 A: The **semicircular canals** of the inner ear. They sense **changes** in rotation; in a steady turn the fluid catches up and the sensation of turning **fades**.
-F: faa:17-3
+B: faa:17-3
+ID: u17-6f2058
 
 Q: What is **spatial disorientation**?
 A: Not being able to **correctly sense your attitude and motion** relative to the Earth, usually when you lose outside visual references. The cure is to **trust the instruments**.
+B: faa:17-3
 
 Q: What is **"the leans"**?
 A: After an **abrupt correction** of a bank that was entered too slowly to be sensed, you **feel banked the opposite way** and may lean or roll back into the original bank.
+B: faa:17-4
 R: PHAK ch. 17
 
 Q: What is the **Coriolis illusion**?
 A: An **abrupt head movement** during a prolonged constant-rate turn makes you feel rotation in an **entirely different axis**. It is the most overwhelming of the illusions.
+B: faa:17-3
 
 Q: What is a **graveyard spiral**?
 A: In a prolonged turn, the sensation of turning fades and you **feel level** while descending. Seeing the altitude loss, you pull back, which **tightens the spiral** toward the ground.
-F: faa:17-5
+B: faa:17-5
+ID: u17-771b53
 
 Q: What is the **somatogravic illusion**?
 A: **Rapid acceleration**, as on takeoff, feels like a **nose-up** attitude, so you may push the nose down into a dive. Rapid deceleration feels like nose-down.
@@ -63,11 +72,13 @@ A: A sudden **updraft** gives the feeling of climbing, so you may push into a di
 
 Q: A **narrower-than-usual** runway, or an **upsloping** runway, makes you think you are how high, and what do you tend to fly?
 A: You feel **too high**, so you tend to fly a **lower approach** than normal (risk of landing short or hitting obstacles).
-F: faa:17-7
+B: faa:17-7
+ID: u17-dc745a
 
 Q: A **wider-than-usual** runway, or a **downsloping** runway, makes you think you are how high, and what do you tend to fly?
 A: You feel **too low**, so you tend to fly a **higher approach** (and may land long or overshoot).
-F: faa:17-7
+B: faa:17-7
+ID: u17-71f0c9
 
 Q: What is the **black-hole approach** illusion?
 A: Approaching at night over **featureless terrain or water** with no lights, you feel **higher** than you are and tend to fly a **dangerously low approach**.
@@ -83,7 +94,8 @@ A: At night, **staring at a single point of light** against a dark background ma
 
 Q: What is a **false horizon**?
 A: Mistaking a **sloping cloud deck, a line of ground lights or stars** for the real horizon, which can lead you to fly the airplane out of level.
-F: faa:17-22
+B: faa:17-22
+ID: u17-53c55d
 
 Q: How do you recognize and treat **carbon monoxide poisoning** in flight?
 A: CO is **colorless and odorless**. Symptoms: **headache, drowsiness, dizziness, blurred vision**, then loss of muscle power. Turn **off the cabin heat**, open **fresh air vents**, use oxygen if available and **land** as soon as possible.
@@ -91,14 +103,16 @@ N: A portable CO detector in the cockpit gives early warning. Hypemic hypoxia fr
 
 Q: What are the **alcohol** rules for pilots?
 A: No flying within **8 hours** after drinking, while **under the influence**, or with a **blood alcohol of 0.04% or more**.
-F: faa:17-8
+B: faa:17-8
 N: Many pilots use 12 to 24 hours. Alcohol's effects are worse at altitude, and a hangover still impairs you.
 R: 14 CFR 91.17
+ID: u17-e67d11
 
 Q: What should you consider before flying after taking an **over-the-counter medication**?
 A: Many common medicines (antihistamines, cold and sleep aids) cause **drowsiness or impair judgment**. Don't fly if a drug or the condition it treats affects your ability to fly safely; ask an aviation medical examiner if unsure.
-F: faa:17-9
+B: faa:17-9
 R: 14 CFR 61.53, 91.17
+ID: u17-50c449
 
 Q: How long should you wait to fly after **scuba diving**?
 A: For flights up to **8,000 ft**: at least **12 hours** after a dive that did not require a controlled ascent, and **24 hours** after one that did. Above 8,000 ft: at least **24 hours** after any dive.
@@ -107,32 +121,39 @@ R: AIM 8-1-2
 
 Q: Which cells in the eye are used for **night vision**, and where are they?
 A: The **rods**, concentrated **around the edges** of the retina. They see in dim light but not color or fine detail. The **cones** in the center give color and sharp detail in daylight.
-F: faa:17-12
+B: faa:17-12
+ID: u17-8b3332
 
 Q: Why do you have a **night blind spot**, and how do you see something at night?
 A: The center of the eye has mostly **cones**, which don't work in dim light, so looking **directly** at an object at night can make it disappear. Use **off-center viewing**: look **5 to 10° away** from it.
-F: faa:17-17
+B: faa:17-17
 B: faa:17-19
+ID: u17-038701
 
 Q: How long does it take the eyes to **adapt to darkness**?
 A: About **30 minutes** for the rods to fully adapt. A brief look at a bright light can undo it.
-F: faa:17-16
+B: faa:17-16
+ID: u17-68a45c
 
 Q: What is the recommended way to **scan for traffic**?
 A: A series of short, regularly spaced eye movements, each covering about **10°**, with a pause of at least **1 second** in each area.
-F: faa:17-18
+B: faa:17-18
 R: AIM 8-1-6
+ID: u17-9c7cdd
 
 Q: How can you tell another aircraft is on a **collision course**?
 A: It shows **no apparent movement** in your windshield and **grows larger**. Take evasive action.
-F: faa:17-21
+B: faa:17-21
 R: AIM 8-1-8
+ID: u17-f5a084
 
 Q: What is **empty-field myopia**?
 A: With nothing to focus on (haze, featureless sky), the eyes **relax and focus only a few feet ahead**, so you may miss traffic. Focus on distant objects periodically.
+B: faa:17-18
 
 Q: What is **decompression sickness**?
 A: **Nitrogen bubbles** forming in the body when pressure drops, causing joint pain (the bends), chest symptoms or neurological problems. Scuba diving before flying greatly increases the risk.
+B: faa:17-10
 
 Q: What are the effects of **fatigue** on a pilot, and what is the remedy?
 A: **Slower reactions, poor judgment and attention lapses**, much like alcohol. The only cure for fatigue is **rest**; don't fly when tired.

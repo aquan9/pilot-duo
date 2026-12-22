@@ -8,56 +8,68 @@
 Q: Name the highlighted leg of the traffic pattern.
 F: svg:pattern hl=downwind
 A: The **downwind leg**: parallel to the landing runway, flown in the **opposite direction** to landing.
+B: svg:pattern hl=downwind lab=1
 B: faa:14-39
 
 Q: Name the highlighted leg of the traffic pattern.
 F: svg:pattern hl=base
 A: The **base leg**: perpendicular to the runway, between downwind and final.
+B: svg:pattern hl=base lab=1
 
 Q: Name the highlighted leg of the traffic pattern.
 F: svg:pattern hl=crosswind
 A: The **crosswind leg**: perpendicular to the runway, flown after takeoff beyond the departure end.
+B: svg:pattern hl=crosswind lab=1
 
 Q: Name the highlighted leg of the traffic pattern.
 F: svg:pattern hl=final
 A: **Final approach**: aligned with the runway centerline, from the base turn to the runway.
+B: svg:pattern hl=final lab=1
 
 Q: Name the highlighted leg of the traffic pattern.
 F: svg:pattern hl=upwind
 A: The **departure leg**: straight ahead along the extended runway centerline after takeoff. Pilots often loosely call it "upwind".
+B: svg:pattern hl=upwind lab=1
 N: In the AIM, the upwind leg is a path parallel to the landing runway in the direction of landing, such as after a go-around.
 R: AIM 4-3-2
 
 Q: How should you enter the traffic pattern at a **nontowered** airport?
 A: At **pattern altitude**, on a **45° angle to the downwind leg**, joining **abeam the midpoint** of the runway.
-F: svg:pattern hl=entry
+B: svg:pattern hl=entry lab=1
 B: faa:14-3
 N: Crossing over midfield at pattern altitude and turning into downwind is another accepted entry, if traffic permits.
 R: AIM 4-3-3
+ID: u14-b66319
 
 Q: What is the usual **traffic pattern altitude** for light airplanes?
 A: **1,000 feet AGL**, unless the airport publishes something else (check the Chart Supplement).
+B: faa:14-39
 R: AIM 4-3-3
 
 Q: Which direction are traffic pattern turns at an airport **without a control tower**?
 A: **Left turns**, unless markings, lights or published information say otherwise (for example "RP" on the sectional chart or traffic pattern indicators at the segmented circle).
+B: faa:14-39
 R: 14 CFR 91.126; AIM 4-3-3
 
 Q: When should you turn **crosswind** after takeoff if staying in the pattern?
 A: **Beyond the departure end** of the runway, and **within 300 feet of pattern altitude**.
+B: faa:14-39
 R: AIM 4-3-3
 
 Q: How should you **depart** the traffic pattern?
 A: Continue **straight out**, or exit with a **45° turn** toward the pattern side (left for a left-hand pattern) **beyond the departure end** of the runway, after reaching pattern altitude.
+B: faa:14-39
 R: AIM 4-3-3
 
 Q: What does a **segmented circle** show?
 A: Wind direction (windsock or tee in the middle), the **landing runways**, and **traffic pattern indicators** (L-shaped markers) showing which way to turn from base to final.
-F: faa:14-38
+B: faa:14-38
+ID: u14-cdbdf9
 
 Q: How do you read a **windsock**?
 A: The wind blows **into the large end**, so the sock points **downwind**. A fully extended sock means about **15 knots** or more.
-F: faa:14-37
+B: faa:14-37
+ID: u14-883ea7
 
 Q: How is a runway **number** chosen?
 A: From its **magnetic direction**, rounded to the nearest 10° with the last zero dropped. Runway 27 points about 270° magnetic; the other end is runway 9.
@@ -115,6 +127,7 @@ R: AIM 2-3-4
 Q: What do these solid and dashed yellow lines separate?
 F: svg:markings t=nonmove
 A: The **movement area** (controlled by ATC, dashed side) from the **non-movement area** (ramp, solid side). At a towered airport, you need a clearance to cross onto the movement area.
+B: svg:markings t=nonmove lab=1
 R: AIM 2-3-6
 
 Q: What does this **red sign** mean?
@@ -172,26 +185,31 @@ A: - **White and green**: lighted civilian **land** airport
 - **White and yellow**: **water** airport
 - **Green, yellow and white**: heliport
 - **Two quick white flashes between green**: **military** airport
-F: faa:14-28
+B: faa:14-28
 R: AIM 2-1-9
+ID: u14-587ea2
 
 Q: What might an airport **beacon on during the day** mean in Class B, C, D or E surface area?
 A: The weather **may be below basic VFR**: ceiling below 1,000 feet or visibility below 3 miles. Don't rely on it; check the weather.
+B: faa:14-28
 R: AIM 2-1-9
 
 Q: What colors are **runway edge lights**, and what changes near the end of an instrument runway?
 A: **White**. On instrument runways, the last **2,000 feet** (or half the runway, if less) are **yellow**: a caution zone.
-F: faa:14-33
+B: faa:14-33
 R: AIM 2-1-4
+ID: u14-1addb5
 
 Q: What color are **runway threshold lights**, **taxiway edge lights** and **taxiway centerline lights**?
 A: **Threshold**: **green** toward the approaching airplane (and red toward the runway, marking the end). **Taxiway edge**: **blue**. **Taxiway centerline**: **green**.
+B: faa:14-33
 R: AIM 2-1-4, 2-1-5
 
 Q: How do you turn on **pilot-controlled lighting**?
 A: Key the microphone on the published frequency **7 times within 5 seconds** for high intensity, **5 times** for medium, **3 times** for low. The lights stay on for **15 minutes**.
-F: faa:14-34
+B: faa:14-34
 R: AIM 2-1-8
+ID: u14-701cf6
 
 Q: What are **REIL**?
 A: **Runway end identifier lights**: a pair of **synchronized flashing white lights** at the threshold that help you find the runway end.
@@ -212,6 +230,7 @@ A: **Too low**: red over red. Level off or climb until you see red over white.
 
 Q: What does a **VASI** guarantee in terms of obstacle clearance?
 A: Safe obstruction clearance within **±10° of the extended runway centerline**, out to **4 NM** from the threshold.
+B: faa:14-29
 R: AIM 2-1-2
 
 Q: What does this **PAPI** show?
@@ -237,14 +256,16 @@ A: **Low**: all four red. Correct immediately.
 
 Q: How does a **tri-color VASI** show your position?
 A: One light unit: **amber** above the glidepath, **green** on it, **red** below it.
-F: faa:14-31
+B: faa:14-31
 R: AIM 2-1-2
+ID: u14-55dbc2
 
 Q: What do the red **runway entrance lights (REL)** and **takeoff hold lights (THL)** of runway status lights mean?
 A: **REL** (at taxiway entrances): the runway is **unsafe to enter or cross**. **THL** (in the runway): **unsafe to take off**. Stop, even if you hold a clearance, and contact ATC.
-F: faa:14-35
+B: faa:14-35
 B: faa:14-36
 R: AIM 2-1-6
+ID: u14-a47c53
 
 Q: Light gun signal: what does this mean for an airplane **on the ground**?
 F: svg:lightgun c=green m=steady
@@ -310,22 +331,27 @@ R: AFH ch. 2
 
 Q: Does a taxi clearance to a runway let you **cross other runways** on the way?
 A: **No.** You need an **explicit clearance for each runway crossing**. Read back all **hold short** instructions.
+B: faa:14-51
 R: AIM 4-3-18
 
 Q: What is a **runway incursion**?
 A: Any **incorrect presence of an aircraft, vehicle or person** on the protected area of a surface designated for landing and takeoff.
+B: faa:14-51
 N: Prevention: know the airport diagram and hot spots, read back clearances, write down taxi instructions, and ask if unsure.
 
 Q: What is **LAHSO**, and may a student pilot accept it?
 A: **Land and hold short operations**: landing and stopping before an intersecting runway or point. The pilot in command may **decline**. **Student pilots should not participate** in LAHSO.
-F: faa:14-17
+B: faa:14-17
 R: AIM 4-3-11
+ID: u14-a53de3
 
 Q: What should you do with **wake turbulence** when a large aircraft departs from a **crossing runway**?
 A: Note where it **lifted off**. If you will pass behind it, plan to be **above its flight path**, or wait (a few minutes) for the vortices to dissipate.
-F: faa:14-47
+B: faa:14-47
 R: AIM 7-4-6
+ID: u14-780e19
 
 Q: At a nontowered airport, when should you make **position reports** on the CTAF?
 A: About **10 miles out**, entering **downwind**, on **base**, on **final**, and when **clear of the runway**. When departing, announce before taxiing and before takeoff.
+B: faa:14-1
 R: AIM 4-1-9; AC 90-66

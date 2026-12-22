@@ -9,71 +9,88 @@ Q: Match each primary flight control to its axis and motion.
 A: - **Ailerons**: roll about the longitudinal axis
 - **Elevator**: pitch about the lateral axis
 - **Rudder**: yaw about the vertical axis
-F: faa:6-4
+B: faa:6-4
+ID: u06-264678
 
 Q: What is **adverse yaw**?
 A: When you roll into a turn, the **rising wing** (the one making more lift) also makes **more induced drag**, which **yaws the nose away from the turn**.
-F: faa:6-5
+B: faa:6-5
 N: Correct it with rudder in the direction of the turn, applied together with aileron.
+ID: u06-2aa83d
 
 Q: How do **differential ailerons** reduce adverse yaw?
 A: The **up aileron moves farther** than the down aileron, adding drag on the descending wing to balance the drag on the rising wing.
 
 Q: How do **Frise-type ailerons** reduce adverse yaw?
 A: When the aileron goes up, its **leading edge projects into the airflow** below the wing, adding drag on the descending wing.
-F: faa:6-7
+B: faa:6-7
+ID: u06-9036fe
 
 Q: What happens when you **pull back** on the control wheel?
 A: The **elevator moves up**, pushing the **tail down** and the **nose up**, which increases angle of attack.
+B: faa:6-4
 
 Q: What is a **T-tail**, and what is one drawback?
 A: A horizontal tail mounted **on top of the vertical fin**, above most of the wing's downwash. At **slow speeds and high angles of attack** the elevator can become less effective, and stronger control forces are needed.
+B: faa:6-11
 
 Q: Why does a **stabilator** need an **antiservo tab**?
 A: A stabilator pivots as one piece and can be **too sensitive**. The antiservo tab moves **in the same direction** as the trailing edge, adding resistance and feel so the pilot does not overcontrol.
-F: faa:6-21
+B: faa:6-21
+ID: u06-1053f2
 
 Q: What is a **canard**?
 A: A horizontal surface **ahead of the main wing** that makes lift to control pitch, instead of a tail that pushes down.
+B: faa:6-14
 
 Q: What does pressing the **left rudder pedal** do?
 A: The rudder moves **left**, and the tail is pushed right, so the nose **yaws left** about the vertical axis.
-F: faa:6-15
+B: faa:6-15
+ID: u06-8f62d9
 
 Q: What is a **V-tail**?
 A: Two slanted tail surfaces whose **ruddervators** do the work of both the elevator and the rudder.
+B: faa:6-16
 
 Q: Name four common types of **wing flaps**.
 A: **Plain, split, slotted and Fowler** flaps.
-F: faa:6-17
+B: faa:6-17
+ID: u06-e0d178
 
 Q: Which type of flap increases **both camber and wing area**?
 A: The **Fowler flap**, which slides **aft** before it drops down.
-F: faa:6-17
+B: faa:6-17
+ID: u06-a2e991
 
 Q: What do **flaps** do for an approach and landing?
 A: Flaps **increase lift and drag**, which **lowers the stall speed** and allows a **steeper approach without gaining airspeed**.
+B: faa:6-17
 N: Extending flaps usually causes a pitch change that you correct with elevator and trim.
 
 Q: Name common **leading edge high-lift devices**.
 A: **Fixed slots, movable slats, leading edge flaps and leading edge cuffs**.
-F: faa:6-18
+B: faa:6-18
 N: They delay airflow separation so the wing can fly at a higher angle of attack.
+ID: u06-f50bd2
 
 Q: What do **spoilers** do?
 A: They **disrupt airflow over the wing**, reducing lift and increasing drag: useful for descents, roll control on some aircraft, and braking after landing.
-F: faa:6-19
+B: faa:6-19
+ID: u06-6ca16e
 
 Q: What does a **trim tab** do?
 A: It **relieves control pressure** so you can hold a pitch attitude (or yaw or roll) without force on the controls.
+B: faa:6-20
 
 Q: Which way does the elevator **trim tab** move to trim **nose down**?
 A: The tab moves **up**, which pushes the elevator's trailing edge **down**, so the nose goes down. A trim tab always moves **opposite** to the surface it trims.
-F: faa:6-20
+B: faa:6-20
+ID: u06-472862
 
 Q: What is a **ground-adjustable tab**?
 A: A small metal tab on a control surface (often the rudder) that a mechanic **bends on the ground** to correct a constant tendency, such as flying slightly skidded in cruise.
-F: faa:6-22
+B: faa:6-22
+ID: u06-9c3905
 
 Q: What is a **balance tab**?
 A: A tab linked so it **moves opposite** to the control surface, making the surface **easier to move**.
@@ -83,3 +100,4 @@ A: First set the **attitude and power** with the controls, then **trim away the 
 
 Q: Why should rudder and aileron be used **together** when entering a turn?
 A: To keep the turn **coordinated**: rudder counters adverse yaw so the airplane turns without slipping or skidding (ball centered).
+B: faa:6-5

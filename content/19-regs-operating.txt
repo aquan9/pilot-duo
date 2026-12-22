@@ -108,6 +108,7 @@ Q: When is **supplemental oxygen** required in an unpressurized airplane?
 A: - Above **12,500 ft** up to **14,000 ft MSL**: the **required crew** must use it for any time over **30 minutes**
 - Above **14,000 ft**: the required crew must use it **the whole time**
 - Above **15,000 ft**: **every occupant** must be **provided** oxygen
+B: faa:7-43
 R: 14 CFR 91.211
 
 Q: When is an **ELT** not required?
@@ -120,6 +121,7 @@ R: AIM 6-2-4
 
 Q: What are the **alcohol and drug** rules in 14 CFR 91.17?
 A: No acting as a crewmember within **8 hours** after drinking, while **under the influence**, with a **blood alcohol of 0.04%** or more, or while using any **drug that affects your faculties** contrary to safety. Except in an emergency, don't carry a passenger who appears to be **intoxicated** or under the influence of drugs (a medical patient under proper care is allowed).
+B: faa:17-8
 R: 14 CFR 91.17
 
 Q: May you **drop an object** from an aircraft in flight?
@@ -160,6 +162,7 @@ A: - **VS0**: stall speed in the **landing configuration**
 - **VFE**: maximum **flap extended** speed
 - **VNO**: maximum **structural cruising** speed
 - **VNE**: **never-exceed** speed
+B: faa:8-8
 R: 14 CFR Part 1
 
 Q: Define **VA, VX, VY, VLO and VLE**.
@@ -168,6 +171,7 @@ A: - **VA**: design **maneuvering** speed
 - **VY**: best **rate** of climb speed
 - **VLO**: maximum landing gear **operating** speed
 - **VLE**: maximum landing gear **extended** speed
+B: faa:11-7
 R: 14 CFR Part 1
 
 Q: What does **flight time** mean for logging?

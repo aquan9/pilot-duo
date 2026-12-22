@@ -7,77 +7,95 @@
 
 Q: What is the scale of a **sectional chart**, and of a **VFR terminal area chart**?
 A: **Sectional**: **1:500,000** (about 6.86 NM per inch). **Terminal area chart (TAC)**: **1:250,000**, twice the detail, for busy Class B areas.
-F: faa:16-1
+B: faa:16-1
 B: faa:16-2
+ID: u16-c93d8c
 
 Q: How often are VFR **sectional charts** updated?
 A: Every **56 days**. Use a current chart, and check NOTAMs and the Chart Supplement for changes in between.
+B: faa:16-1
 
 Q: What do **lines of latitude** and **lines of longitude** measure?
 A: **Latitude** (parallels) measures **north–south** from the equator, 0° to 90°. **Longitude** (meridians) measures **east–west** from the prime meridian at Greenwich, 0° to 180°.
-F: faa:16-4
+B: faa:16-4
+ID: u16-32eb12
 
 Q: How many nautical miles is **1° of latitude**? One minute?
 A: **60 NM** per degree, so **1 minute of latitude = 1 NM**. (This works for latitude only, not longitude.)
+B: faa:16-4
 
 Q: How many feet are in a **nautical mile** and a **statute mile**?
 A: Nautical mile: **6,076 ft**. Statute mile: **5,280 ft**. 1 NM ≈ **1.15 SM**.
 
 Q: It is **1430 PDT** (Pacific Daylight Time). What time is it in UTC (Zulu)?
 A: **2130Z**. PDT is UTC − 7, so add 7 hours.
-F: faa:16-5
+B: faa:16-5
 N: Standard time offsets: Eastern −5, Central −6, Mountain −7, Pacific −8. Daylight time is one hour less (EDT −4, CDT −5, MDT −6, PDT −7).
+ID: u16-61dbaa
 
 Q: A flight departs at **1800Z** in winter from an airport on **Central Standard Time**. What is the local time?
 A: **1200 (noon) CST**. CST is UTC − 6.
+B: faa:16-5
 
 Q: What is **magnetic variation**, and how do you apply it?
 A: The angle between **true north and magnetic north** at your location, shown by **isogonic lines** on the chart. **East is least, west is best**: subtract easterly variation from true to get magnetic; add westerly variation.
-F: faa:16-9
+B: faa:16-9
 N: The agonic line is where variation is zero.
+ID: u16-6240bd
 
 Q: True course **090°**, variation **10° W**. What is the magnetic course?
 A: **100°** (west is best: add).
+B: faa:16-9
 
 Q: True course **250°**, variation **7° E**. What is the magnetic course?
 A: **243°** (east is least: subtract).
+B: faa:16-9
 
 Q: Put these in order, from the course drawn on the chart to the number you fly on the compass: compass heading, magnetic heading, true course, true heading.
 A: **True course** (± wind correction) → **true heading** (± variation) → **magnetic heading** (± deviation) → **compass heading**.
-F: faa:16-16
+B: faa:16-16
+ID: u16-62895c
 
 Q: Where do you find the **deviation** for your airplane's compass?
 A: On the **compass correction card** in the cockpit, which lists what to steer for each heading.
-F: faa:8-35
+B: faa:8-35
 R: PHAK ch. 8, 16
+ID: u16-3529fd
 
 Q: What is the difference between **pilotage** and **dead reckoning**?
 A: **Pilotage**: navigating by **visible landmarks** on the chart. **Dead reckoning**: navigating by **computing heading, groundspeed and time** from a known position, with the wind accounted for.
 
 Q: Why do you need a **wind correction angle**?
 A: The wind **drifts** the airplane off course, so you **crab into the wind**: the heading differs from the course by the wind correction angle.
-F: faa:16-15
+B: faa:16-15
+ID: u16-5364cf
 
 Q: How do you find true heading and groundspeed with a **wind triangle**?
 A: Draw the **wind vector**, the **true course line** and an arc equal to the **true airspeed**. The resulting triangle gives the **true heading** (and wind correction angle) and the **groundspeed**.
-F: faa:16-21
+B: faa:16-21
+ID: u16-2ae5a2
 
 Q: What can you compute with an **E6B flight computer**?
 A: **Time, speed and distance, fuel burn, true airspeed, density altitude, wind correction angle and groundspeed**, and unit conversions.
-F: faa:16-18
+B: faa:16-18
+ID: u16-d2187e
 
 Q: How do you measure a **true course** with a plotter?
 A: Draw the course line, then measure its angle against a **meridian** (line of longitude) **near the middle** of the route.
-F: faa:16-18
+B: faa:16-18
+ID: u16-9fdba4
 
 Q: You need to fly **45 NM** at a groundspeed of **120 knots**. How long will it take?
 A: **22.5 minutes** (45 ÷ 120 × 60).
+B: faa:16-18
 
 Q: You cover **24 NM** in **12 minutes**. What is your groundspeed?
 A: **120 knots** (24 NM in 0.2 hour).
+B: faa:16-18
 
 Q: The engine burns **9 gallons per hour**. How much fuel do you need for **1 hour 40 minutes**?
 A: **15 gallons** (9 × 1.67), plus the required reserve.
+B: faa:16-18
 
 Q: What is the **1-in-60 rule**?
 A: A heading error of **1°** puts you about **1 NM off course for every 60 NM** flown.
@@ -85,6 +103,7 @@ N: Example: 5 NM off course after 60 NM means a 5° error.
 
 Q: What is a **VOR**, and what is a **radial**?
 A: A **VHF omnidirectional range** station (108.00–117.95 MHz). A **radial** is a **magnetic bearing from the station**; there are 360 of them.
+B: faa:16-29
 R: PHAK ch. 16; AIM 1-1-3
 
 Q: How do you make sure you are using the right **VOR**?
@@ -93,7 +112,8 @@ R: AIM 1-1-3
 
 Q: On a VOR indicator (CDI), how many degrees is **one dot**, and full-scale deflection?
 A: Each dot is about **2°**; full-scale deflection (5 dots) is **10°** or more off course.
-F: faa:16-29
+B: faa:16-29
+ID: u16-cb803a
 
 Q: Where are you relative to the VOR station?
 F: svg:vor obs=090 dev=0 flag=from
@@ -117,23 +137,27 @@ A: Flying with the course set **opposite your heading** (for example, flying awa
 
 Q: What does an **HSI** add compared with a basic VOR indicator?
 A: It **combines a heading indicator with the course deviation needle**, so the picture shows the course relative to the airplane. Set the course correctly and it never reverse-senses.
-F: faa:16-30
+B: faa:16-30
+ID: u16-636d5e
 
 Q: How do you **track a radial** in a crosswind?
 A: Turn to intercept, then **bracket**: find a heading with a **wind correction angle** that keeps the needle centered, making smaller corrections each time.
-F: faa:16-32
+B: faa:16-32
+ID: u16-91a165
 
 Q: Why does **DME** read more than your ground distance when you are close to the station?
 A: DME measures **slant range** (straight-line distance to the station), which includes your altitude. The error is smallest when you are far away and low.
 
 Q: What does an **NDB/ADF** indicate, and how do you find the bearing to the station?
 A: The ADF needle points to the **station**, showing the **relative bearing**. **Magnetic heading + relative bearing = magnetic bearing to the station**.
-F: faa:16-38
+B: faa:16-38
+ID: u16-8d421e
 
 Q: How many **GPS satellites** are needed for a 3-D position, and what is **RAIM**?
 A: At least **4** for latitude, longitude and altitude. **RAIM** (receiver autonomous integrity monitoring) needs at least **5** to check the integrity of the position.
-F: faa:16-40
+B: faa:16-40
 N: WAAS improves accuracy and integrity. For VFR, cross-check GPS with pilotage and keep a chart handy.
+ID: u16-8ffc12
 
 Q: What are the **4 Cs** if you become lost?
 A: **Climb** (better radio reception and view), **Communicate** (ATC, FSS, 121.5), **Confess** that you are lost, **Comply** with instructions. Many add **Conserve** fuel.
@@ -144,7 +168,8 @@ R: AFH; Private Pilot ACS, Diversion task
 
 Q: How does a sectional chart show **terrain elevation**?
 A: With **contour lines** and **color tints** from green (low) through browns (high), spot elevations, and a **maximum elevation figure** in each quadrangle.
-F: faa:16-25
+B: faa:16-25
+ID: u16-7baff6
 
 Q: What does this sectional chart number in a quadrangle mean?
 F: svg:chart sym=mef
@@ -186,11 +211,13 @@ A: A Class E boundary: on the **shaded side**, Class E begins at **1,200 ft AGL*
 Q: What does this chart area show, and when can you enter it?
 F: svg:chart sym=restricted
 A: A **restricted area**. When it is active, you need permission from the **controlling agency** to enter.
+B: svg:chart sym=restricted lab=1
 R: AIM 3-4-3
 
 Q: What does this chart area show?
 F: svg:chart sym=moa
 A: A **military operations area (MOA)**. VFR flight is allowed, but check whether it is active and stay alert for fast military traffic.
+B: svg:chart sym=moa lab=1
 
 Q: What does this gray line with **VR1257** show?
 F: svg:chart sym=mtr

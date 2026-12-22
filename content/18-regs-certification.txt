@@ -7,11 +7,13 @@
 
 Q: What must you have with you to act as **pilot in command**?
 A: Your **pilot certificate**, a **government-issued photo ID**, and a **medical certificate** (or, under BasicMed, a valid U.S. **driver's license** and the BasicMed requirements met).
-F: faa:1-20
+B: faa:1-20
 R: 14 CFR 61.3
+ID: u18-b6f89f
 
 Q: Who may ask to inspect your **pilot certificate**?
 A: The **FAA**, the **NTSB**, the **TSA**, or any federal, state or local **law enforcement officer**.
+B: faa:1-20
 R: 14 CFR 61.3(l)
 
 Q: What class of **medical certificate** does a private pilot need?
@@ -53,6 +55,7 @@ R: 14 CFR 61.60
 
 Q: Do private pilot and student pilot certificates **expire**?
 A: **No.** A pilot certificate (and a student pilot certificate issued since April 2016) does not expire. Your **privileges** depend on a current medical (or BasicMed), flight review and recency. A **temporary** certificate is valid for **120 days**.
+B: faa:1-20
 R: 14 CFR 61.19
 
 Q: What must a student pilot have before the **first solo**?
@@ -132,6 +135,7 @@ R: 14 CFR Part 1, 91.209, 61.57(b)
 
 Q: Which endorsement do you need to act as PIC of a **complex** airplane?
 A: A one-time **complex endorsement**: training in an airplane with **retractable landing gear, flaps and a controllable-pitch propeller** (or an engine with FADEC).
+B: faa:1-23
 R: 14 CFR 61.31(e)
 
 Q: Which endorsement do you need to act as PIC of a **high-performance** airplane?
@@ -140,6 +144,7 @@ R: 14 CFR 61.31(f)
 
 Q: Which endorsement do you need to act as PIC of a **tailwheel** airplane?
 A: A one-time **tailwheel endorsement** from an instructor after training in normal and crosswind takeoffs and landings, wheel landings and go-arounds.
+B: faa:afh-14-1
 R: 14 CFR 61.31(i)
 
 Q: What extra training is needed to fly a **pressurized airplane** with a service ceiling above **25,000 ft**?
@@ -148,6 +153,7 @@ R: 14 CFR 61.31(g)
 
 Q: When is a **type rating** required?
 A: To act as PIC of a **large aircraft** (more than **12,500 lb** maximum takeoff weight), any **turbojet**-powered airplane, or other aircraft the FAA specifies.
+B: faa:1-24
 R: 14 CFR 61.31(a)
 
 Q: When may a private pilot **log pilot-in-command time**?

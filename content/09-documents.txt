@@ -7,20 +7,24 @@
 
 Q: What is the difference between an **AFM** and a **POH**?
 A: The **Airplane Flight Manual (AFM)** is the **FAA-approved** document for a specific airplane. A **Pilot's Operating Handbook (POH)** is the manufacturer's document; when it contains the FAA-approved material, it can serve as the AFM.
+B: faa:1-16
 
 Q: Name the standard sections of a **POH** in order.
 A: 1 General, 2 **Limitations**, 3 **Emergency procedures**, 4 **Normal procedures**, 5 **Performance**, 6 **Weight and balance / equipment list**, 7 Systems description, 8 Handling, service and maintenance, 9 **Supplements** (10 Safety tips, optional).
 
 Q: What is in the POH **Limitations** section?
 A: FAA-approved limits: **airspeed limits, powerplant limits, weight and loading distribution, flight limits** (approved maneuvers, load factors) and **placards**.
-F: faa:9-5
+B: faa:9-5
+ID: u09-da17a0
 
 Q: How are **engine instruments** color-coded?
 A: **Green arc**: normal operating range. **Yellow arc**: caution range. **Red line**: maximum (or minimum) limit.
-F: faa:9-3
+B: faa:9-3
+ID: u09-ccd013
 
 Q: What is in the POH **Supplements** section?
 A: Information for **optional equipment** installed in that particular airplane, such as a GPS or autopilot, and its limits and procedures.
+B: faa:9-7
 
 Q: Which documents must be **on board** an airplane? (Memory aid: ARROW)
 A: - **A**irworthiness certificate
@@ -28,29 +32,36 @@ A: - **A**irworthiness certificate
 - **R**adio station license (only for **international** flights)
 - **O**perating limitations (AFM/POH, placards, markings)
 - **W**eight and balance data
+B: faa:9-9
+B: faa:9-8
 R: 14 CFR 91.9, 91.203; PHAK ch. 9
 
 Q: Where must the **airworthiness certificate** be displayed?
 A: At the **cabin or cockpit entrance**, where it is **legible to passengers or crew**.
-F: faa:9-9
+B: faa:9-9
 R: 14 CFR 91.203
+ID: u09-66f222
 
 Q: How long does a **standard airworthiness certificate** remain valid?
 A: As long as the airplane is **maintained and inspected** as the regulations require and is not altered beyond its type design. It transfers with the airplane when it is sold.
-F: faa:9-9
+B: faa:9-9
+ID: u09-05aa2f
 
 Q: How long is an **aircraft registration certificate** valid?
 A: **7 years**. It also ends if the airplane is sold, so a new owner must register it again.
-F: faa:9-8
+B: faa:9-8
 N: The FAA extended registrations from 3 to 7 years in January 2023.
 R: 14 CFR 47.40
+ID: u09-29a8e0
 
 Q: What is a **special airworthiness certificate**?
 A: An airworthiness certificate for aircraft outside the standard categories, such as **experimental, light-sport, restricted, primary or special flight permits**.
-F: faa:9-10
+B: faa:9-10
+ID: u09-7aca18
 
 Q: What is a **special flight permit** ("ferry permit")?
 A: Permission to fly an aircraft that **does not currently meet airworthiness requirements but is capable of safe flight**, for example to a base where repairs or an inspection can be done.
+B: faa:9-10
 R: 14 CFR 21.197
 
 Q: Who is primarily responsible for keeping an aircraft in an **airworthy condition**, including complying with ADs?
@@ -122,8 +133,9 @@ R: 14 CFR 91.417
 
 Q: Where in the POH do you look for the **stall speed** at different bank angles and flap settings?
 A: The **Performance** section, in the stall speed chart.
-F: faa:9-6
+B: faa:9-6
 N: Stall speed rises with bank angle (load factor) and is highest with flaps up.
+ID: u09-3898a8
 
 Q: Which documents prove an airplane's **inspections** are current?
 A: The airplane's **maintenance records (logbooks)**: airframe, engine and propeller logbooks with signed entries.

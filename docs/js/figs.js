@@ -273,7 +273,7 @@
         <path d="M190 150V260M210 150V260" stroke="${Y}" stroke-width="3" stroke-dasharray="14 9"/>`;
     } else if (t === 'edgesolid' || t === 'edgedashed' || t === 'nonmove') {
       b = `<rect width="400" height="260" fill="#55595f"/>`;
-      if (t === 'nonmove') b += `<path d="M0 120h400" stroke="${Y}" stroke-width="4" stroke-dasharray="16 10"/><path d="M0 132h400" stroke="${Y}" stroke-width="4"/><g font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-size="13" fill="#fff"><text x="12" y="100">movement area (ATC side)</text><text x="12" y="160">non-movement area (ramp)</text></g>`;
+      if (t === 'nonmove') b += `<path d="M0 120h400" stroke="${Y}" stroke-width="4" stroke-dasharray="16 10"/><path d="M0 132h400" stroke="${Y}" stroke-width="4"/>` + (p.lab ? `<g font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif" font-size="13" fill="#fff"><text x="12" y="100">movement area (ATC side)</text><text x="12" y="160">non-movement area (ramp)</text></g>` : '');
       else b += cl(200, 0, 260) + `<path d="M118 0v260M128 0v260M272 0v260M282 0v260" stroke="${Y}" stroke-width="4" ${t === 'edgedashed' ? 'stroke-dasharray="20 12"' : ''}/>` +
         (t === 'edgesolid' ? `<rect x="0" width="114" height="260" fill="#7b7f62" opacity=".55"/><rect x="286" width="114" height="260" fill="#7b7f62" opacity=".55"/>` : '');
     } else {
@@ -316,9 +316,10 @@
     s += `<rect x="550" y="${Y(2500)}" width="56" height="${g0 - Y(2500)}" fill="${col('D')}" stroke="${ln('D', '#1f5aa6')}" stroke-width="2.5" stroke-dasharray="7 5"/>`;
     s += `<rect x="${X0}" y="${g0}" width="${X1 - X0}" height="${420 - g0}" fill="#8aa26b"/><path d="M${X0} ${g0}H${X1}" stroke="#3d4a2f" stroke-width="3"/>`;
     s += `<path d="M258 ${g0 - 3}h24M453 ${g0 - 3}h24M566 ${g0 - 3}h24M631 ${g0 - 3}h24" stroke="#1d2733" stroke-width="5"/>`;
-    const tick = (a, t) => `<path d="M${X0 - 8} ${Y(a)}h8" stroke="#555" stroke-width="1.5"/><text x="${X0 - 12}" y="${Y(a) + 6}" font-size="17" fill="#2b3440" text-anchor="end">${t}</text>`;
+    const showText = !hl || !!p.lab;
+    const tick = (a, t) => `<path d="M${X0 - 8} ${Y(a)}h8" stroke="#555" stroke-width="1.5"/>` + (showText ? `<text x="${X0 - 12}" y="${Y(a) + 6}" font-size="17" fill="#2b3440" text-anchor="end">${t}</text>` : '');
     s += tick(60000, 'FL 600') + tick(18000, '18,000 MSL') + tick(14500, '14,500 MSL') + tick(10000, '10,000 MSL') + tick(4000, '4,000 AGL') + tick(1200, '1,200 AGL') + tick(700, '700 AGL');
-    if (!hl) {
+    if (showText) {
       const L = (x, y, t) => `<text x="${x}" y="${y}" font-size="26" font-weight="700" fill="#1d2733" text-anchor="middle">${t}</text>`;
       s += L(420, Y(36000), 'A') + L(270, Y(7600), 'B') + L(465, Y(3500), 'C') + L(578, Y(1500), 'D') + L(470, Y(13000), 'E') + L(360, Y(500), 'G') + L(643, Y(380), 'E');
     }
@@ -357,10 +358,10 @@
       }
       case 'restricted':
         b += `<rect x="60" y="40" width="240" height="160" fill="none" stroke="${BL}" stroke-width="2"/><rect x="66" y="46" width="228" height="148" fill="none" stroke="${BL}" stroke-width="9" stroke-dasharray="2 5" opacity=".9"/>
-          <text x="180" y="122" font-size="20" fill="${BL}" text-anchor="middle" font-weight="700">R-2508</text>`; break;
+          ` + (p.lab ? `<text x="180" y="122" font-size="20" fill="${BL}" text-anchor="middle" font-weight="700">R-2508</text>` : ''); break;
       case 'moa':
         b += `<rect x="60" y="40" width="240" height="160" fill="none" stroke="${MG}" stroke-width="2"/><rect x="66" y="46" width="228" height="148" fill="none" stroke="${MG}" stroke-width="9" stroke-dasharray="2 5" opacity=".9"/>
-          <text x="180" y="122" font-size="18" fill="${MG}" text-anchor="middle" font-weight="700">BULL RUN MOA</text>`; break;
+          ` + (p.lab ? `<text x="180" y="122" font-size="18" fill="${MG}" text-anchor="middle" font-weight="700">BULL RUN MOA</text>` : ''); break;
       case 'mtr':
         b += `<path d="M10 190L150 110L350 70" stroke="#6b6f74" stroke-width="2.5" fill="none"/><path d="M140 104l12 6-12 8" stroke="#6b6f74" stroke-width="2.5" fill="none"/><text x="214" y="82" font-size="17" fill="#55595e" font-weight="700" transform="rotate(-11 214 82)">VR1257</text>`; break;
       case 'obst':
@@ -416,7 +417,7 @@
     }
     const arrowAt = (x, y, a) => `<path d="M0 -8L9 8H-9Z" fill="#fff" transform="translate(${x} ${y}) rotate(${a})"/>`;
     s += arrowAt(80, 150, 270) + arrowAt(20, 196, 180) + arrowAt(225, 240, 90) + arrowAt(432, 196, 0) + arrowAt(370, 150, 270);
-    if (!hl) {
+    if (!hl || p.lab) {
       const L = (x, y, t) => `<text x="${x}" y="${y}" font-size="17" fill="#fff" font-weight="700" text-anchor="middle" paint-order="stroke" stroke="#3f5a2a" stroke-width="3">${t}</text>`;
       s += L(84, 138, 'Departure') + L(66, 192, 'Cross-') + L(66, 211, 'wind') + L(300, 268, 'Downwind') + L(392, 192, 'Base') + L(372, 138, 'Final') + L(118, 300, '45° entry');
     }

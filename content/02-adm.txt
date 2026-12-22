@@ -7,6 +7,7 @@
 
 Q: What is **aeronautical decision-making (ADM)**?
 A: A **systematic approach to the mental process** pilots use to consistently choose the best course of action in response to a given set of circumstances.
+B: faa:2-3
 
 Q: In risk management, what is a **hazard**?
 A: A **present condition, event, object or circumstance** that could lead to or contribute to an unplanned or undesirable event, such as an accident.
@@ -14,46 +15,58 @@ N: Example: a nick in the propeller, a low ceiling, or a pilot who slept four ho
 
 Q: In risk management, what is **risk**?
 A: The **future impact of a hazard** that is not controlled or eliminated, judged by how **likely** it is and how **severe** the outcome would be.
+B: faa:2-5
 
 Q: How does a **risk matrix** rate a hazard?
 A: By crossing **likelihood** (probable, occasional, remote, improbable) with **severity** (catastrophic, critical, marginal, negligible). High likelihood and high severity means high risk.
-F: faa:2-5
+B: faa:2-5
+ID: u02-3cfaa5
 
 Q: Name the five **hazardous attitudes**.
 A: **Anti-authority, impulsivity, invulnerability, macho and resignation**.
-F: faa:2-4
+B: faa:2-4
+ID: u02-4f371a
 
 Q: Hazardous attitude **anti-authority** ("Don't tell me."): what is the antidote?
 A: **"Follow the rules. They are usually right."**
+B: faa:2-4
 
 Q: Hazardous attitude **impulsivity** ("Do it quickly."): what is the antidote?
 A: **"Not so fast. Think first."**
+B: faa:2-4
 
 Q: Hazardous attitude **invulnerability** ("It won't happen to me."): what is the antidote?
 A: **"It could happen to me."**
+B: faa:2-4
 
 Q: Hazardous attitude **macho** ("I can do it."): what is the antidote?
 A: **"Taking chances is foolish."**
+B: faa:2-4
 
 Q: Hazardous attitude **resignation** ("What's the use?"): what is the antidote?
 A: **"I'm not helpless. I can make a difference."**
+B: faa:2-4
 
 Q: A pilot thinks "Rules are for other people; this rule doesn't apply to me." Which hazardous attitude is this?
 A: **Anti-authority**.
+B: faa:2-4
 N: Antidote: "Follow the rules. They are usually right."
 
 Q: A pilot believes accidents happen to others but never to them. Which hazardous attitude is this?
 A: **Invulnerability**.
+B: faa:2-4
 N: Antidote: "It could happen to me."
 
 Q: A pilot gives up when things go wrong, leaving the outcome to luck or to others. Which hazardous attitude is this?
 A: **Resignation**.
+B: faa:2-4
 N: Antidote: "I'm not helpless. I can make a difference."
 
 Q: What does the **PAVE** checklist stand for?
 A: **P**ilot, **A**ircraft, en**V**ironment, **E**xternal pressures.
-F: faa:2-7
+B: faa:2-7
 N: A preflight tool for identifying risk in each of the four areas.
+ID: u02-1d4b3d
 
 Q: What does the **IMSAFE** checklist stand for?
 A: **I**llness, **M**edication, **S**tress, **A**lcohol, **F**atigue, **E**motion.
@@ -61,26 +74,32 @@ N: A personal fitness check before every flight.
 
 Q: What are the three steps of the **3P model**?
 A: **Perceive** the hazards, **Process** them to judge the risk, **Perform** risk management (eliminate or mitigate).
+B: faa:2-11
 N: Repeat the cycle continuously in flight.
 
 Q: What are the **5Ps** of risk management?
 A: **Plan, Plane, Pilot, Passengers, Programming** (automation and avionics).
-F: faa:2-9
+B: faa:2-9
 N: Review them at key decision points: preflight, before takeoff, cruise, before descent, and before the final approach fix or pattern entry.
+ID: u02-89ad8e
 
 Q: What does the **DECIDE** model stand for?
 A: **D**etect a change, **E**stimate the need to react, **C**hoose a desirable outcome, **I**dentify actions, **D**o the best option, **E**valuate the effect.
-F: faa:2-14
+B: faa:2-14
+ID: u02-110f90
 
 Q: What does the **CARE** checklist help you review when assessing a hazard?
 A: **C**onsequences, **A**lternatives, **R**eality, **E**xternal pressures.
+B: faa:2-12
 
 Q: What are the four ways to handle a risk under **TEAM**?
 A: **T**ransfer, **E**liminate, **A**ccept, **M**itigate.
+B: faa:2-13
 
 Q: In what three timeframes can risk management take place?
 A: **In-depth** (on the ground, with plenty of time), **deliberate** (planning in flight, some time) and **time-critical** (quick decisions during an event).
-F: faa:2-10
+B: faa:2-10
+ID: u02-7d1450
 
 Q: What are **personal minimums**?
 A: **Your own limits** for weather, wind, runway, currency and fitness, set **above** the legal minimums based on your experience.
@@ -88,6 +107,7 @@ N: Write them down before you need them, and do not lower them in the moment.
 
 Q: What is **single-pilot resource management (SRM)**?
 A: Managing **all available resources** (people, equipment, automation, information) before and during flight so a single pilot can make good decisions.
+B: faa:2-17
 N: Resources include ATC, flight service, passengers, checklists and the autopilot.
 
 Q: What is **situational awareness**?
@@ -95,16 +115,19 @@ A: An accurate perception and understanding of **all the factors and conditions*
 
 Q: What is the operational pitfall **"get-there-itis"** (continuing VFR into deteriorating weather)?
 A: **Fixating on the destination** while ignoring alternatives and worsening conditions.
-F: faa:2-15
+B: faa:2-15
 N: A leading cause of VFR-into-IMC accidents. Always have an out.
+ID: u02-fb7f7c
 
 Q: What is **scud running**?
 A: **Pushing below low clouds** to stay VFR, trying to keep visual contact with the ground.
+B: faa:2-15
 N: It leads to controlled flight into terrain or obstacles and inadvertent instrument conditions.
 
 Q: Name common **operational pitfalls** from the PHAK.
 A: Peer pressure, mind set, get-there-itis, duck-under syndrome, scud running, continuing VFR into instrument conditions, getting behind the aircraft, loss of positional or situational awareness, operating without adequate fuel reserves, descent below the minimum en route altitude, flying outside the envelope, and neglect of flight planning, preflight or checklists.
-F: faa:2-15
+B: faa:2-15
+ID: u02-249e7a
 
 Q: What is the difference between **acute** and **chronic** stress?
 A: **Acute** stress is an immediate reaction to a real or perceived threat. **Chronic** stress builds up over time, when demands exceed a person's ability to cope.
@@ -112,6 +135,8 @@ N: Pilots with chronic stress should not fly.
 
 Q: Why is **automation complacency** a risk?
 A: Pilots can stop monitoring, lose proficiency in hand flying and lose situational awareness. Know what the automation is doing and be ready to fly by hand.
+B: faa:2-23
 
 Q: How should you handle **workload** to avoid being overloaded?
 A: **Plan ahead**, do tasks during low-workload phases (such as cruise), prioritize, and know your limits. Fly the airplane first: aviate, navigate, communicate.
+B: faa:2-19

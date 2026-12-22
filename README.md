@@ -13,11 +13,16 @@ and night flying, and the knowledge test and checkride.
   steps 1m 10m, graduating interval 1 day, easy interval 4 days, starting ease
   250%, Again / Hard / Good / Easy with the next interval shown on each button,
   leech detection, 4 AM day rollover. All settings can be changed in the app.
-- **Pictures:** 214 figures from the PHAK, plus 97 drawn instrument and chart
-  drills (altimeter, airspeed indicator, attitude indicator, turn coordinator,
-  heading indicator, VOR, VASI/PAPI, signs and markings, airspace, sectional
-  chart symbols, light gun signals, taxi wind, position lights, fronts).
-- **Offline:** a service worker caches the whole app (about 10 MB) on first visit.
+- **Pictures:** 249 figures from the PHAK and 34 from the Airplane Flying
+  Handbook, plus 97 drawn instrument and chart drills (altimeter, airspeed
+  indicator, attitude indicator, turn coordinator, heading indicator, VOR,
+  VASI/PAPI, signs and markings, airspace, sectional chart symbols, light gun
+  signals, taxi wind, position lights, fronts). Pictures sit on the answer side,
+  so they never give the answer away. Only drills whose question is the picture
+  (read this altimeter, name this airspace) show a drawing on the question side,
+  without the labels that would answer it; the labels appear when you flip the
+  card.
+- **Offline:** a service worker caches the whole app (about 13 MB) on first visit.
 
 ## Folders
 
@@ -25,7 +30,7 @@ and night flying, and the knowledge test and checkride.
 | --- | --- |
 | `content/` | The cards, one text file per unit. Edit these, then build. |
 | `docs/` | The finished web app, which GitHub Pages serves. `cards.js`, `sw.js` and `img/faa/` are generated. |
-| `figures/faa/` | Every cropped PHAK figure (WebP). The build copies the ones cards use into `docs/img/faa/`. |
+| `figures/faa/` | Every cropped FAA figure (WebP): PHAK figures by number, Airplane Flying Handbook ones starting `afh-`. The build copies the ones cards use into `docs/img/faa/`. |
 | `tools/` | `build.mjs` (builds the app from `content/`) and the offline service worker template. |
 | `test/` | Scheduler tests and screenshot scripts. |
 
@@ -39,17 +44,29 @@ and night flying, and the knowledge test and checkride.
 @ref PHAK (FAA-H-8083-25C), ch. 8
 
 Q: Which instruments use the **pitot-static system**?
-F: faa:8-1
 A: Airspeed indicator, altimeter and vertical speed indicator.
+B: faa:8-1
 N: Optional note shown under the answer.
 R: Optional source; defaults to the unit's @ref.
 ```
 
-`F:` is a picture on the question side and `B:` one on the answer side. Use
-`faa:<figure>` for a PHAK figure in `figures/faa/`, or `svg:<drawing> key=value`
-for a drawn drill (see `docs/js/figs.js`). `**bold**` and `- ` bullet lines work.
-A card keeps its progress as long as its question (and question picture) stays
-the same.
+`B:` is a picture on the answer side and `F:` one on the question side. Put
+pictures on the answer side so they can't give the answer away. Use `F:` only for
+a drill whose question is the picture (read this instrument, name this
+airspace), drawn without the labels that answer it.
+
+Use `faa:<figure>` for a PHAK figure or `faa:afh-<figure>` for an Airplane Flying
+Handbook figure in `figures/faa/`, or `svg:<drawing> key=value` for a drawn drill
+(see `docs/js/figs.js`). When a drill hides its labels, add the same drawing with
+`lab=1` as a `B:` line: once the card is flipped, the labeled drawing takes the
+place of the question one. `**bold**` and `- ` bullet lines work.
+
+Progress is stored by card id. The id comes from the question text and its `F:`
+pictures, so rewording a question or changing its question picture gives it a
+new id, and its progress would no longer show. To keep it, add `ID: <old id>`
+to the card (the ids are in `docs/cards.js`). The build stops if an id from the
+last build has gone; run it with `--allow-removed` only when you mean to remove
+cards.
 
 ## Build and run
 

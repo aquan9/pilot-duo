@@ -9,11 +9,13 @@ Q: Which instruments use the **pitot-static system**, and which pressure does ea
 A: - **Airspeed indicator**: pitot (ram) pressure **and** static pressure
 - **Altimeter**: static pressure only
 - **Vertical speed indicator**: static pressure only
-F: faa:8-1
+B: faa:8-1
+ID: u08-4079ca
 
 Q: How does an **altimeter** sense altitude?
 A: Sealed **aneroid wafers** expand as static pressure drops with altitude and contract as it rises. Linkages turn the pointers.
-F: faa:8-2
+B: faa:8-2
+ID: u08-ae39c2
 
 Q: Read this altimeter.
 F: svg:altimeter alt=10180 set=29.92
@@ -32,6 +34,7 @@ N: The short pointer is near 8 but not past it, so it is 7,000-something; the lo
 
 Q: What do you set in the altimeter's **Kollsman window**?
 A: The **altimeter setting** (local pressure corrected to sea level), in inches of mercury or hectopascals. Then the altimeter reads height above **mean sea level**.
+B: faa:8-2
 
 Q: Name the five types of **altitude**.
 A: - **Indicated**: read from the altimeter
@@ -42,15 +45,18 @@ A: - **Indicated**: read from the altimeter
 
 Q: You fly from **high pressure to low pressure** without resetting the altimeter. How does the altimeter read?
 A: It reads **higher than your true altitude**: you are lower than you think. "From high to low, look out below."
-F: faa:8-3
+B: faa:8-3
+ID: u08-740cde
 
 Q: How does **colder-than-standard air** affect the altimeter?
 A: In cold air the altimeter reads **higher than true altitude**: you are lower than indicated. In warm air you are higher than indicated.
-F: faa:8-3
+B: faa:8-3
 N: Memory aid: "From hot to cold, look out below."
+ID: u08-5054d2
 
 Q: The altimeter setting is 30.12 but you have 29.92 set. On the ground at a 1,000-ft field, what will it read?
 A: About **800 feet**: 0.20 inch too low a setting means 200 feet too low a reading. Each 0.01 in is about 10 feet.
+B: faa:8-2
 
 Q: Which altimeter setting do you use **below 18,000 feet MSL**? At and above?
 A: **Below 18,000 ft**: the current setting of a station **within 100 NM** along the route. **At and above 18,000 ft**: **29.92**.
@@ -58,14 +64,17 @@ R: 14 CFR 91.121
 
 Q: Before takeoff, how close to **field elevation** should the altimeter read with the current setting?
 A: Within **75 feet**. If not, the altimeter's accuracy is questionable.
+B: faa:8-2
 
 Q: What does the **vertical speed indicator** show, and what is its lag?
 A: **Trend** (climbing or descending) immediately, and the **rate** in feet per minute after about **6 to 9 seconds**, once the pressure difference stabilizes.
-F: faa:8-5
+B: faa:8-5
+ID: u08-235b5e
 
 Q: How does the **airspeed indicator** work?
 A: It measures the difference between **pitot (ram) pressure and static pressure**. The faster the airplane, the bigger the difference.
-F: faa:8-7
+B: faa:8-7
+ID: u08-2abe88
 
 Q: What does the **white arc** on the airspeed indicator show?
 A: The **flap operating range**. Bottom: **VS0**, stall speed in landing configuration. Top: **VFE**, maximum flap extended speed.
@@ -94,6 +103,7 @@ A: **85 knots: VFE**, the **maximum flap extended speed**, at the top of the whi
 
 Q: Which important V-speeds are **not marked** on a light airplane's airspeed indicator?
 A: **VA** (maneuvering speed), **VX** (best angle of climb), **VY** (best rate of climb) and landing gear speeds **VLO/VLE**. Find them in the POH.
+B: faa:8-8
 
 Q: Define **indicated, calibrated, true airspeed** and **groundspeed**.
 A: - **IAS**: read from the airspeed indicator
@@ -106,31 +116,37 @@ A: TAS is **higher** than IAS at altitude, by roughly **2% per 1,000 feet**, bec
 
 Q: The **pitot tube and its drain hole are both blocked**. What does the airspeed indicator do?
 A: It acts like an **altimeter**: it shows **higher airspeed as you climb** and lower as you descend, and does not respond to real speed changes.
-F: faa:8-10
+B: faa:8-10
 N: Pitot icing is the usual cause. Turn on pitot heat.
+ID: u08-41d16a
 
 Q: The pitot tube's **ram air inlet is blocked but the drain hole is open**. What does the airspeed indicator do?
 A: The pressure in the line bleeds out the drain, so the airspeed indicator **drops to zero**.
-F: faa:8-9
+B: faa:8-9
+ID: u08-b69f8c
 
 Q: The **static port is blocked**. What happens to each pitot-static instrument?
 A: - **Altimeter**: frozen at the altitude where the blockage happened
 - **VSI**: stays at **zero**
 - **Airspeed**: reads **too low when climbing** and **too high when descending**
-F: faa:8-11
+B: faa:8-11
+ID: u08-114371
 
 Q: What happens when you open the **alternate static source** (inside the cabin)?
 A: Cabin pressure is slightly lower than outside, so the **altimeter reads a little high**, the **airspeed reads a little high** and the **VSI briefly shows a climb**.
+B: faa:8-1
 
 Q: Which two properties of a **gyroscope** do flight instruments use?
 A: **Rigidity in space** (it keeps its position) and **precession** (a force on it is felt 90° ahead in the direction of rotation).
-F: faa:8-18
+B: faa:8-18
 B: faa:8-19
+ID: u08-93972d
 
 Q: In a typical light airplane, which instruments run on the **vacuum system**?
 A: The **attitude indicator** and the **heading indicator**. The **turn coordinator** is usually **electric**, so a vacuum failure leaves you a working turn instrument.
-F: faa:8-20
+B: faa:8-20
 N: Check the suction gauge during runup, typically 4.5 to 5.5 in Hg (see the POH).
+ID: u08-6d50a7
 
 Q: Read this attitude indicator: bank and pitch?
 F: svg:ai bank=30 pitch=0
@@ -148,10 +164,12 @@ A: **Wings level, nose 5° down**: a straight descent.
 
 Q: What does the **turn coordinator** show?
 A: **Rate of roll and rate of turn** (the miniature airplane) and **coordination** (the ball in the inclinometer). It gives **no pitch information**.
-F: faa:8-21
+B: faa:8-21
+ID: u08-bae709
 
 Q: What is a **standard-rate turn**?
 A: A turn of **3° per second**: a full 360° turn in **2 minutes**. The miniature airplane's wing is on the turn index mark.
+B: faa:8-21
 N: Rule of thumb for the bank angle needed: TAS in knots ÷ 10, plus 7. At 100 knots, about 17°.
 
 Q: Read this turn coordinator. What is happening, and how do you fix it?
@@ -176,30 +194,37 @@ B: faa:8-25
 
 Q: Why must the **heading indicator** be reset to the magnetic compass in flight?
 A: Because of **precession** (bearing friction), it **drifts**. Check and reset it about every **15 minutes**, in straight-and-level, unaccelerated flight.
-F: faa:8-25
+B: faa:8-25
+ID: u08-211970
 
 Q: What is magnetic **variation**, and what is **deviation**?
 A: **Variation**: the angle between **true north and magnetic north**, which changes with your location (shown by isogonic lines).
 **Deviation**: compass error caused by **magnetic fields in the airplane** itself, shown on the compass correction card.
-F: faa:8-33
+B: faa:8-33
 B: faa:8-35
+ID: u08-dba3a3
 
 Q: What is the **northerly turning error** in the Northern Hemisphere?
 A: Caused by **magnetic dip**. Turning **from a northerly heading**, the compass first swings the **wrong way** and **lags**; turning **from a southerly heading**, it **leads**. Rollout rule: **undershoot north, overshoot south** (UNOS).
-F: faa:8-36
+B: faa:8-36
+ID: u08-9d15d9
 
 Q: What is the compass **acceleration error**?
 A: On an **east or west** heading, **accelerating** makes the compass show a turn toward **north**, and **decelerating** shows a turn toward **south**: **ANDS** (accelerate north, decelerate south).
-F: faa:8-37
+B: faa:8-37
+ID: u08-e59b26
 
 Q: When is the **magnetic compass** accurate?
 A: Only in **straight, level, unaccelerated flight**. Read it after the card settles.
-F: faa:8-32
+B: faa:8-32
+ID: u08-57fc91
 
 Q: In a glass cockpit, what replaces the gyros and the pitot-static mechanisms?
 A: An **AHRS** (attitude and heading reference system) provides attitude and heading, and an **air data computer (ADC)** turns pitot and static pressure into airspeed, altitude and vertical speed.
-F: faa:8-12
+B: faa:8-12
+ID: u08-91e39d
 
 Q: What should the instruments do in a **taxi turn** before flight?
 A: The **turn coordinator** shows a turn with the **ball moving outward** (to the outside of the turn); the **heading indicator and compass** turn the correct way; the **attitude indicator** stays steady (no more than about 5° of bank).
+B: faa:8-21
 R: PHAK ch. 8; AFH ch. 2

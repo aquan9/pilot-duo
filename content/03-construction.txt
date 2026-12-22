@@ -7,88 +7,108 @@
 
 Q: What are the **four forces** acting on an airplane in flight?
 A: **Lift, weight, thrust and drag**.
-F: faa:3-1
+B: faa:3-1
+ID: u03-2f500a
 
 Q: What are the three **axes** of an airplane and the motion around each?
 A: - **Longitudinal** (nose to tail): **roll**, controlled by ailerons
 - **Lateral** (wingtip to wingtip): **pitch**, controlled by the elevator
 - **Vertical**: **yaw**, controlled by the rudder
-F: faa:3-2
+B: faa:3-2
 N: All three axes pass through the center of gravity.
+ID: u03-eae60c
 
 Q: What are the **five major components** of most airplanes?
 A: **Fuselage, wings, empennage, landing gear and powerplant**.
-F: faa:3-4
+B: faa:3-4
+ID: u03-109581
 
 Q: What is the **fuselage**?
 A: The **central body** of the airplane. It holds the crew, passengers and cargo and is the attachment point for the other major components.
+B: faa:3-4
 
 Q: What is the difference between **truss** and **monocoque** construction?
 A: A **truss** carries loads through a framework of tubes or beams. A **monocoque** shell carries the loads mostly in its **skin**, which is supported by formers and bulkheads.
+B: faa:3-14
 
 Q: What is **semimonocoque** construction, used in most modern airplanes?
 A: A shell whose skin is reinforced by a substructure of **formers, bulkheads and longitudinal stringers**, so the loads are shared by skin and frame.
-F: faa:3-14
+B: faa:3-14
+ID: u03-741cf8
 
 Q: Name the main internal and external parts of a wing.
 A: **Spars** (main lengthwise beams), **ribs** (give the airfoil shape), **stringers**, and the **skin**, with **ailerons** at the outer trailing edge and **flaps** at the inner trailing edge.
-F: faa:3-7
+B: faa:3-7
+ID: u03-65fa30
 
 Q: What is a **cantilever** wing?
 A: A wing with **no external bracing**: all supporting structure is inside the wing. A semi-cantilever wing uses external struts.
 
 Q: What is the **empennage**, and what does it include?
 A: The **tail section**: the **vertical stabilizer and rudder**, the **horizontal stabilizer and elevator**, and usually **trim tabs**.
-F: faa:3-10
+B: faa:3-10
+ID: u03-f25447
 
 Q: What is a **stabilator**?
 A: A **one-piece horizontal stabilizer** that pivots as a whole to control pitch, instead of a fixed stabilizer with a hinged elevator.
-F: faa:3-11
+B: faa:3-11
 N: It uses an antiservo tab to give control feel and prevent overcontrol.
+ID: u03-e787cf
 
 Q: Which surfaces are the **primary flight controls**?
 A: **Ailerons, elevator (or stabilator) and rudder**.
+B: faa:6-4
 
 Q: Which devices are **secondary flight controls**?
 A: **Flaps, leading edge devices, spoilers and trim systems**.
+B: faa:3-8
 
 Q: What is the difference between **tricycle** and **conventional (tailwheel)** landing gear?
 A: **Tricycle** gear has a **nosewheel** in front of the main wheels. **Conventional** gear has a **tailwheel**, with the main wheels ahead of the center of gravity.
+B: faa:afh-14-1
 N: Tailwheel airplanes are more prone to ground loops because the CG is behind the main wheels.
 
 Q: What landing gear types are used besides wheels?
 A: **Floats** for water and **skis** for snow and ice.
-F: faa:3-12
+B: faa:3-12
+ID: u03-ba6b6a
 
 Q: What are the parts of the **powerplant**?
 A: The **engine, propeller, cowling and firewall**, plus their systems.
-F: faa:3-13
+B: faa:3-13
+ID: u03-f70d37
 
 Q: What is the purpose of the **firewall**?
 A: To **separate the engine compartment from the cabin**, protecting occupants from engine fire, heat and fumes.
 
 Q: Where are the wings placed on **high-wing** and **low-wing** airplanes?
 A: **High-wing**: on top of the fuselage. **Low-wing**: at the bottom of the fuselage. A mid-wing is in between.
-F: faa:3-6
+B: faa:3-6
 N: A biplane has two wings, one above the other.
+ID: u03-3cdf93
 
 Q: Why is damage to **composite** structure harder to detect?
 A: Composites can be **damaged internally (delamination) without a visible dent**, so impacts may leave little sign on the surface.
+B: faa:3-16
 N: Composites give smooth, strong, corrosion-resistant structures but need careful inspection and protection from heat and lightning.
 
 Q: Which instruments are **performance instruments**?
 A: Instruments that show actual performance: **altimeter, airspeed indicator, vertical speed indicator, heading indicator and turn indicator**.
-F: faa:3-19
+B: faa:3-19
+ID: u03-c31750
 
 Q: Which instruments are **control instruments**?
 A: The **attitude indicator** and the **power instruments** (tachometer and, if installed, manifold pressure gauge).
-F: faa:3-20
+B: faa:3-20
 N: You set attitude and power on the control instruments and check the result on the performance instruments.
+ID: u03-a5e70f
 
 Q: What do the **PFD** and **MFD** of a glass cockpit show?
 A: The **primary flight display** shows the flight instruments (attitude, airspeed, altitude, heading, vertical speed). The **multifunction display** shows the moving map, engine data, traffic, terrain and weather.
-F: faa:8-12
+B: faa:8-12
 R: PHAK ch. 3, 8
+ID: u03-227d96
 
 Q: How do the ailerons move when you turn the control wheel left?
 A: The **left aileron goes up** and the **right aileron goes down**, so the right wing gains lift and the airplane rolls left.
+B: faa:6-4

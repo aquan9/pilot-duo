@@ -80,7 +80,7 @@ for (const f of files) {
     for (const spec of [...(c.f || []), ...(c.b || [])]) {
       if (spec.startsWith('faa:')) {
         const id = spec.slice(4);
-        if (!/^\d+-\d+$/.test(id) || !fs.existsSync(path.join(FIGSRC, id + '.webp'))) err(file, c._line, 'missing FAA figure ' + id);
+        if (!/^(afh-)?\d+-\d+$/.test(id) || !fs.existsSync(path.join(FIGSRC, id + '.webp'))) err(file, c._line, 'missing FAA figure ' + id);
         else figUse.set(id, (figUse.get(id) || 0) + 1);
       } else if (spec.startsWith('svg:')) {
         const name = spec.slice(4).trim().split(/\s+/)[0];
@@ -104,6 +104,21 @@ units.sort((a, b) => a.n - b.n);
 units.forEach((u, i) => { if (u.n !== i + 1) err(CONTENT + '/' + u.id, 1, `unit numbers must run 1..N, found ${u.n} at position ${i + 1}`); });
 
 if (errors.length) { console.error(errors.join('\n')); console.error(`\n${errors.length} problem(s).`); process.exit(1); }
+
+// Progress is stored by card id (on the device, in the Claude version and in backups).
+// Refuse to drop an id that the last build had, so an edit can't quietly reset someone's cards.
+const prevFile = path.join(APP, 'cards.js');
+if (fs.existsSync(prevFile) && !process.argv.includes('--allow-removed')) {
+  const prev = (fs.readFileSync(prevFile, 'utf8').match(/"id":"u\d+-[^"]+"/g) || []).map(s => s.slice(6, -1));
+  const now = new Set(units.flatMap(u => u.cards.map(c => c.id)));
+  const gone = prev.filter(id => !now.has(id));
+  if (gone.length) {
+    console.error(`${gone.length} card id(s) from the last build are gone, so progress on them would no longer show:\n  ${gone.join('\n  ')}`);
+    console.error('If you reworded a question or changed its front picture, add "ID: <old id>" to that card to keep its progress.');
+    console.error('If you removed these cards on purpose, run the build again with --allow-removed.');
+    process.exit(1);
+  }
+}
 
 const total = units.reduce((s, u) => s + u.cards.length, 0);
 const out = {

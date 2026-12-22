@@ -7,7 +7,8 @@
 
 Q: In **straight-and-level, unaccelerated flight**, how do the four forces relate?
 A: **Lift equals weight** and **thrust equals drag**. The forces are in balance.
-F: faa:5-1
+B: faa:5-1
+ID: u05-5fe607
 
 Q: In the lift equation, what happens to lift if you **double the airspeed** at the same angle of attack?
 A: Lift becomes **four times as great**, because lift varies with the **square of the velocity**.
@@ -15,12 +16,14 @@ N: L = ½ ρ V² S CL: air density, velocity squared, wing area and the lift coe
 
 Q: To hold altitude while you **slow down**, what must you do with angle of attack?
 A: **Increase the angle of attack**, so the slower wing still makes enough lift.
-F: faa:5-3
+B: faa:5-3
+ID: u05-b0ee43
 
 Q: What causes a wing to **stall**?
 A: Exceeding the **critical angle of attack**. Airflow separates from the upper surface and lift drops sharply.
-F: faa:5-5
+B: faa:5-5
 N: A stall can happen at any airspeed, in any attitude and at any power setting. The only cure is to reduce the angle of attack.
+ID: u05-3839bc
 
 Q: What are the three kinds of **parasite drag**?
 A: **Form drag, interference drag and skin friction drag**.
@@ -28,89 +31,108 @@ N: Parasite drag is drag not caused by making lift. It increases with the square
 
 Q: What is **induced drag**, and how does it change with airspeed?
 A: Drag that comes from **producing lift**. It is greatest at **low airspeed and high angle of attack** and decreases as airspeed increases.
-F: faa:5-6
+B: faa:5-6
+ID: u05-8d40fb
 
 Q: Where on the total drag curve is **L/D max**, and why does it matter?
 A: At the airspeed where **total drag is lowest** (where parasite and induced drag are equal). It gives the **best lift-to-drag ratio**, which is where the best glide speed comes from.
-F: faa:5-6
+B: faa:5-6
+ID: u05-881325
 
 Q: What creates **wingtip vortices**?
 A: High-pressure air under the wing flows **around the wingtip to the low-pressure area on top**, forming a rotating vortex behind each tip.
-F: faa:5-12
+B: faa:5-12
 N: Vortices are a by-product of lift, so they exist whenever the wing is producing lift.
+ID: u05-dd8659
 
 Q: When are wingtip vortices **strongest**?
 A: When the generating aircraft is **heavy, clean (gear and flaps up) and slow**.
+B: faa:5-12
 R: AIM 7-4-3; PHAK ch. 5
 
 Q: How do wake vortices from a large aircraft behave **in the air**?
 A: They **sink** below the generating aircraft's flight path, slowing and weakening over time. Avoid flying **below and behind** a large aircraft, within about 1,000 feet below its path.
-F: faa:5-13
+B: faa:5-13
 R: AIM 7-4-4; PHAK ch. 5
+ID: u05-42aadd
 
 Q: How do wake vortices behave **near the ground**, and which wind is most dangerous?
 A: Close to the ground they **move sideways outward** at a few knots. A light crosswind can hold the upwind vortex over the runway, and a **light quartering tailwind** can push vortices forward into the touchdown zone. That needs the most caution.
-F: faa:5-15
+B: faa:5-15
 R: AIM 7-4-4
+ID: u05-80d46b
 
 Q: Landing behind a **larger aircraft that just landed** on the same runway: how do you avoid its wake?
 A: Stay **at or above its final approach path**, note where it touched down, and **land beyond its touchdown point**.
-F: faa:5-14
+B: faa:5-14
 R: AIM 7-4-6
+ID: u05-f7acad
 
 Q: Taking off behind a **larger aircraft that just departed**: how do you avoid its wake?
 A: Note its **rotation point**, **lift off before that point**, and climb **above its climb path** until you can turn clear.
-F: faa:5-14
+B: faa:5-14
 R: AIM 7-4-6
+ID: u05-17cdbb
 
 Q: Landing behind a **larger aircraft that just departed** from the same runway: where should you touch down?
 A: **Before its rotation point**, where it was still on the ground and not making vortices.
+B: faa:5-14
 R: AIM 7-4-6
 
 Q: What is **ground effect**, and when does it occur?
 A: Reduced upwash, downwash and wingtip vortices when flying **within about one wingspan of the surface**. The result is **less induced drag**.
-F: faa:5-16
+B: faa:5-16
+ID: u05-66bc1d
 
 Q: What are the hazards of **ground effect on takeoff**?
 A: The airplane may **lift off below the recommended speed**. As it climbs out of ground effect, induced drag rises and it may **settle back** to the runway or stall.
-F: faa:5-17
+B: faa:5-17
+ID: u05-91d1d9
 
 Q: What does ground effect do during a **landing flare**?
 A: The reduced drag makes the airplane **float** farther down the runway, especially if it arrives with extra speed.
+B: faa:5-17
 
 Q: Define **positive, neutral and negative static stability**.
 A: The **initial tendency** after being disturbed:
 - **Positive**: return to the original state
 - **Neutral**: stay in the new state
 - **Negative**: keep moving away
-F: faa:5-21
+B: faa:5-21
+ID: u05-a04acb
 
 Q: What is **dynamic stability**?
 A: The airplane's response **over time** after a disturbance. With positive dynamic stability the oscillations get smaller (damped) until it returns to equilibrium.
-F: faa:5-22
+B: faa:5-22
+ID: u05-55859b
 
 Q: What gives most airplanes **longitudinal (pitch) stability**?
 A: Having the **center of gravity ahead of the center of lift**, balanced by a **downward force on the horizontal tail**.
-F: faa:5-23
+B: faa:5-23
 N: With the CG too far aft, the airplane becomes less stable and harder to recover from a stall or spin.
+ID: u05-c8f482
 
 Q: How does **dihedral** make an airplane laterally stable?
 A: When a wing drops, the airplane sideslips toward it. The low wing meets the air at a **higher angle of attack** and makes more lift, which **rolls the wings back toward level**.
-F: faa:5-28
+B: faa:5-28
+ID: u05-fce9d5
 
 Q: What provides **directional (yaw) stability**?
 A: The **vertical fin and the side area behind the CG**, which make the airplane weathervane back into the relative wind.
+B: faa:5-32
 
 Q: What is **spiral instability**?
 A: When directional stability is strong compared with lateral stability, a small bank tends to **keep increasing** into a steepening spiral unless the pilot corrects it.
 
 Q: What makes an airplane **turn**?
 A: The **horizontal component of lift**, created by banking the wings.
-F: faa:5-34
+B: faa:5-34
+ID: u05-8d3082
 
 Q: Why do you need **back pressure** in a level turn?
 A: Banking tilts lift, so the **vertical component of lift gets smaller**. Increasing the angle of attack increases total lift so the vertical part still equals weight.
-F: faa:5-34
+B: faa:5-34
+ID: u05-a5cfaa
 
 Q: What is the **overbanking tendency** in a steep turn?
 A: The **outside wing moves faster** and makes more lift, so the bank tends to steepen. Hold some **aileron opposite the turn**.
@@ -119,7 +141,8 @@ Q: In a turn, what is a **slip** and what is a **skid**?
 A: - **Slip**: rate of turn too slow for the bank; the ball is to the **inside** of the turn
 - **Skid**: rate of turn too fast for the bank; the ball is to the **outside**
 Correct either one with rudder **toward the ball** ("step on the ball").
-F: faa:5-35
+B: faa:5-35
+ID: u05-aa27b9
 
 Q: Name the four **left-turning tendencies** of a single-engine airplane with a clockwise-turning propeller.
 A: **Torque, spiraling slipstream, gyroscopic precession and P-factor**.
@@ -127,57 +150,69 @@ N: All four are strongest at high power, low airspeed and high angle of attack, 
 
 Q: What is the **torque** effect?
 A: The engine turns the propeller clockwise (seen from the cockpit), so by Newton's third law the airplane tends to **roll left**.
-F: faa:5-47
+B: faa:5-47
+ID: u05-709e69
 
 Q: What is the **spiraling slipstream** effect?
 A: The propeller's slipstream **corkscrews around the fuselage** and strikes the **left side of the vertical fin**, yawing the nose left.
-F: faa:5-48
+B: faa:5-48
+ID: u05-71988f
 
 Q: When does **gyroscopic precession** of the propeller cause a left yaw?
 A: When the propeller's plane of rotation is tilted, most often when a **tailwheel airplane raises its tail** on the takeoff roll. The force acts 90° ahead in the direction of rotation, so the nose **yaws left**.
-F: faa:5-49
+B: faa:5-49
+ID: u05-183281
 
 Q: What is **P-factor**?
 A: At a **high angle of attack**, the **descending (right) propeller blade** meets the air at a greater angle and makes more thrust than the rising blade, so the nose **yaws left**.
-F: faa:5-51
+B: faa:5-51
+ID: u05-d0cfc1
 
 Q: What is **load factor**?
 A: The ratio of the **load the wings support to the airplane's weight**, expressed in G.
+B: faa:5-52
 
 Q: What is the load factor in a level turn at **60° of bank**? At **30°** and **45°**?
 A: **60°: 2.0 G**. 30°: about 1.15 G. 45°: about 1.41 G.
-F: faa:5-53
+B: faa:5-53
 N: Load factor rises sharply past 45°: at 80° of bank it is about 5.8 G.
+ID: u05-1d20aa
 
 Q: How does load factor affect **stall speed**?
 A: Stall speed rises with the **square root of the load factor**. At 60° of bank (2 G), stall speed is about **41% higher**.
-F: faa:5-54
+B: faa:5-54
 N: Example: a 50-knot stall becomes about a 71-knot stall at 2 G.
+ID: u05-a918c7
 
 Q: What are the **limit load factors** for normal, utility and acrobatic category airplanes?
 A: - **Normal**: +3.8 G, −1.52 G
 - **Utility**: +4.4 G, −1.76 G
 - **Acrobatic**: +6.0 G, −3.0 G
+B: faa:5-55
 
 Q: What is **design maneuvering speed (VA)**?
 A: The highest speed at which you can make **full, abrupt control movements** without overstressing the airplane. Slow to VA or below in turbulence.
-F: faa:5-55
+B: faa:5-55
 N: VA decreases as weight decreases, because a lighter airplane reaches its load limit sooner. It is not marked on the airspeed indicator.
+ID: u05-a8d294
 
 Q: What does a **V-G diagram** show?
 A: The airplane's **flight envelope**: load factor against airspeed, bounded by the stall curves, the limit load factors and VNE.
-F: faa:5-55
+B: faa:5-55
+ID: u05-ff822a
 
 Q: At a constant bank angle, what happens to turn **radius** and **rate** as airspeed increases?
 A: The **radius gets larger** and the **rate of turn gets slower**. At a constant airspeed, more bank means a smaller radius and a faster rate.
 
 Q: What is an **accelerated stall**?
 A: A stall at a **higher-than-normal airspeed** caused by a **higher load factor**, such as an abrupt pull-up or a steep turn.
+B: faa:5-54
 
 Q: Why are wings often built so the **root stalls before the tip**?
 A: So the **ailerons stay effective** during the stall. Designers use washout (wing twist) or stall strips to do this.
 
 Q: Name the common **warnings of an approaching stall**.
 A: Stall horn or light, **buffeting**, **mushy, less effective controls**, a high nose attitude and a change in sound as the airspeed decays.
-F: faa:5-41
+B: faa:5-41
 N: An angle of attack indicator, if installed, shows how close the wing is to the critical angle.
+ID: u05-555b55

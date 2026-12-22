@@ -7,7 +7,8 @@
 
 Q: In which layer of the atmosphere does almost all **weather** occur?
 A: The **troposphere**, from the surface up to the tropopause (on average around 36,000 feet, higher at the equator and lower at the poles).
-F: faa:12-2
+B: faa:12-2
+ID: u12-0d40d6
 
 Q: What is the **Coriolis force**, and which way does it deflect wind in the Northern Hemisphere?
 A: An apparent force from the Earth's rotation that deflects moving air to the **right** in the Northern Hemisphere.
@@ -15,39 +16,48 @@ N: It is weaker near the ground, where friction slows the wind, so surface winds
 
 Q: Which way does air circulate around a **high** and a **low** in the Northern Hemisphere?
 A: **High**: **clockwise** and outward (descending air, usually good weather). **Low**: **counterclockwise** and inward (rising air, clouds and precipitation).
+B: faa:12-19
 
 Q: What do **closely spaced isobars** on a weather chart mean?
 A: A strong **pressure gradient**, so **strong winds**.
-F: faa:12-19
+B: faa:12-19
+ID: u12-c23dbc
 
 Q: What causes a **sea breeze** and a **land breeze**?
 A: **Day**: land heats faster than water, air rises over the land and cooler sea air flows in (**sea breeze**). **Night**: land cools faster, and the flow reverses (**land breeze**).
-F: faa:12-13
+B: faa:12-13
+ID: u12-160fd4
 
 Q: What are the hazards of strong winds blowing **across a mountain ridge**?
 A: **Strong downdrafts and turbulence** on the **downwind (lee) side**, mountain waves and **rotors**. Lenticular clouds are a sign of mountain waves.
-F: faa:12-16
+B: faa:12-16
 N: Cross ridges with plenty of altitude and be ready to turn away from downdrafts.
+ID: u12-6dae9c
 
 Q: What is a **microburst**, and how strong can it be?
 A: A small, intense **downdraft** under a convective cloud, usually under a mile across: downdrafts up to about **6,000 feet per minute** and outflow winds that can create **90-knot shears**. It usually lasts about **15 minutes**.
-F: faa:12-17
+B: faa:12-17
 R: AIM 7-1-24
+ID: u12-4350cc
 
 Q: Flying through a **microburst on approach**, what sequence do you meet?
 A: First an **increasing headwind** (airspeed and climb increase), then a **strong downdraft**, then a **tailwind** that drops airspeed and lift, possibly to the ground.
-F: faa:12-17
+B: faa:12-17
 N: Avoid them. Do not correct the first headwind surge by pulling power back too far.
+ID: u12-cf99fd
 
 Q: What is the **dewpoint**?
 A: The temperature to which air must be **cooled to become saturated**.
-F: faa:12-20
+B: faa:12-20
+ID: u12-1e25a1
 
 Q: What does a **small temperature-dewpoint spread** suggest?
 A: The air is **close to saturation**: expect **fog, low clouds or precipitation**, especially if the spread is shrinking.
+B: faa:12-20
 
 Q: What are the two ways air becomes **saturated**?
 A: **Cooling** it to the dewpoint, or **adding moisture** (such as rain falling through it).
+B: faa:12-20
 
 Q: When does **frost** form, and why must you remove it before flight?
 A: When the surface cools below freezing and the **dewpoint is below freezing**, water vapor turns directly to ice. Frost **disrupts the airflow over the wing**, increasing stall speed and drag, so it can keep the airplane from flying.
@@ -58,7 +68,8 @@ N: Example: 20 °C temperature, 10 °C dewpoint: 10 ÷ 2.5 = 4, so bases near 4,
 
 Q: How does **radiation fog** form?
 A: On **clear, calm nights** with moist air, the ground cools by radiation and cools the air above it to its dewpoint. It is common in low areas and usually **burns off** in the morning.
-F: faa:12-21
+B: faa:12-21
+ID: u12-a6b10b
 
 Q: How does **advection fog** form, and how is it different from radiation fog?
 A: **Moist air moves over a colder surface** (often coastal areas). It needs **wind** to form, can be very widespread, and can persist day or night.
@@ -71,8 +82,9 @@ A: Fog that forms when **cold air moves over warmer water**; it is often associa
 
 Q: Name the four families of clouds.
 A: **Low** clouds (surface to about 6,500 ft AGL), **middle** clouds (about 6,500 to 20,000 ft), **high** clouds (above about 20,000 ft) and clouds with **extensive vertical development** (cumulus and cumulonimbus).
-F: faa:12-22
+B: faa:12-22
 N: Name parts: cumulus (heaped), stratus (layered), cirrus (high, wispy), nimbus (rain-bearing).
+ID: u12-149323
 
 Q: What weather comes with **stable air**?
 A: **Stratiform clouds**, **smooth air**, **poor visibility** (haze, smoke, fog) and **steady precipitation**.
@@ -85,7 +97,8 @@ A: A layer where **temperature increases with altitude**. It traps haze, smoke a
 
 Q: How are **air masses** classified?
 A: By their **source region**: **maritime or continental** (moist or dry) and **polar or tropical** (cold or warm).
-F: faa:12-23
+B: faa:12-23
+ID: u12-8a8456
 
 Q: Which front is this symbol?
 F: svg:front t=cold
@@ -108,30 +121,37 @@ B: faa:12-27
 
 Q: What weather comes with a **cold front**?
 A: A **narrow band** of weather that moves fast: **cumuliform clouds, showers and thunderstorms, gusty winds and turbulence**. After it passes, temperatures drop, pressure rises and visibility is usually good.
-F: faa:12-26
+B: faa:12-26
+ID: u12-631357
 
 Q: What weather comes with a **warm front**?
 A: A **wide area** of weather that moves slowly: **stratiform clouds, steady precipitation, low ceilings and poor visibility**, fog, and possibly freezing rain ahead of the front in cold weather.
-F: faa:12-25
+B: faa:12-25
+ID: u12-eaedd8
 
 Q: What changes when a **front passes**?
 A: **Temperature** changes, the **wind shifts** (in the Northern Hemisphere it veers, turning clockwise), and **pressure** falls ahead of the front and rises after it.
+B: faa:12-26
 
 Q: What three things does a **thunderstorm** need to form?
 A: **Enough water vapor**, an **unstable lapse rate** and an **initial lifting action** (heating, fronts, terrain).
+B: faa:12-28
 
 Q: What are the three stages of a **thunderstorm**?
 A: **Cumulus** (updrafts), **mature** (precipitation reaches the ground, updrafts and downdrafts, the most violent stage) and **dissipating** (mostly downdrafts).
-F: faa:12-28
+B: faa:12-28
 N: The start of rain at the surface marks the mature stage.
+ID: u12-9a1390
 
 Q: How far should you stay from a **severe thunderstorm**?
 A: At least **20 nautical miles**. Never fly under a thunderstorm, and do not take off or land when one is approaching.
-F: faa:12-29
+B: faa:12-29
 R: AIM 7-1-29
+ID: u12-b6447d
 
 Q: Name the **hazards** of thunderstorms.
 A: Severe **turbulence**, **hail** (which can fall miles from the storm), **lightning**, **icing**, **wind shear and gust fronts**, **tornadoes** and **low ceilings and visibility**.
+B: faa:12-29
 
 Q: What is a **squall line**?
 A: A **non-frontal line of thunderstorms**, often ahead of a cold front, that can contain the most severe weather a light airplane could meet.
