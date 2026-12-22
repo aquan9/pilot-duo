@@ -497,7 +497,206 @@
       `<circle cx="118" cy="98" r="10" fill="${c === 'alt' ? '#ff3b30' : col}"/>` + plane, 'Light gun signal');
   }
 
-  const FN = { altimeter, asi, ai, tc, hi, vor, papi, vasi, sign, markings, airspace, chart, pattern, front, navlights, taxiwind, lightgun };
+  /* ================= radio and ATC guide =================
+     Numbered dots match the list the guide prints under each drawing. */
+  const NAVY = '#0b3a7e', BLUE = '#1f5aa6', PINK = '#ff4fa8', INK = '#1d2733', GRASS = '#7d9a5c', PAVE = '#4a4e54', TAXI = '#757b83';
+  const TEXT = "font-family=\"'Atkinson Hyperlegible Next', system-ui, sans-serif\"";
+  // airplane from above, nose up, about 43 units across
+  const plan = (x, y, hdg, k, col) => `<path d="M0 -17C2.2 -17 3 -13 3.2 -8.5L20 -6.5Q21.5 -6.2 21.5 -4.5V-2.2L3.2 -1L1.9 11L8 13.2V15.6L0 15L-8 15.6V13.2L-1.9 11L-3.2 -1L-21.5 -2.2V-4.5Q-21.5 -6.2 -20 -6.5L-3.2 -8.5C-3 -13 -2.2 -17 0 -17Z" transform="translate(${f1(x)} ${f1(y)}) rotate(${hdg}) scale(${k || 1})" fill="${col || '#fff'}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`;
+  // high-wing airplane from the side, nose to the left, about 310 units long; w is the outline width
+  const HULL = 'M44 92Q44 80 60 76L118 68L140 44Q143 41 148 41H204Q212 41 219 46L250 62L332 70Q341 71 341 77T332 85L240 102Q160 112 100 109Q44 108 44 92Z';
+  const sideOn = (tf, w, wheels) => `<g${tf ? ` transform="${tf}"` : ''} stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">
+        ${wheels ? `<path d="M78 104V124M160 104L174 124" stroke-width="5"/>` : `<path d="M78 104V124M160 104L174 124" stroke-width="${w * 1.2}"/>`}<circle cx="78" cy="131" r="10" fill="#2a2f38"/><circle cx="176" cy="131" r="11" fill="#2a2f38"/>${wheels ? '<circle cx="78" cy="131" r="3.5" fill="#c3c9d1"/><circle cx="176" cy="131" r="4" fill="#c3c9d1"/>' : ''}
+        <path d="M300 70L322 20Q324 16 329 16H341Q345 16 344.5 21L338 78Z" fill="#fff"/>
+        <path d="${HULL}" fill="#fff"/>
+        <path d="M46 97Q100 101 160 99T338 80L332 85L240 102Q160 112 100 109Q52 108 46 97Z" fill="${BLUE}" stroke="none"/>
+        <path d="M126 68L145 49H158V68ZM163 49H196V67L163 68ZM201 49Q208 48 214 52L230 62L201 67Z" fill="#9fc4ff" stroke-width="${w * .8}"/>
+        <path d="M172 40L160 98" stroke-width="${w * 1.7}"/><path d="M126 32Q132 28 150 29L214 35Q218 38 213 40L132 41Q122 40 126 32Z" fill="#fff"/>
+        <path d="M292 72L346 68Q350 71 346 74L294 78Z" fill="#fff"/>
+        <path d="M44 84Q33 88 33 92T44 99Z" fill="#c8202f"/><path d="M38 60Q34 76 37 91Q34 106 38 122Q42 106 40 91Q42 76 38 60Z" fill="#59616d" stroke-width="${w / 2}"/>
+      </g>`;
+  const dot = (x, y, n, col) => `<circle cx="${x}" cy="${y}" r="11.5" fill="${col || NAVY}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 4.8}" font-size="13.5" font-weight="700" fill="#fff" text-anchor="middle">${n}</text>`;
+  const word = (x, y, t, o) => { o = o || {}; return `<text x="${x}" y="${y}" font-size="${o.s || 13}" font-weight="${o.w || 700}" fill="${o.c || INK}" text-anchor="${o.a || 'middle'}"${o.h ? ` paint-order="stroke" stroke="${o.h}" stroke-width="3.5" stroke-linejoin="round"` : ''}${o.r ? ` transform="rotate(${o.r} ${x} ${y})"` : ''}>${esc(t)}</text>`; };
+  const cab = (x, y, k, col) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-5 0V-34H5V0Z" fill="${col || '#5b6675'}"/><path d="M-13 -50H13L9 -34H-9Z" fill="#9fc4ff" stroke="${col || '#5b6675'}" stroke-width="2.4" stroke-linejoin="round"/><path d="M-14 -51H14L11 -55H-11ZM-.9 -55V-64H.9V-55Z" fill="${col || '#5b6675'}"/></g>`;
+  const waves = (x, y, a, col, n) => Array.from({ length: n || 3 }, (_, i) => { const r = 10 + i * 8, [x1, y1] = pt(x, y, r, a - 38), [x2, y2] = pt(x, y, r, a + 38); return `<path d="M${f1(x1)} ${f1(y1)}A${r} ${r} 0 0 1 ${f1(x2)} ${f1(y2)}" fill="none" stroke="${col}" stroke-width="2.6" stroke-linecap="round" opacity="${1 - i * .25}"/>`; }).join('');
+  const arrowTo = (x, y, a, col, k) => `<path d="M0 -8L9 8L0 4L-9 8Z" fill="${col}" transform="translate(${x} ${y}) rotate(${a}) scale(${k || 1})"/>`;
+  const sky = () => { const g = id('dsk'); return { d: `<linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfdcfb"/><stop offset="1" stop-color="#f3f9ff"/></linearGradient>`, f: `url(#${g})` }; };
+  // hold line across a taxiway that runs along x: solid pair on the side you hold on, dashed pair on the runway side
+  const holdLine = (x, y, len, a) => `<g transform="translate(${x} ${y}) rotate(${a || 0})" stroke="#ffcc00" stroke-width="1.8"><path d="M-5 ${-len / 2}V${len / 2}M-2 ${-len / 2}V${len / 2}"/><path d="M1.5 ${-len / 2}V${len / 2}M4.5 ${-len / 2}V${len / 2}" stroke-dasharray="3 2.4"/></g>`;
+  const locSign = (x, y, t) => `<rect x="${x - 9}" y="${y - 9}" width="18" height="18" rx="2" fill="#111" stroke="#ffd200" stroke-width="1.6"/><text x="${x}" y="${y + 5}" font-size="13.5" font-weight="700" fill="#ffd200" text-anchor="middle">${t}</text>`;
+  const redSign = (x, y, t) => { const w = t.length * 8.4 + 8; return `<rect x="${f1(x - w / 2)}" y="${y - 9}" width="${f1(w)}" height="18" rx="2" fill="#c8202f" stroke="#fff" stroke-width="1.2"/><text x="${x}" y="${y + 5}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`; };
+  const screws = (x, y, w, h) => [[x + 11, y + 11], [x + w - 11, y + 11], [x + 11, y + h - 11], [x + w - 11, y + h - 11]].map(([a, b]) => `<circle cx="${a}" cy="${b}" r="4" fill="#5b5f66"/><path d="M${a - 2.4} ${b - 2.4}l4.8 4.8" stroke="#222" stroke-width="1.3"/>`).join('');
+
+  /* communication radio: frequency in use, standby, swap button, volume, tuning */
+  function radio(p) {
+    const g = id('kn');
+    const knob = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})" stroke="#0c0d0f" stroke-width="2"/>${ticks(x, y, r - 4, r - 1, 0, 345, 15, 1.2, '#0e0f11')}`;
+    return svg(360, 148, `<g transform="translate(0 -14)"><defs><radialGradient id="${g}" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#6c7078"/><stop offset="1" stop-color="#202226"/></radialGradient></defs>
+      <rect x="4" y="26" width="352" height="124" rx="14" fill="#2f3237"/><rect x="4" y="26" width="352" height="124" rx="14" fill="none" stroke="#51555c" stroke-width="1.5"/>${screws(4, 26, 352, 124)}
+      <rect x="78" y="46" width="194" height="52" rx="7" fill="#07090b" stroke="#5a5e66" stroke-width="1.5"/>
+      <text x="126" y="61" font-size="10.5" fill="#aab3bd" text-anchor="middle" letter-spacing=".6">ACTIVE</text><text x="224" y="61" font-size="10.5" fill="#aab3bd" text-anchor="middle" letter-spacing=".6">STANDBY</text>
+      <text x="126" y="89" font-size="25" font-weight="700" fill="#ffb547" text-anchor="middle">${esc(p.act || '118.30')}</text><text x="224" y="89" font-size="25" font-weight="700" fill="#c98a35" text-anchor="middle">${esc(p.sby || '121.90')}</text>
+      <rect x="150" y="108" width="50" height="26" rx="6" fill="#4a4e56" stroke="#15171a" stroke-width="1.5"/><path d="M160 117.5H190M190 117.5l-6 -4M160 124.5H190M160 124.5l6 4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      ${knob(42, 88, 22)}<path d="M42 71v9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><text x="42" y="126" font-size="10.5" fill="#aab3bd" text-anchor="middle">VOL</text>
+      ${knob(314, 88, 29)}${knob(314, 88, 16)}<text x="314" y="133" font-size="10.5" fill="#aab3bd" text-anchor="middle">TUNE</text>
+      ${dot(126, 30, 1)}${dot(224, 30, 2)}${dot(218, 121, 3)}${dot(20, 60, 4)}${dot(341, 62, 5)}</g>`, 'Airplane radio with an active and a standby frequency');
+  }
+
+  /* VHF needs a clear line between the two antennas */
+  function sight() {
+    const s = sky();
+    return svg(360, 206, `<defs>${s.d}</defs><rect width="360" height="206" fill="${s.f}"/>
+      <path d="M0 206V156Q50 153 90 156C140 160 148 78 188 78C228 78 238 160 288 156Q330 153 360 156V206Z" fill="#8fab6c"/><path d="M188 78C228 78 238 160 288 156Q330 153 360 156V206H150C190 190 206 130 188 78Z" fill="#6f8d50" opacity=".55"/>
+      ${cab(36, 157, .95)}${waves(36, 96, 68, BLUE)}
+      <path d="M62 91L286 46" stroke="#178a43" stroke-width="3.5" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="M62 101L142 108" stroke="#d4283c" stroke-width="3.5" stroke-dasharray="2 7" stroke-linecap="round"/><path d="M168 111L282 125" stroke="#d4283c" stroke-opacity=".45" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>
+      <path d="M145 100l13 14M158 100l-13 14" stroke="#d4283c" stroke-width="4" stroke-linecap="round"/>
+      ${sideOn('translate(286 26) scale(.2)', 5)}${sideOn('translate(284 108) scale(.2)', 5)}
+      ${dot(324, 18, 1, '#178a43')}${dot(322, 100, 2, '#d4283c')}`, 'A hill blocks the radio signal to a low airplane. A higher airplane has a clear line to the tower.');
+  }
+
+  /* who you talk to, stage by stage */
+  function flight() {
+    const s = sky(), R = '#b0177a';
+    return svg(360, 250, `<defs>${s.d}</defs><rect width="360" height="250" fill="${s.f}"/><path d="M0 206H360V250H0Z" fill="${GRASS}"/>
+      <path d="M8 212H112V220H8ZM248 212H352V220H248Z" fill="${PAVE}"/><path d="M14 216H106M254 216H346" stroke="#fff" stroke-width="1.4" stroke-dasharray="8 6"/>
+      ${cab(22, 210, .92)}${cab(338, 210, .92)}
+      <g transform="translate(180 210)"><path d="M-3 0V-17H3V0Z" fill="#5b6675"/><path d="M-17 -33A17 17 0 0 0 13 -16Z" fill="#fff" stroke="#5b6675" stroke-width="2.4" stroke-linejoin="round"/></g>${waves(185, 178, 32, R)}
+      <path d="M48 206H88C114 206 112 78 152 78H208C248 78 246 206 272 206H312" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <path d="M48 206H88M272 206H312" stroke="${BLUE}" stroke-width="3.5" stroke-linecap="round"/><path d="M88 206C114 206 112 78 152 78H208C248 78 246 206 272 206" fill="none" stroke="${R}" stroke-width="3.5" stroke-dasharray="1 7" stroke-linecap="round"/>
+      ${plan(131, 95, 38, .72)}${plan(229, 95, 142, .72)}
+      ${dot(22, 134, 1, '#5b6675')}${word(22, 115, 'ATIS')}
+      ${dot(56, 206, 2)}${word(50, 239, 'Ground', { c: '#fff', h: '#3f5a2a' })}
+      ${dot(97, 204, 3)}${word(106, 239, 'Tower', { c: '#fff', h: '#3f5a2a' })}
+      ${dot(115, 146, 4, R)}${word(99, 142, 'Departure', { a: 'end' })}
+      ${dot(180, 78, 5, R)}${word(180, 57, 'Center')}
+      ${dot(245, 146, 6, R)}${word(261, 142, 'Approach', { a: 'start' })}
+      ${dot(263, 204, 7)}${word(254, 239, 'Tower', { c: '#fff', h: '#3f5a2a' })}
+      ${dot(304, 206, 8)}${word(310, 239, 'Ground', { c: '#fff', h: '#3f5a2a' })}`, 'The radio stations of one flight: ATIS, Ground, Tower, Departure, Center, Approach, Tower and Ground');
+  }
+
+  /* airport data block on a sectional chart */
+  function datakey() {
+    return svg(360, 172, `<rect width="360" height="172" fill="#f6f4ea"/><path d="M0 34Q80 12 170 36T360 26V0H0Z" fill="#e7efd8"/><path d="M0 150Q110 126 210 150T360 144V172H0Z" fill="#eef2d6"/>
+      <circle cx="44" cy="88" r="21" fill="${BLUE}"/><path d="M29 90L59 86M41 73L47 103" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/>
+      <g ${TEXT} fill="${BLUE}" font-weight="700" font-size="19"><text x="98" y="46">LAKESIDE (LXD)</text><text x="98" y="78">CT - 118.3</text><path d="M222 62l2.900 6.3 6.9.8-5.1 4.7 1.4 6.8-6.1-3.4-6.1 3.4 1.4-6.8-5.1-4.7 6.9-.8z"/><circle cx="260" cy="71.5" r="10.5"/><text x="260" y="77.5" font-size="16" fill="#fff" text-anchor="middle">C</text><text x="98" y="110">ATIS 125.65</text><text x="98" y="142">640 L 52 122.95</text></g>
+      <path d="M183 147H243" stroke="${BLUE}" stroke-width="2"/><path d="M98 83H187" stroke="${BLUE}" stroke-width="2"/><path d="M98 115H204" stroke="${BLUE}" stroke-width="2"/>
+      ${dot(82, 72, 1)}${dot(224, 98, 2)}${dot(287, 71, 3)}${dot(82, 104, 4)}${dot(262, 137, 5)}`, 'Chart data for Lakeside airport with its radio frequencies numbered');
+  }
+
+  /* say it, read it back, listen for the correction */
+  function readback() {
+    const s = sky(), way = (d, col) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linecap="round"/>`;
+    return svg(360, 200, `<defs>${s.d}</defs><rect width="360" height="200" fill="${s.f}"/><path d="M0 176Q180 164 360 176V200H0Z" fill="${GRASS}"/>${cab(46, 174, 1.15)}${sideOn('translate(250 56) scale(.29)', 4)}
+      ${way('M76 92Q156 34 240 64', BLUE)}${arrowTo(247, 67, 112, BLUE)}${way('M246 92Q166 112 86 108', '#b0177a')}${arrowTo(77, 107, -86, '#b0177a')}${way('M80 126Q166 164 246 114', '#178a43')}${arrowTo(253, 109, 58, '#178a43')}
+      ${dot(156, 54, 1, BLUE)}${dot(166, 105, 2, '#b0177a')}${dot(172, 142, 3, '#178a43')}`, 'The controller gives an instruction, the pilot reads it back, the controller listens and corrects any mistake');
+  }
+
+  /* registration painted on the side */
+  function tail(p) {
+    const s = sky(), n = p.n || 'N3160F';
+    return svg(360, 168, `<defs>${s.d}</defs><rect width="360" height="168" fill="${s.f}"/><path d="M0 140H360V168H0Z" fill="#c3c9d1"/><path d="M0 140H360" stroke="#9aa3ae" stroke-width="1.5"/>
+      <ellipse cx="186" cy="144" rx="138" ry="5" fill="#000" opacity=".14"/>
+      ${sideOn('', 2, true)}<path d="M161 68V100M198 68V97M336 20l-9 50" fill="none" stroke="${INK}" stroke-width="1.2" opacity=".5"/>
+      <text x="250" y="86" font-size="16" font-weight="700" fill="${INK}" text-anchor="middle">${esc(n)}</text>`, 'High-wing airplane with the registration ' + n + ' on its side');
+  }
+
+  /* taxi route at Lakeside, crossing one runway on the way to another */
+  function taxi() {
+    const Y = '#ffcc00', edge = (d, w) => `<path d="${d}" stroke="${TAXI}" stroke-width="${w}" fill="none" stroke-linejoin="round"/>`, line = d => `<path d="${d}" stroke="${Y}" stroke-width="1.4" fill="none" opacity=".75"/>`;
+    const route = 'M62 226V134H318V104';
+    return svg(360, 300, `<rect width="360" height="300" fill="${GRASS}"/><path d="M0 40Q120 20 210 34T360 20V0H0Z" fill="#8aa768" opacity=".7"/>
+      <path d="M14 196H132V290H14Z" fill="#9aa1a9"/><path d="M22 262H58V284H22ZM70 262H122V284H70Z" fill="#c9ced5" stroke="#7f8790" stroke-width="1.5"/>
+      ${edge('M62 200V134M36 66V134H318V66', 20)}${line('M62 200V134M36 134H318M36 134V80M318 134V80')}
+      <path d="M10 48H350V80H10Z" fill="${PAVE}"/><path d="M52 64H308" stroke="#fff" stroke-width="2.2" stroke-dasharray="14 10"/><text x="334" y="64" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 334 64) translate(0 5.5)">27</text><text x="26" y="64" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(90 26 64) translate(0 5.5)">9</text>
+      <path d="M176 100H208V292H176Z" fill="${PAVE}"/><path d="M192 132V264" stroke="#fff" stroke-width="2.2" stroke-dasharray="14 10"/><text x="192" y="284" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">36</text><text x="192" y="110" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(180 192 110) translate(0 4)">18</text>
+      <path d="${route}" fill="none" stroke="#fff" stroke-width="7.5" stroke-linejoin="round" stroke-linecap="round"/><path d="${route}" fill="none" stroke="${PINK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      ${holdLine(160, 134, 20)}${holdLine(224, 134, 20, 180)}${holdLine(318, 98, 20, -90)}${holdLine(36, 98, 20, -90)}
+      ${redSign(150, 112, '18-36')}${redSign(338, 118, '27')}${locSign(262, 156, 'A')}${locSign(86, 172, 'B')}
+      ${cab(146, 246, .82)}${plan(62, 236, 0, .74)}${plan(98, 236, 0, .55, '#d5dbe3')}
+      ${dot(38, 236, 1)}${dot(138, 156, 2)}${dot(294, 104, 3)}`, 'Airport from above: a taxi route from the ramp along taxiways Bravo and Alpha, across runway 18-36, to the start of runway 27');
+  }
+
+  /* hold short, line up and wait, cleared for takeoff */
+  function takeoff() {
+    const panel = (x, title, col, icon, body) => `<g transform="translate(${x} 0)"><rect width="114" height="176" rx="10" fill="${GRASS}"/><path d="M50 0H94V176H50Z" fill="${PAVE}"/><path d="M0 128H50V150H0Z" fill="${TAXI}"/><path d="M0 139H50" stroke="#ffcc00" stroke-width="1.3" opacity=".8"/>
+      <path d="M72 6V92" stroke="#fff" stroke-width="2.2" stroke-dasharray="13 10"/>${[55, 61.5, 77, 83.5].map(a => `<path d="M${a} 156h5v16h-5z" fill="#fff"/>`).join('')}${holdLine(40, 139, 22)}${body}
+      <circle cx="22" cy="24" r="14" fill="${col}" stroke="#fff" stroke-width="2.2"/>${icon}${title.map((t, i) => word(57, 195 + i * 16, t, { s: 13.5 })).join('')}</g>`;
+    return svg(360, 220, `<rect width="360" height="220" fill="#fff"/>` +
+      panel(0, ['Hold', 'short'], '#d4283c', '<path d="M15 24H29" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>', plan(18, 139, 90, .72)) +
+      panel(123, ['Line up', 'and wait'], '#c07a10', '<path d="M18 17.5V30.500M26 17.5V30.500" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>', plan(72, 136, 0, .72)) +
+      panel(246, ['Cleared', 'for takeoff'], '#178a43', '<path d="M22 32V17M15.500 23L22 16L28.500 23" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>', `<path d="M62 94V134M72 88V140M82 94V134" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".75"/>` + plan(72, 64, 0, .72)),
+      'Three pictures: holding short behind the hold line, lined up and waiting on the runway, and rolling after a takeoff clearance');
+  }
+
+  /* traffic by the clock; drift=1 compares the controller's view with yours */
+  function clock(p) {
+    const face = (cx, cy, r, s, rot) => {
+      let t = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" stroke="${BLUE}" stroke-width="2.5"/>` + `<g transform="rotate(${rot || 0} ${cx} ${cy})">${ticks(cx, cy, r - s * .55, r - 1.5, 0, 330, 30, 2.2, BLUE)}</g>`;
+      for (let h = 1; h <= 12; h++) { const [x, y] = pt(cx, cy, r - s * 1.35, h * 30 + (rot || 0)); t += `<text x="${f1(x)}" y="${f1(y + s * .36)}" font-size="${s}" font-weight="700" fill="${INK}" text-anchor="middle">${h}</text>`; }
+      return t;
+    };
+    const wedge = (cx, cy, r, a) => { const [x1, y1] = pt(cx, cy, r, a - 13), [x2, y2] = pt(cx, cy, r, a + 13); return `<path d="M${cx} ${cy}L${f1(x1)} ${f1(y1)}A${r} ${r} 0 0 1 ${f1(x2)} ${f1(y2)}Z" fill="${PINK}" opacity=".26"/>`; };
+    const s = sky();
+    if (p.drift) {
+      const one = (cx, tilt, a, title, sub) => { const [x, y] = pt(cx, 122, 84, a); return face(cx, 122, 64, 13, 0) + wedge(cx, 122, 63, a) + (tilt ? `<path d="M${cx} 160V94" stroke="${NAVY}" stroke-width="2.2" stroke-dasharray="5 4"/>${arrowTo(cx, 92, 0, NAVY, .7)}` : '') + plan(cx, 122, tilt, .86, '#dfe9f7') + plan(x, y, a + 230, .56, PINK) + word(cx, 224, title, { s: 13.5 }) + word(cx, 241, sub, { s: 12.5, w: 400, c: '#45536a' }); };
+      return svg(360, 252, `<defs>${s.d}</defs><rect width="360" height="252" fill="${s.f}"/><path d="M0 206H360V252H0Z" fill="#fff"/>
+        <g stroke="${BLUE}" stroke-width="3" stroke-linecap="round"><path d="M6 26H46M6 36H38"/></g>${arrowTo(52, 26, 90, BLUE, .8)}${word(6, 17, 'Wind', { a: 'start', s: 12.5, c: BLUE })}` +
+        one(84, -30, 60, 'On the radar', 'Traffic, 2 o\'clock') + one(256, 0, 90, 'From your seat', 'Look at 3 o\'clock'), 'With wind from the left, traffic the controller calls at 2 o\'clock appears at 3 o\'clock from the cockpit');
+    }
+    const [x, y] = pt(180, 140, 72, 60);
+    return svg(360, 280, `<defs>${s.d}</defs><rect width="360" height="280" fill="${s.f}"/>${face(180, 140, 126, 19, 0)}${wedge(180, 140, 124, 60)}${plan(180, 140, 0, 1.55, '#dfe9f7')}<path d="M208 124L${f1(x - 17)} ${f1(y + 10)}" stroke="${PINK}" stroke-width="2.6" stroke-dasharray="2 6" stroke-linecap="round"/>${plan(x, y, 180, .72, PINK)}
+      ${word(12, 24, 'Your nose is', { a: 'start', w: 400 })}${word(12, 40, '12 o\'clock', { a: 'start' })}${word(348, 24, 'Traffic,', { a: 'end', w: 400, c: '#a3115f' })}${word(348, 40, '2 o\'clock', { a: 'end', c: '#a3115f' })}`, 'Clock face around an airplane, with traffic at 2 o\'clock');
+  }
+
+  /* transponder panel */
+  function xpdr(p) {
+    const key = (x, y, t, w, on) => `<rect x="${x}" y="${y}" width="${w || 25}" height="24" rx="5" fill="${on ? '#8a5a12' : '#4a4e56'}" stroke="#15171a" stroke-width="1.5"/><text x="${x + (w || 25) / 2}" y="${y + 16.5}" font-size="${t.length > 1 ? 11 : 13.5}" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`;
+    return svg(360, 150, `<rect x="4" y="16" width="352" height="124" rx="14" fill="#2f3237" stroke="#51555c" stroke-width="1.5"/>${screws(4, 16, 352, 124)}
+      <rect x="86" y="32" width="188" height="50" rx="7" fill="#07090b" stroke="#5a5e66" stroke-width="1.5"/><text x="160" y="69" font-size="32" font-weight="700" fill="#ffb547" text-anchor="middle" letter-spacing="3">${esc(p.code || '1200')}</text><text x="243" y="62" font-size="14" font-weight="700" fill="#ffb547" text-anchor="middle">ALT</text>
+      ${key(28, 34, 'IDENT', 46)}${key(28, 64, 'VFR', 46)}${key(286, 34, 'ALT', 46, 1)}${key(286, 64, 'STBY', 46)}
+      ${[0, 1, 2, 3, 4, 5, 6, 7].map((n, i) => key(62 + i * 30, 100, String(n))).join('')}
+      ${dot(160, 20, 1)}${dot(334, 28, 2)}${dot(24, 28, 3)}${dot(24, 90, 4)}`, 'Transponder set to ' + (p.code || '1200') + ' with altitude reporting on');
+  }
+
+  /* the ways a tower brings you in, runway 27 */
+  function arrive() {
+    const leg = (d, col, dash) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/><path d="${d}" fill="none" stroke="${col}" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"${dash ? ' stroke-dasharray="1 8"' : ''}/>`;
+    const L = '#ffd84a', R = '#ffd84a', H = '#3f5a2a', lab = (x, y, t, a) => word(x, y, t, { c: '#fff', h: H, s: 14, a: a || 'middle' });
+    return svg(360, 330, `<rect width="360" height="330" fill="${GRASS}"/><path d="M0 60Q90 30 190 52T360 40V0H0Z" fill="#8aa768" opacity=".7"/><path d="M0 290Q120 262 230 288T360 280V330H0Z" fill="#6f8d50" opacity=".55"/>
+      <path d="M96 236H296M96 88H296" stroke="#fff" stroke-width="2.5" stroke-dasharray="7 6" opacity=".85"/>
+      <path d="M92 146H244V178H92Z" fill="${PAVE}"/><path d="M116 162H214" stroke="#fff" stroke-width="2.2" stroke-dasharray="13 10"/><text x="230" y="162" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(-90 230 162) translate(0 5.5)">27</text><text x="106" y="162" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" transform="rotate(90 106 162) translate(0 5.5)">9</text>${cab(168, 214, .62)}
+      ${leg('M40 304L112 236H150', NAVY)}${arrowTo(160, 236, 90, NAVY)}${leg('M308 316V206', NAVY)}${arrowTo(308, 196, 0, NAVY)}${leg('M350 162H280', '#178a43')}${arrowTo(269, 162, -90, '#178a43')}${leg('M308 12V94', '#b0177a')}${arrowTo(308, 104, 180, '#b0177a')}${leg('M40 20L112 88H150', '#b0177a')}${arrowTo(160, 88, 90, '#b0177a')}
+      ${dot(62, 283, 1)}${lab(84, 288, 'Left downwind', 'start')}${dot(308, 290, 2)}${lab(290, 266, 'Left base', 'end')}${dot(340, 162, 3, '#178a43')}${lab(352, 143, 'Straight-in', 'end')}${dot(308, 36, 4, '#b0177a')}${lab(290, 66, 'Right base', 'end')}${dot(62, 41, 5, '#b0177a')}${lab(84, 36, 'Right downwind', 'start')}`, 'Five ways into the pattern for runway 27: left downwind, left base, straight-in, right base and right downwind');
+  }
+
+  /* leaving the runway: stop only when the whole airplane is past the hold line */
+  function vacate() {
+    const twy = x => `<path d="M${x - 17} 60H${x + 17}V200H${x - 17}Z" fill="${TAXI}"/><path d="M${x} 66V200" stroke="#ffcc00" stroke-width="1.4" opacity=".8"/>`;
+    return svg(360, 200, `<rect width="360" height="200" fill="${GRASS}"/>${twy(96)}${twy(264)}<path d="M0 16H360V66H0Z" fill="${PAVE}"/><path d="M8 41H352" stroke="#fff" stroke-width="2.6" stroke-dasharray="16 12"/><path d="M0 19H360M0 63H360" stroke="#fff" stroke-width="1.6"/>
+      ${holdLine(96, 108, 34, -90)}${holdLine(264, 108, 34, -90)}${plan(96, 152, 180, 1)}${plan(264, 110, 180, 1)}
+      <circle cx="44" cy="150" r="15" fill="#178a43" stroke="#fff" stroke-width="2.2"/><path d="M37 150.5l5 5.5 9.5 -11" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${word(44, 182, 'Stop here', { c: '#fff', h: '#3f5a2a', s: 14 })}
+      <circle cx="318" cy="150" r="15" fill="#d4283c" stroke="#fff" stroke-width="2.2"/><path d="M312 144l12 12M324 144l-12 12" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/>${word(318, 182, 'Too soon', { c: '#fff', h: '#3f5a2a', s: 14 })}`, 'The left airplane has stopped with every part past the hold line. The right airplane has stopped too soon, with its tail still over the line.');
+  }
+
+  /* self-announce points at an airport without a tower, runway 36 */
+  function ctaf() {
+    const O = '#c25a00';
+    return svg(360, 400, `<rect width="360" height="400" fill="${GRASS}"/><path d="M0 0H150Q90 60 0 70Z" fill="#8aa768" opacity=".7"/><path d="M360 400H200Q290 350 360 350Z" fill="#6f8d50" opacity=".55"/>
+      <path d="M196 116H232V286H196Z" fill="${PAVE}"/><path d="M214 128V252" stroke="#fff" stroke-width="2.2" stroke-dasharray="14 10"/><text x="214" y="278" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">36</text>
+      <path d="M232 128H282V272H232" fill="none" stroke="${TAXI}" stroke-width="15" stroke-linejoin="round"/><path d="M270 176H344V232H270Z" fill="#9aa1a9"/><path d="M306 182H338V204H306Z" fill="#c9ced5" stroke="#7f8790" stroke-width="1.5"/>
+      ${holdLine(246, 128, 15, 180)}${holdLine(246, 272, 15, 180)}
+      <path d="M214 330V346Q214 358 202 358H108Q96 358 96 346V78Q96 66 108 66H202Q214 66 214 78V110" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/><path d="M214 340V292" stroke="#fff" stroke-width="3" stroke-dasharray="9 7"/>
+      <path d="M12 116L88 192" stroke="#ffd84a" stroke-width="3.6" stroke-dasharray="9 7"/>
+      ${arrowTo(96, 262, 180, '#fff')}${arrowTo(154, 358, 90, '#fff')}${arrowTo(154, 66, -90, '#fff')}${arrowTo(214, 92, 0, '#fff')}${plan(42, 146, 135, .68)}${plan(282, 214, 0, .62)}
+      ${dot(20, 98, 1)}${dot(84, 208, 2)}${dot(118, 358, 3)}${dot(214, 322, 4)}${dot(256, 103, 5)}${dot(282, 240, 'A', O)}${dot(256, 297, 'B', O)}
+      ${word(10, 58, '10 miles', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(10, 75, 'out', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(108, 212, 'Downwind', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(118, 385, 'Base', { c: '#fff', h: '#3f5a2a' })}${word(232, 327, 'Final', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(273, 108, 'Runway clear', { a: 'start', s: 12.5, c: '#fff', h: '#3f5a2a' })}`, 'Traffic pattern for runway 36 at an airport without a tower, with the points where pilots announce their position');
+  }
+
+  const FN = {
+    altimeter, asi, ai, tc, hi, vor, papi, vasi, sign, markings, airspace, chart, pattern, front, navlights, taxiwind, lightgun,
+    radio, sight, flight, datakey, readback, tail, taxi, takeoff, clock, xpdr, arrive, vacate, ctaf,
+  };
   function render(spec) {
     // spec: "name a=1 b=two"
     const parts = String(spec).trim().split(/\s+/);

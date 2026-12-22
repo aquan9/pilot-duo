@@ -130,8 +130,143 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;o
 .toc span{font-size:15.5px;line-height:1.3}
 .toc a small{font-size:13px;color:var(--ink2);white-space:nowrap}
 .srcl{display:inline-block;margin-top:12px;font-size:14px;color:var(--chart)}
+/* ---------- ATC guide ---------- */
+.tower .sub{max-width:17em;text-wrap:balance}
+.tower .bgart{overflow:visible}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.quick a{display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 11px;border-radius:14px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);color:#fff;text-decoration:none;font:700 clamp(13px,3.7vw,14.5px)/1.2 var(--head)}
+.quick svg,.quick b{flex:none;width:22px;height:22px;color:#ffb3dc}
+.quick b{display:grid;place-items:center;font-size:20px}
+.chaps{list-style:none;margin:0;padding:0}
+.chaps a{display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:12px;align-items:center;min-height:62px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.chaps li:last-child a{border-bottom:0}
+.chaps i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font:700 14px/1 var(--head);color:var(--chart);background:color-mix(in srgb,var(--chart) 13%,transparent)}
+.chaps b{display:block;font:700 16.5px/1.25 var(--head)}
+.chaps small{display:block;margin-top:3px;font-size:14px;line-height:1.35;color:var(--ink2)}
+.chaps svg{width:18px;height:18px;color:var(--ink2)}
+
+.gbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(var(--sat) + 4px) max(18px,var(--sar)) 4px max(10px,var(--sal));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);font:700 15px/1 var(--head)}
+.gbar a{display:flex;align-items:center;gap:4px;min-height:44px;padding-right:12px;color:var(--chart);text-decoration:none}
+.gbar svg{width:24px;height:24px}
+.gbar span{font-size:13px;color:var(--ink2)}
+.guide{max-width:700px;padding-top:20px;padding-bottom:32px}
+.guide h1{font-size:clamp(28px,7.6vw,36px);letter-spacing:-.4px;margin-bottom:14px}
+.guide h2{font-size:20px;line-height:1.25;margin:32px 0 10px}
+.guide>p{margin:0 0 14px}
+.guide .gl{margin:0 0 14px;padding-left:1.15em}
+.guide .gl li{margin-bottom:8px}
+.guide .gl li::marker{color:var(--mag)}
+.cite{display:inline-block;padding:4px 7px;border-radius:8px;font:700 12px/1.15 var(--head);white-space:nowrap;color:var(--chart);background:color-mix(in srgb,var(--chart) 11%,transparent);text-decoration:none}
+.cites{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px}
+.key{list-style:none;margin:0 0 16px;padding:0}
+.key li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:11px;margin-bottom:9px}
+.key i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:700 13px/1 var(--head);color:#fff;background:light-dark(#0b3a7e,#2b66d9)}
+.key i.alt{background:#c25a00}
+.gfig{margin:18px 0 22px}
+.gfig .fig{margin:0 0 12px}
+.guide .fig svg,.guide .fig img{max-height:none}
+/* the plate stays white in dark mode, so its caption keeps the light colors; room is left for the zoom button */
+.gfig .fig{color-scheme:light;padding-bottom:8px}
+.gfig .fig figcaption{min-height:32px;margin-top:4px;padding:6px 38px 2px 3px;font-size:14.5px;line-height:1.42;text-align:left;color:#3d4c61}
+.gfig .fig figcaption small{display:block;margin-top:3px;font-size:12px;color:#5d6b80}
+
+/* one call, part by part, along a course line like the one on the Decks tab */
+.call{list-style:none;margin:16px 0 20px;padding:16px 16px 6px;border-radius:var(--r);background:var(--bg2)}
+.call li{position:relative;padding:0 0 14px 30px}
+.call li:before{content:'';position:absolute;left:7px;top:14px;bottom:-6px;width:3px;background:var(--mag);opacity:.8}
+.call li:last-child:before{display:none}
+.call li:after{content:'';position:absolute;left:1px;top:4px;width:15px;height:15px;border-radius:50%;border:4px solid var(--mag);background:var(--bg2);box-sizing:border-box}
+.call small{display:block;font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.call b{display:block;margin-top:2px;font:700 17px/1.4 var(--head)}
+
+/* conversations: the controller on the left, you on the right */
+.talk{margin:16px 0 20px;padding:12px 12px 14px;border-radius:var(--r);background:var(--bg2)}
+.talk header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px;font:700 13.5px/1.3 var(--head);color:var(--ink2)}
+.talk header b{font-weight:700}
+.talk.aimq{background:color-mix(in srgb,var(--mag) 7%,var(--bg))}
+.talk.aimq header b{color:var(--mag)}
+.say{display:flex;flex-direction:column;align-items:flex-start;margin-top:8px}
+.say.me{align-items:flex-end}
+.say small{margin:4px 6px 3px;font-size:13px;line-height:1.2;color:var(--ink2)}
+.say p{max-width:90%;margin:0;padding:10px 13px;border-radius:16px;font:400 15.5px/1.5 var(--head);background:var(--card);border:1px solid var(--line)}
+.say.atc p{border-bottom-left-radius:5px}
+.say.me p{border-bottom-right-radius:5px;background:var(--btn);border-color:var(--btn);color:#fff}
+.stage-note{margin:14px 10px 6px;text-align:center;font-size:14px;line-height:1.4;color:var(--ink2)}
+.vd{display:flex;align-items:flex-start;gap:8px;margin:7px 6px 16px;font-size:15px;line-height:1.4}
+.vd:last-child{margin-bottom:0}
+.vd svg{flex:none;width:20px;height:20px;padding:3px;border-radius:50%;color:#fff;background:var(--good)}
+.vd.no svg{background:var(--again)}
+
+.tb{width:100%;border-collapse:collapse;margin:6px 0 20px;font-size:16px;line-height:1.42}
+.tb th,.tb td{text-align:left;vertical-align:top;padding:11px 0;border-bottom:1px solid var(--line)}
+.tb thead th{padding:4px 0 7px;font:600 13px/1.3 var(--body);color:var(--ink2)}
+.tb tbody th{width:42%;padding-right:14px;font:700 15px/1.42 var(--head)}
+.tb tbody tr:last-child>*{border-bottom:0}
+.tb.big tbody th{width:1%;min-width:52px;padding-right:18px;font-size:21px;line-height:1.1;color:var(--chart)}
+.tb.big td{vertical-align:middle}
+/* a page from a kneeboard notepad */
+.tb.pad{border-collapse:separate;border-spacing:0;padding:8px 16px 10px;border-radius:12px;color:#1d2733;background:#fffbe6;border:1px solid #e6dcae;border-top:14px solid #b0177a}
+.tb.pad thead th{color:#6b6440}
+.tb.pad th,.tb.pad td{padding:8px 0;border-bottom:1px solid #cfe0f2}
+.tb.pad tbody th{font:400 14.5px/1.4 var(--body);color:#5d5a48}
+.tb.pad td{font:700 16px/1.4 var(--head);color:#0b3a7e}
+
+.box{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;margin:16px 0 20px;padding:14px 15px;border-radius:16px;background:color-mix(in srgb,var(--chart) 9%,var(--bg))}
+.box p{margin:0}
+.box svg{width:24px;height:24px;color:var(--chart)}
+.box.warn{background:color-mix(in srgb,var(--learn) 10%,var(--bg))}
+.box.warn>svg{color:var(--learn)}
+
+.abc{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin:14px 0 20px;padding:0}
+.abc.digits{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.abc li{padding:10px 6px 11px;border-radius:14px;background:var(--bg2);text-align:center}
+.abc b{display:block;font:700 28px/1.05 var(--head);color:var(--chart)}
+.abc span{display:block;margin-top:5px;font:700 14.5px/1.2 var(--head)}
+.abc small{display:block;margin-top:4px;font-size:clamp(10.5px,3.2vw,12.5px);line-height:1.2;color:var(--ink2);white-space:nowrap}
+
+.lights{list-style:none;margin:12px 0 12px;padding:0}
+.lights li{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.lights li:last-child{border-bottom:0}
+.lights b{font:700 16px/1.25 var(--head)}
+.lights dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:5px 0 0;font-size:15px;line-height:1.4}
+.lights dt{color:var(--ink2);white-space:nowrap}
+.lights dd{margin:0}
+.lamp{--c:#26e07a;display:grid;place-items:center;width:60px;height:60px;border-radius:16px;background:#0a0f16;border:1px solid #243145}
+.lamp i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff 8%,var(--c) 48%);box-shadow:0 0 16px 3px var(--c)}
+.lamp.r{--c:#ff3b3b}.lamp.w{--c:#dfe9f7}
+/* flashing lamps also get a broken ring, so they differ with motion switched off */
+.lamp.f,.lamp.a{position:relative}
+.lamp.f:after,.lamp.a:after{content:'';position:absolute;inset:7px;border-radius:50%;border:2.5px dashed var(--c);opacity:.75}
+.lamp.f i{animation:lamp 1.4s steps(1) infinite}
+.lamp.a i{background:linear-gradient(90deg,#ff3b3b 50%,#26e07a 50%);box-shadow:-5px 0 12px #ff3b3b99,5px 0 12px #26e07a99;animation:lampswap 1.8s steps(1) infinite}
+.lamp.a:after{border-color:#ff3b3b #26e07a #26e07a #ff3b3b}
+@keyframes lamp{0%{opacity:1}50%{opacity:.08}}
+@keyframes lampswap{0%{background:radial-gradient(circle,#fff 8%,#ff3b3b 48%);box-shadow:0 0 16px 3px #ff3b3b}50%{background:radial-gradient(circle,#fff 8%,#26e07a 48%);box-shadow:0 0 16px 3px #26e07a}}
+
+#gq{width:100%;margin-top:2px}
+.words h2{margin-top:26px}
+.words ul,.aimlist ul{list-style:none;margin:0;padding:0}
+.words a,.aimlist a{display:grid;align-items:center;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.words a{grid-template-columns:minmax(0,1fr) 16px;gap:2px 12px;padding:11px 0;min-height:52px}
+.words b{font:700 16px/1.3 var(--head)}
+.words span{grid-row:2;font-size:15.5px;line-height:1.4;color:var(--ink2)}
+.words .ext{grid-area:1/2/3/3}
+.words .ext,.aimlist .ext{width:16px;height:16px;color:var(--ink2)}
+.words li:last-child a,.aimlist li:last-child a{border-bottom:0}
+.aimlist{margin-top:34px;padding:16px 16px 6px;border-radius:var(--r);background:var(--bg2)}
+.aimlist h2{font-size:16px;margin:0 0 4px}
+.aimlist a{grid-template-columns:58px minmax(0,1fr) 16px;gap:12px;min-height:46px;padding:8px 0;font-size:15px;line-height:1.3}
+.aimlist b{font:700 13.5px/1.2 var(--head);color:var(--chart)}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.steps a{display:block;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.steps small{display:block;font-size:13px;color:var(--ink2)}
+.steps b{display:block;margin-top:3px;font:700 15px/1.3 var(--head)}
+.steps .next{text-align:right;border-color:var(--btn);background:var(--btn);color:#fff}
+.steps .next small{color:rgba(255,255,255,.85)}
+
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:13px;border:1px solid var(--line);background:var(--card);font:700 15px/1 var(--head);color:var(--ink)}
 .btn svg{width:19px;height:19px;flex:none}
+a.btn{text-decoration:none}
 .btn.pri{background:var(--btn);border-color:var(--btn);color:#fff}
 .btn.danger{color:var(--again);border-color:color-mix(in srgb,var(--again) 40%,var(--line))}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
@@ -165,7 +300,7 @@ details summary{cursor:pointer;font:700 15px/1.3 var(--head);padding:6px 0;min-h
 .ans{margin-top:20px;padding-top:20px;border-top:2px dashed var(--line);animation:rise .22s ease-out}
 .a{font:500 clamp(19px,5vw,23px)/1.4 var(--body);color:var(--ink)}
 .a b{font-weight:800}
-.n{margin-top:12px;font-size:16.5px;color:var(--ink2);line-height:1.55}
+.ans .n{margin-top:12px;font-size:16.5px;color:var(--ink2);line-height:1.55}
 .ref{margin-top:16px;font:400 13px/1.4 var(--body);color:var(--ink2)}
 .q code,.a code,.n code,.mono{font:500 .86em/1.5 ui-monospace,'SF Mono',Menlo,monospace;background:var(--bg2);padding:2px 6px;border-radius:6px;word-break:break-word}
 .n ul,.a ul{margin:6px 0;padding-left:1.2em}
@@ -245,5 +380,11 @@ details summary{cursor:pointer;font:700 15px/1.3 var(--head);padding:6px 0;min-h
 @media (min-width:900px){
   .hero{padding-top:40px;padding-bottom:36px}
   .rate button{min-height:58px}
+  /* the tower stands at the right edge of the page column, not of the window */
+  .tower .bgart{inset:0 calc(50% - 380px) 0 auto;width:420px}
+  .gbar{padding-left:calc(50% - 340px);padding-right:calc(50% - 332px)}
+  .guide .fig svg{max-width:460px}
+  .guide .fig img{max-width:560px}
+  .gfig .fig figcaption{padding-left:38px;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
