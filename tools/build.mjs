@@ -1,11 +1,13 @@
-// Builds docs/cards.js from content/*.txt, copies the FAA figures the cards use
-// into docs/img/faa/, and writes docs/sw.js with the offline file list.
+// Builds docs/cards.js from content/*.txt, copies the FAA figures that the cards and the
+// ATC guide (docs/js/atc.js) use into docs/img/faa/, and writes docs/sw.js with the offline
+// file list.
 // docs/ is the finished web app; GitHub Pages serves it as the site.
 //   node tools/build.mjs            build
 //   node tools/build.mjs --check    validate only
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -63,10 +65,28 @@ function parse(file) {
   return unit;
 }
 
-const files = fs.readdirSync(CONTENT).filter(f => /^\d+.*\.txt$/.test(f)).sort();
-const units = [];
+// One picture: count it as used, or report what is wrong with it.
 const figUse = new Map();
 let svgCount = 0;
+function checkFig(spec, report) {
+  if (spec.startsWith('faa:')) {
+    const id = spec.slice(4);
+    if (!/^((afh-)?\d+-\d+|aim-\d+-\d+-\d+)$/.test(id) || !fs.existsSync(path.join(FIGSRC, id + '.webp'))) report('missing FAA figure ' + id);
+    else figUse.set(id, (figUse.get(id) || 0) + 1);
+  } else if (spec.startsWith('svg:')) {
+    const name = spec.slice(4).trim().split(/\s+/)[0];
+    if (!Figs.names.includes(name)) report('unknown drawing ' + name);
+    else {
+      let out = '';
+      try { out = Figs.render(spec.slice(4)); } catch (e) { report('drawing failed: ' + spec + ' ' + e.message); }
+      if (!out.includes('<svg')) report('drawing produced nothing: ' + spec);
+      svgCount++;
+    }
+  } else report('bad figure spec ' + spec);
+}
+
+const files = fs.readdirSync(CONTENT).filter(f => /^\d+.*\.txt$/.test(f)).sort();
+const units = [];
 for (const f of files) {
   const file = path.join(CONTENT, f);
   const u = parse(file);
@@ -78,22 +98,7 @@ for (const f of files) {
     c.id = c.id ? c.id.trim() : u.id + '-' + crypto.createHash('sha1').update(c.q.trim().toLowerCase() + (c.f ? '|' + c.f.join('|') : '')).digest('hex').slice(0, 6);
     if (seen.has(c.id)) err(file, c._line, 'duplicate card id ' + c.id + ' (same question and picture twice?)');
     seen.add(c.id);
-    for (const spec of [...(c.f || []), ...(c.b || [])]) {
-      if (spec.startsWith('faa:')) {
-        const id = spec.slice(4);
-        if (!/^(afh-)?\d+-\d+$/.test(id) || !fs.existsSync(path.join(FIGSRC, id + '.webp'))) err(file, c._line, 'missing FAA figure ' + id);
-        else figUse.set(id, (figUse.get(id) || 0) + 1);
-      } else if (spec.startsWith('svg:')) {
-        const name = spec.slice(4).trim().split(/\s+/)[0];
-        if (!Figs.names.includes(name)) err(file, c._line, 'unknown drawing ' + name);
-        else {
-          let out = '';
-          try { out = Figs.render(spec.slice(4)); } catch (e) { err(file, c._line, 'drawing failed: ' + spec + ' ' + e.message); }
-          if (!out.includes('<svg')) err(file, c._line, 'drawing produced nothing: ' + spec);
-          svgCount++;
-        }
-      } else err(file, c._line, 'bad figure spec ' + spec);
-    }
+    for (const spec of [...(c.f || []), ...(c.b || [])]) checkFig(spec, msg => err(file, c._line, msg));
     for (const k of ['q', 'a', 'n']) if (c[k]) {
       c[k] = c[k].trim();
       if ((c[k].match(/\*\*/g) || []).length % 2) err(file, c._line, 'unbalanced ** in ' + k);
@@ -103,6 +108,22 @@ for (const f of files) {
 }
 units.sort((a, b) => a.n - b.n);
 units.forEach((u, i) => { if (u.n !== i + 1) err(CONTENT + '/' + u.id, 1, `unit numbers must run 1..N, found ${u.n} at position ${i + 1}`); });
+
+// The ATC guide: its pictures, chapter links and AIM paragraphs must exist.
+const cardFigs = figUse.size, cardDrawings = svgCount;
+const box = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(APP, 'js', 'atc.js'), 'utf8'), box);
+const guide = box.window.PPF_ATC;
+const chapters = guide.parts.flatMap(p => p.ch);
+const wrong = (where, msg) => errors.push(`atc.js: ${where}: ${msg}`);
+if (new Set(chapters.map(c => c.id)).size !== chapters.length) wrong('chapters', 'two chapters share an id');
+for (const [id] of guide.quick) if (!chapters.some(c => c.id === id)) wrong('quick', 'no chapter ' + id);
+for (const c of chapters) for (const b of c.b) {
+  if (b.fig) checkFig(b.fig, msg => wrong(c.id, msg));
+  const text = JSON.stringify(b);
+  for (const p of [...[...text.matchAll(/\{(\d+-\d+-\d+)\}/g)].map(m => m[1]), ...(b.ref || []), ...(b.aim ? [b.aim] : [])]) if (!guide.p[p]) wrong(c.id, `AIM ${p} has no title in p`);
+  if ((text.match(/\*\*/g) || []).length % 2) wrong(c.id, 'unbalanced ** in ' + text.slice(0, 60));
+}
 
 if (errors.length) { console.error(errors.join('\n')); console.error(`\n${errors.length} problem(s).`); process.exit(1); }
 
@@ -140,7 +161,8 @@ const body = JSON.stringify(out.units);
 const today = new Date().toISOString().slice(0, 10);
 out.version = today + '.' + crypto.createHash('sha1').update(body).digest('hex').slice(0, 6);
 console.log(units.map(u => `${String(u.n).padStart(2)}. ${u.title.padEnd(48)} ${String(u.cards.length).padStart(3)} cards`).join('\n'));
-console.log(`\n${total} cards in ${units.length} units; ${figUse.size} FAA figures, ${svgCount} drawings.`);
+console.log(`\n${total} cards in ${units.length} units; ${cardFigs} FAA figures, ${cardDrawings} drawings.`);
+console.log(`ATC guide: ${chapters.length} chapters; ${figUse.size - cardFigs} more FAA figures, ${svgCount - cardDrawings} drawings.`);
 if (checkOnly) process.exit(0);
 
 fs.mkdirSync(IMGOUT, { recursive: true });

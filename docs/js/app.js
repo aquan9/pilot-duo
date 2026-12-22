@@ -27,6 +27,14 @@
     pause: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>',
     book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/></svg>',
+    ext: '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+    back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+    ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l5 5L19.5 7"/></svg>',
+    tip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5c0-2.5-3.5-4-3.5-8a6.5 6.5 0 0 1 13 0c0 4-3.5 5.5-3.5 8z"/><path d="M10 21h4"/></svg>',
+    warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5L22 20.5H2z"/><path d="M12 10v5M12 17.7v.1"/></svg>',
+    lamp: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>',
+    talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11h-8l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/></svg>',
   };
 
   /* ---------------- local storage ---------------- */
@@ -219,15 +227,19 @@
     });
     return { f, b };
   }
-  function figHTML(spec) {
+  // cap is an optional caption (HTML). FAA figures always name their source.
+  function figHTML(spec, cap) {
     spec = String(spec || '').trim();
-    if (spec.startsWith('svg:')) return `<figure class="fig" data-fig="${esc(spec)}">${Figs.render(spec.slice(4))}<span class="zoom">${I.zoom}</span></figure>`;
+    const fig = (pic, text) => `<figure class="fig" data-fig="${esc(spec)}">${pic}${text ? `<figcaption>${text}</figcaption>` : ''}<span class="zoom">${I.zoom}</span></figure>`;
+    if (spec.startsWith('svg:')) return fig(Figs.render(spec.slice(4)), cap);
     if (spec.startsWith('faa:')) {
       const id = spec.slice(4);
-      // faa:3-1 is a Pilot's Handbook of Aeronautical Knowledge figure, faa:afh-3-1 one from the Airplane Flying Handbook
-      const afh = id.startsWith('afh-'), num = afh ? id.slice(4) : id;
-      const book = afh ? 'Airplane Flying Handbook' : "Pilot's Handbook of Aeronautical Knowledge";
-      return `<figure class="fig" data-fig="${esc(spec)}"><img src="img/faa/${esc(id)}.webp" alt="FAA ${book} figure ${esc(num)}" loading="lazy" decoding="async"><figcaption>FAA ${book}, <span class="nw">figure ${esc(num)}</span></figcaption><span class="zoom">${I.zoom}</span></figure>`;
+      // faa:3-1 is a Pilot's Handbook of Aeronautical Knowledge figure, faa:afh-3-1 one from the Airplane Flying
+      // Handbook, faa:aim-4-3-1 one from the Aeronautical Information Manual
+      const [, pre, num] = id.match(/^(afh-|aim-)?(.*)$/);
+      const book = { 'afh-': 'Airplane Flying Handbook', 'aim-': 'Aeronautical Information Manual' }[pre] || "Pilot's Handbook of Aeronautical Knowledge";
+      const from = `FAA ${book}, <span class="nw">figure ${esc(num)}</span>`;
+      return fig(`<img src="img/faa/${esc(id)}.webp" alt="FAA ${book} figure ${esc(num)}" loading="lazy" decoding="async">`, cap ? `${cap}<small>${from}</small>` : from);
     }
     return '';
   }
@@ -307,17 +319,29 @@
     if (SW.reg.installing || SW.reg.waiting) st.textContent = 'Downloading the new version…';
     else { st.textContent = 'You have the latest version.'; b.disabled = false; }
   }
+  // Links to faa.gov. In a home screen app on iPhone they open over the app, with Done to come back.
+  const extLink = (u, cls, body, label) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"${label ? ` aria-label="${esc(label)}"` : ''}>${body}</a>`;
   const main = () => $('#main');
+  // A route is a view name, or atc/<chapter> for a chapter of the ATC guide.
+  const route = () => view + (A.ch ? '/' + A.ch.id : '');
   function setView(v) {
-    view = ['decks', 'browse', 'books', 'stats', 'prefs'].includes(v) ? v : 'decks';
+    const [name, sub] = String(v).split('/'), from = view, fromCh = A.ch;
+    A.pos[route()] = main().scrollTop;
+    view = ['decks', 'browse', 'books', 'atc', 'stats', 'prefs'].includes(name) ? name : 'decks';
+    A.ch = (view === 'atc' && CHAPTERS.find(c => c.id === sub)) || null;
     $$('#tabs a').forEach(a => { if (a.dataset.v === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    // From another tab, ATC goes back to the chapter you were reading. On the ATC tab itself, it goes to the contents.
+    if (view === 'atc') A.last = A.ch;
+    $('#tabs [data-v=atc]').href = '#atc' + (view !== 'atc' && A.last ? '/' + A.last.id : '');
     render();
-    main().scrollTop = 0;
+    const resume = view === 'atc' && (A.ch ? from !== 'atc' : fromCh);
+    main().scrollTop = (resume && A.pos[route()]) || 0;
   }
   function render() {
     if (view === 'decks') renderDecks();
     else if (view === 'browse') renderBrowse();
     else if (view === 'books') renderBooks();
+    else if (view === 'atc') renderATC();
     else if (view === 'stats') renderStats();
     else renderPrefs();
   }
@@ -613,35 +637,116 @@
     });
   }
 
-  /* ---------------- stats ---------------- */
-  /* ---------- books: the FAA handbooks, opened from faa.gov (list in js/books.js) ---------- */
+  /* ---------------- books: the FAA handbooks, opened from faa.gov (list in js/books.js) ---------------- */
   const bookArt = {
     // an airfoil with streamlines, and a traffic pattern with its 45-degree entry
     phak: `<svg viewBox="0 0 160 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 52c18-20 60-24 132-8-60 10-104 18-132 8z" fill="#fff" fill-opacity=".18"/><path d="M2 30c40-14 90-18 156-6M2 70c50 6 100 4 156-6" stroke-opacity=".7"/><path d="M2 16c44-10 96-12 156-2" stroke-opacity=".45"/></svg>`,
     afh: `<svg viewBox="0 0 160 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="16" width="120" height="56" rx="12" stroke-opacity=".65"/><path d="M46 16h68" stroke-width="7" stroke-opacity=".5"/><path d="M154 88l-24-16" stroke-dasharray="4 5" stroke-opacity=".65"/><path transform="translate(80 72) rotate(90) scale(.8) translate(-12 -12)" fill="#fff" stroke="none" d="M12 1.6c.9 0 1.5.8 1.5 1.8v5.4l8 4.9v2.2l-8-2.4v5.1l2.3 1.7v1.6L12 21.1l-3.8 1.1v-1.6l2.3-1.7v-5.1l-8 2.4v-2.2l8-4.9V3.4c0-1 .6-1.8 1.5-1.8z"/></svg>`,
   };
-  const extIcon = '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   function renderBooks() {
-    // target=_blank: a home screen app on iPhone opens the file in a sheet over the app, with Done to come back.
-    const link = (u, cls, body, label) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"${label ? ` aria-label="${esc(label)}"` : ''}>${body}</a>`;
-    const row = (n, c) => `<li>${link(c.u, 'ch', `<i>${n}</i><span>${esc(c.t)}</span><small>${esc(c.s)}</small>`, `${c.t}, PDF, ${c.s}`)}</li>`;
+    const row = (n, c) => `<li>${extLink(c.u, 'ch', `<i>${n}</i><span>${esc(c.t)}</span><small>${esc(c.s)}</small>`, `${c.t}, PDF, ${c.s}`)}</li>`;
     const homeApp = navigator.standalone === true;
     main().innerHTML = `<div class="wrap page"><h1>Books</h1>
       <p class="muted lead">The FAA handbooks this course follows, opened from faa.gov. You need a connection to read them.${homeApp ? ' A book opens over the app: tap Done to come back.' : ''}</p>
       ${(window.PPF_BOOKS || []).map(b => `<section class="book ${esc(b.id)}">
         <div class="cover">${bookArt[b.id] || ''}<b>${esc(b.short)}</b><span>${esc(b.title)}</span><small>${esc(b.code)}</small></div>
         <div class="bbody"><p class="note">${esc(b.about)}</p>
-          ${link(b.full.u, 'bookgo', `${I.book}<span>Open the whole book<small>PDF, ${esc(b.full.s)}</small></span>${extIcon}`, `Open the whole ${b.title}, PDF, ${b.full.s}`)}
+          ${extLink(b.full.u, 'bookgo', `${I.book}<span>Open the whole book<small>PDF, ${esc(b.full.s)}</small></span>${I.ext}`, `Open the whole ${b.title}, PDF, ${b.full.s}`)}
           <details class="toc"><summary>Chapters<small>Smaller files, quicker on a phone</small></summary><ol>
             ${b.ch.map(c => row(c.n, c)).join('')}${(b.more || []).map(c => row('', c)).join('')}
           </ol></details>
-          ${link(b.page, 'srcl', `The ${esc(b.short)} page on faa.gov`)}
+          ${extLink(b.page, 'srcl', `The ${esc(b.short)} page on faa.gov`)}
         </div>
       </section>`).join('')}
       <p class="note">Both are free U.S. government works from the FAA.</p>
     </div>`;
   }
 
+  /* ---------------- ATC guide (written in js/atc.js, which explains the blocks) ---------------- */
+  const GUIDE = window.PPF_ATC || { p: {}, quick: [], parts: [] };
+  const CHAPTERS = GUIDE.parts.flatMap(p => p.ch.map(c => Object.assign(c, { part: p.t })));
+  CHAPTERS.forEach((c, i) => { c.n = i + 1; });
+  const A = { ch: null, last: null, pos: {} };   // open chapter, the one to come back to, scroll position by route
+  let cited = new Set();   // the AIM paragraphs linked while a chapter is drawn
+  const aimURL = p => { const [ch, sec] = p.split('-'); return `${GUIDE.aim}chap${ch}_section_${sec}.html#${p}`; };
+  function cite(p) { cited.add(p); return extLink(aimURL(p), 'cite', 'AIM ' + p, `AIM ${p}, ${GUIDE.p[p] || ''}`); }
+  const spoken = s => esc(s).replace(/\b(?:[A-Z]-)+[A-Z]\b/g, '<span class="nw">$&</span>');   // keeps V-F-R on one line
+  const rich = s => spoken(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\s*\{(\d+-\d+-\d+)\}/g, (m, p) => ' ' + cite(p));
+  const each = (list, fn) => list.map(fn).join('');
+  const tiles = list => `<ul class="abc${list.length > 10 ? '' : ' digits'}">${each(list, t => `<li><b>${esc(t[0])}</b><span>${esc(t[1])}</span><small>${esc(t[2])}</small></li>`)}</ul>`;
+  const BLOCKS = {
+    h: b => `<h2>${rich(b.h)}</h2>`,
+    ul: b => `<ul class="gl">${each(b.ul, x => `<li>${rich(x)}</li>`)}</ul>`,
+    ol: b => `<ol class="key">${each(b.ol, (x, i) => `<li><i>${i + 1}</i><span>${rich(x)}</span></li>`)}</ol>`,
+    // a key line is a text, numbered like the drawing's dots, or [letter, text]
+    fig: b => `<div class="gfig">${figHTML(b.fig, b.cap && rich(b.cap))}${b.key ? `<ol class="key">${each(b.key, (k, i) => { const [n, t] = Array.isArray(k) ? k : [i + 1, k]; return `<li><i${Array.isArray(k) ? ' class="alt"' : ''}>${n}</i><span>${rich(t)}</span></li>`; })}</ol>` : ''}</div>`,
+    call: b => `<ol class="call">${each(b.call, ([part, words]) => `<li><small>${rich(part)}</small><b>${spoken(words)}</b></li>`)}</ol>`,
+    talk: b => {
+      let last = '';
+      return `<section class="talk${b.aim ? ' aimq' : ''}"><header>${b.aim ? `<b>From the AIM</b>${cite(b.aim)}` : `<b>${rich(b.t)}</b>`}</header>${each(b.talk, ([who, words, label]) => {
+        if (!who || who === 'ok' || who === 'no') { last = ''; return who ? `<p class="vd ${who}">${who === 'ok' ? I.ok : I.x}<span>${rich(words)}</span></p>` : `<p class="stage-note">${rich(words)}</p>`; }
+        const name = label || (who === last ? '' : who === 'me' ? 'You' : who); last = who;
+        return `<div class="say ${who === 'me' ? 'me' : 'atc'}">${name ? `<small>${esc(name)}</small>` : ''}<p>${spoken(words)}</p></div>`;
+      })}</section>`;
+    },
+    rows: b => `<table class="tb${b.big ? ' big' : ''}${b.note ? ' pad' : ''}">${b.head ? `<thead><tr>${each(b.head, x => `<th scope="col">${rich(x)}</th>`)}</tr></thead>` : ''}<tbody>${each(b.rows, r => `<tr><th scope="row">${rich(r[0])}</th><td>${rich(r[1])}</td></tr>`)}</tbody></table>`,
+    tip: b => `<aside class="box tip">${I.tip}<p>${rich(b.tip)}</p></aside>`,
+    warn: b => `<aside class="box warn">${I.warn}<p>${rich(b.warn)}</p></aside>`,
+    abc: b => tiles(b.abc),
+    lights: b => `<ul class="lights">${each(b.lights, ([lamp, name, ground, air]) => `<li><span class="lamp ${lamp}"><i></i></span><div><b>${esc(name)}</b><dl><dt>On the ground</dt><dd>${esc(ground)}</dd><dt>In the air</dt><dd>${esc(air)}</dd></dl></div></li>`)}</ul>`,
+    words: b => `<input type="search" id="gq" placeholder="Find a phrase" aria-label="Find a phrase" autocomplete="off"><p class="note" id="gnone" hidden>No phrase like that here.</p>${each(b.words, ([group, list]) => `<section class="words"><h2>${esc(group)}</h2><ul>${each(list, ([w, mean, at]) => `<li>${extLink(GUIDE.pcg + 'glossary-' + at.replace('#', '.html#'), '', `<b>${esc(w)}</b><span>${esc(mean)}</span>${I.ext}`)}</li>`)}</ul></section>`)}`,
+  };
+  function block(b) {
+    if (typeof b === 'string') return `<p>${rich(b)}</p>`;
+    const k = Object.keys(BLOCKS).find(x => b[x]);
+    return (k ? BLOCKS[k](b) : '') + (b.ref ? `<p class="cites">${each(b.ref, cite)}</p>` : '');
+  }
+
+  // The chart grid reaches past the frame on every side, so it fills a hero of any shape.
+  const towerArt = `<svg class="bgart" viewBox="0 0 420 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    <pattern id="atcgrid" width="60" height="60" patternUnits="userSpaceOnUse" x="40" y="50"><path d="M0 60V0H60" fill="none" stroke="#fff" stroke-opacity=".07"/></pattern><rect x="-2400" y="-600" width="4800" height="1200" fill="url(#atcgrid)"/>
+    <g fill="none" stroke="#ff62b6" stroke-width="3" stroke-linecap="round">${each([26, 46, 66, 86], (r, i) => `<path stroke-opacity="${.6 - i * .13}" d="M${352 - r * .87} ${38 - r * .5}A${r} ${r} 0 0 0 ${352 - r * .87} ${38 + r * .5}M${352 + r * .87} ${38 - r * .5}A${r} ${r} 0 0 1 ${352 + r * .87} ${38 + r * .5}"/>`)}</g>
+    <g fill="#fff"><circle cx="352" cy="38" r="5" fill="#ff62b6"/><path fill-opacity=".34" d="M350.5 42h3v24h-3z"/><path fill-opacity=".26" d="M326 66h52l6 9h-64z"/>
+      <path fill-opacity=".34" d="M314 80h16.5l3 34H323zM334 80h16.5v34H337zM353.5 80H370l-3 34h-13.5zM373.5 80H390l-9 34h-10.5z"/><path fill-opacity=".22" d="M320 118h64l-7 13h-50z"/>
+      <path fill-opacity=".13" d="M332 131h40l7 189h-54z"/><path fill-opacity=".09" d="M262 268h158v52H262z"/><path fill-opacity=".16" d="M274 280h12v10h-12zM294 280h12v10h-12zM388 280h12v10h-12zM408 280h12v10h-12z"/></g>
+  </svg>`;
+  function contentsHTML() {
+    const icon = { letters: '<b>A</b>', lostcomm: I.lamp, emergency: I.warn, phrases: I.talk }, radio = UNITS.find(u => u.id === 'u21');
+    return `<section class="hero tower">${towerArt}<div class="wrap"><h1>Talking to ATC</h1>
+      <p class="sub">What to say on the radio from engine start to parking, and what you will hear back.</p>
+      <nav class="quick" aria-label="Quick links">${each(GUIDE.quick, ([id, t]) => `<a href="#atc/${id}">${icon[id] || ''}${esc(t)}</a>`)}</nav></div></section>
+      <div class="wrap">${each(GUIDE.parts, p => `<div class="sect"><h2>${esc(p.t)}</h2></div><ol class="chaps">${each(p.ch, c => `<li><a href="#atc/${c.id}"><i>${c.n}</i><span><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span>${I.next}</a></li>`)}</ol>`)}
+      ${radio ? `<div class="panel"><h3>Practice with cards</h3><p class="note">Unit 21 has ${radio.cards.length} flashcards on radio work and ATC.</p><button class="btn pri" data-study="${radio.id}">${I.play} Study the radio cards</button></div>` : ''}
+      <div class="panel"><h3>About this guide</h3>
+        <p class="note">It follows the FAA's Aeronautical Information Manual, or AIM. A label like ${cite('4-2-3')} opens that paragraph on faa.gov, which needs a connection. The guide itself works offline.</p>
+        <p class="note">Calls marked “From the AIM” are the FAA's own words. The others follow the same formats with made-up airports, so don't use their frequencies.</p>
+        <p class="note">Checked against the ${esc(GUIDE.edition)}. The FAA updates it about twice a year.</p>
+        <div class="btns">${extLink(GUIDE.aim, 'btn', `${I.book} Open the AIM`)}${extLink(GUIDE.pcg, 'btn', 'Pilot/Controller Glossary')}</div></div></div>`;
+  }
+  function chapterHTML(c) {
+    cited = new Set();
+    const body = each(c.b, block), i = CHAPTERS.indexOf(c), num = p => p.split('-').reduce((s, x) => s * 100 + +x, 0);
+    const step = (to, cls, label) => to ? `<a class="${cls}" href="#atc/${to.id}"><small>${label}</small><b>${esc(to.t)}</b></a>` : '<span></span>';
+    return `<div class="gbar"><a href="#atc">${I.back}ATC guide</a><span>${c.n} of ${CHAPTERS.length}</span></div>
+      <article class="wrap guide"><div class="tag">${esc(c.part)}</div><h1>${esc(c.t)}</h1>${body}
+      ${cited.size ? `<section class="aimlist"><h2>Read it in the AIM</h2><ul>${each([...cited].sort((x, y) => num(x) - num(y)), p => `<li>${extLink(aimURL(p), '', `<b>${p}</b><span>${esc(GUIDE.p[p] || '')}</span>${I.ext}`)}</li>`)}</ul></section>` : ''}
+      <nav class="steps" aria-label="Chapters">${step(CHAPTERS[i - 1], 'prev', 'Previous')}${step(CHAPTERS[i + 1], 'next', 'Next')}</nav></article>`;
+  }
+  function renderATC() {
+    main().innerHTML = A.ch ? chapterHTML(A.ch) : contentsHTML();
+    const q = $('#gq'); if (!q) return;
+    q.oninput = () => {
+      const want = q.value.trim().toLowerCase(); let any = false;
+      for (const s of $$('.words')) {
+        let some = false;
+        for (const li of $$('li', s)) { const hit = li.textContent.toLowerCase().includes(want); li.hidden = !hit; some = some || hit; }
+        s.hidden = !some; any = any || some;
+      }
+      $('#gnone').hidden = any;
+    };
+  }
+
+  /* ---------------- stats ---------------- */
   function renderStats() {
     const t = today(), d = dayStats();
     let nw = 0, lr = 0, young = 0, mature = 0, susp = 0;
@@ -720,7 +825,7 @@
       <div class="panel"><h3>About</h3>
         <div class="row ver"><label>App version<small id="verState">${esc(verText())}</small></label><b>${DATA.release ? 'Version ' + DATA.release : esc(DATA.version)}</b></div>
         ${SW.reg ? `<div class="btns"><button class="btn" id="pUpd">${SW.ready ? 'Restart to update' : 'Check for updates'}</button></div>` : ''}
-        <p class="note">${CARDS.length} cards in ${UNITS.length} units, content version ${esc(DATA.version)}. Figures come from the FAA's Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C) and Airplane Flying Handbook (FAA-H-8083-3C), U.S. government works; instrument, sign and chart drawings are original. Scheduling follows Anki's SM-2 algorithm.</p>
+        <p class="note">${CARDS.length} cards in ${UNITS.length} units, content version ${esc(DATA.version)}. Figures come from the FAA's Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), Airplane Flying Handbook (FAA-H-8083-3C) and Aeronautical Information Manual, U.S. government works; instrument, sign and chart drawings are original. Scheduling follows Anki's SM-2 algorithm.</p>
       <p class="note">A study aid, not a substitute for the FAA handbooks, the regulations (14 CFR), the AIM, your aircraft's POH or your flight instructor. Check current rules before you fly.</p></div>
     </div>`;
     const bind = (id, fn) => { const el = $('#' + id); el.onchange = () => { const v = fn(el.value); if (v === false) { toast('That value was not accepted.'); renderPrefs(); return; } prefsChanged(); }; };
@@ -801,6 +906,8 @@
     if (e.target.closest('#goAll')) { openStudy('all'); return; }
     if (e.target.closest('#moreNew')) { addNew(10); openStudy('all'); return; }
     if (e.target.closest('#updGo')) { location.reload(); return; }
+    const st = e.target.closest('[data-study]'); if (st) { openStudy(st.dataset.study); return; }
+    const f = e.target.closest('#main .fig'); if (f && !e.target.closest('a')) { openViewer(f.dataset.fig); return; }
     if (e.target.closest('#pUpd')) checkUpdate();
   });
   document.addEventListener('keydown', e => {
@@ -815,7 +922,7 @@
     if (S.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); rate(3); return; }
     if (S.revealed && /^[1-4]$/.test(e.key)) { e.preventDefault(); rate(+e.key); }
   });
-  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== view) setView(h); });
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== route()) setView(h); });
 
   /* ---------------- boot ---------------- */
   function start(saved) {
@@ -824,7 +931,7 @@
     setView(saved.v || h || 'decks');
     if (saved.s) openStudy(saved.s, saved.c);
     const hot = window.claude && window.claude.hot;
-    if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ v: view, s: $('#study').hidden ? '' : S.scope, c: S.card ? S.card.id : '' }));
+    if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ v: route(), s: $('#study').hidden ? '' : S.scope, c: S.card ? S.card.id : '' }));
     Remote.init();
     const standalone = !window.claude && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && 'serviceWorker' in navigator;
     if (standalone) {

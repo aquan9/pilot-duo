@@ -25,6 +25,11 @@ and night flying, and the knowledge test and checkride.
 - **Books:** a Books tab opens the FAA's own copies of the PHAK and the Airplane
   Flying Handbook on faa.gov, whole or chapter by chapter (the links are in
   `docs/js/books.js`).
+- **ATC guide:** an ATC tab teaches how to talk to air traffic control, from how
+  the radio works to emergencies: 21 short chapters with example calls,
+  drawings, the phonetic alphabet, light signals and a phrasebook. Each rule
+  links to its paragraph in the FAA's Aeronautical Information Manual (AIM). It
+  works offline; only those links need a connection.
 - **Offline:** a service worker caches the whole app (about 13 MB) on first visit.
   Later updates download only the files that changed. When one is ready, the app
   says so and offers a restart; **Settings > About** shows the version you are
@@ -36,7 +41,7 @@ and night flying, and the knowledge test and checkride.
 | --- | --- |
 | `content/` | The cards, one text file per unit. Edit these, then build. |
 | `docs/` | The finished web app, which GitHub Pages serves. `cards.js`, `sw.js` and `img/faa/` are generated. |
-| `figures/faa/` | Every cropped FAA figure (WebP): PHAK figures by number, Airplane Flying Handbook ones starting `afh-`. The build copies the ones cards use into `docs/img/faa/`. |
+| `figures/faa/` | Every cropped FAA figure (WebP): PHAK figures by number, Airplane Flying Handbook ones starting `afh-`, AIM ones starting `aim-`. The build copies the ones the cards and the ATC guide use into `docs/img/faa/`. |
 | `tools/` | `build.mjs` (builds the app from `content/`) and the offline service worker template. |
 | `test/` | Scheduler tests and screenshot scripts. |
 
@@ -73,6 +78,16 @@ new id, and its progress would no longer show. To keep it, add `ID: <old id>`
 to the card (the ids are in `docs/cards.js`). The build stops if an id from the
 last build has gone; run it with `--allow-removed` only when you mean to remove
 cards.
+
+## The ATC guide
+
+The text of the ATC tab is in `docs/js/atc.js`; the comment at the top explains
+its format. Write `{4-2-3}` in a text to link to that AIM paragraph, and add the
+paragraph's title to the list `p`. Put a call in the guide as an AIM quote
+(`aim:`) only when it is word for word from that paragraph. The build checks
+that every picture and chapter it names exists. When the FAA publishes a new
+AIM (about twice a year), check the cited paragraphs, since they can be
+renumbered, and update `edition`.
 
 ## Build and run
 
@@ -113,6 +128,11 @@ it between devices, or between this site and the Claude version, use
   works and in the public domain. The content reflects FAA sources as of December
   2026; rules change, so confirm against current FAA sources before a flight or
   a test.
+- ATC guide: Aeronautical Information Manual dated February 20, 2025, with
+  Changes 1 to 3 (effective July 9, 2026), and the Pilot/Controller Glossary.
+  Calls marked "From the AIM" are quoted; the others follow the AIM's formats
+  and the phrases in the controllers' handbook (FAA Order JO 7110.65), with
+  made-up airports.
 - Fonts: B612 (Airbus / PolarSys) and Atkinson Hyperlegible Next (Braille
   Institute), both under the SIL Open Font License 1.1.
 - Scheduling follows Anki's published SM-2 behaviour; no Anki code is used.
