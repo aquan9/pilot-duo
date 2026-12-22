@@ -322,17 +322,18 @@
   // Links to faa.gov. In a home screen app on iPhone they open over the app, with Done to come back.
   const extLink = (u, cls, body, label) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"${label ? ` aria-label="${esc(label)}"` : ''}>${body}</a>`;
   const main = () => $('#main');
-  // A route is a view name, or atc/<chapter> for a chapter of the ATC guide.
-  const route = () => view + (A.ch ? '/' + A.ch.id : '');
+  // A route is a view name, or atc-<chapter> for a chapter of the ATC guide. Letters, digits and
+  // hyphens only: claude.ai drops any other hash from the links it copies.
+  const route = () => view + (A.ch ? '-' + A.ch.id : '');
   function setView(v) {
-    const [name, sub] = String(v).split('/'), from = view, fromCh = A.ch;
+    const [, name, sub] = String(v).match(/^([^-]*)-?(.*)$/), from = view, fromCh = A.ch;
     A.pos[route()] = main().scrollTop;
     view = ['decks', 'browse', 'books', 'atc', 'stats', 'prefs'].includes(name) ? name : 'decks';
     A.ch = (view === 'atc' && CHAPTERS.find(c => c.id === sub)) || null;
     $$('#tabs a').forEach(a => { if (a.dataset.v === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     // From another tab, ATC goes back to the chapter you were reading. On the ATC tab itself, it goes to the contents.
     if (view === 'atc') A.last = A.ch;
-    $('#tabs [data-v=atc]').href = '#atc' + (view !== 'atc' && A.last ? '/' + A.last.id : '');
+    $('#tabs [data-v=atc]').href = '#atc' + (view !== 'atc' && A.last ? '-' + A.last.id : '');
     render();
     const resume = view === 'atc' && (A.ch ? from !== 'atc' : fromCh);
     main().scrollTop = (resume && A.pos[route()]) || 0;
@@ -714,8 +715,8 @@
     const icon = { letters: '<b>A</b>', lostcomm: I.lamp, emergency: I.warn, phrases: I.talk }, radio = UNITS.find(u => u.id === 'u21');
     return `<section class="hero tower">${towerArt}<div class="wrap"><h1>Talking to ATC</h1>
       <p class="sub">What to say on the radio from engine start to parking, and what you will hear back.</p>
-      <nav class="quick" aria-label="Quick links">${each(GUIDE.quick, ([id, t]) => `<a href="#atc/${id}">${icon[id] || ''}${esc(t)}</a>`)}</nav></div></section>
-      <div class="wrap">${each(GUIDE.parts, p => `<div class="sect"><h2>${esc(p.t)}</h2></div><ol class="chaps">${each(p.ch, c => `<li><a href="#atc/${c.id}"><i>${c.n}</i><span><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span>${I.next}</a></li>`)}</ol>`)}
+      <nav class="quick" aria-label="Quick links">${each(GUIDE.quick, ([id, t]) => `<a href="#atc-${id}">${icon[id] || ''}${esc(t)}</a>`)}</nav></div></section>
+      <div class="wrap">${each(GUIDE.parts, p => `<div class="sect"><h2>${esc(p.t)}</h2></div><ol class="chaps">${each(p.ch, c => `<li><a href="#atc-${c.id}"><i>${c.n}</i><span><b>${esc(c.t)}</b><small>${esc(c.d)}</small></span>${I.next}</a></li>`)}</ol>`)}
       ${radio ? `<div class="panel"><h3>Practice with cards</h3><p class="note">Unit 21 has ${radio.cards.length} flashcards on radio work and ATC.</p><button class="btn pri" data-study="${radio.id}">${I.play} Study the radio cards</button></div>` : ''}
       <div class="panel"><h3>About this guide</h3>
         <p class="note">It follows the FAA's Aeronautical Information Manual, or AIM. A label like ${cite('4-2-3')} opens that paragraph on faa.gov, which needs a connection. The guide itself works offline.</p>
@@ -726,7 +727,7 @@
   function chapterHTML(c) {
     cited = new Set();
     const body = each(c.b, block), i = CHAPTERS.indexOf(c), num = p => p.split('-').reduce((s, x) => s * 100 + +x, 0);
-    const step = (to, cls, label) => to ? `<a class="${cls}" href="#atc/${to.id}"><small>${label}</small><b>${esc(to.t)}</b></a>` : '<span></span>';
+    const step = (to, cls, label) => to ? `<a class="${cls}" href="#atc-${to.id}"><small>${label}</small><b>${esc(to.t)}</b></a>` : '<span></span>';
     return `<div class="gbar"><a href="#atc">${I.back}ATC guide</a><span>${c.n} of ${CHAPTERS.length}</span></div>
       <article class="wrap guide"><div class="tag">${esc(c.part)}</div><h1>${esc(c.t)}</h1>${body}
       ${cited.size ? `<section class="aimlist"><h2>Read it in the AIM</h2><ul>${each([...cited].sort((x, y) => num(x) - num(y)), p => `<li>${extLink(aimURL(p), '', `<b>${p}</b><span>${esc(GUIDE.p[p] || '')}</span>${I.ext}`)}</li>`)}</ul></section>` : ''}
