@@ -64,6 +64,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;o
 .course{margin-top:16px;font-size:14px;color:#d6e4ff}
 .course .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.18);margin-top:6px;overflow:hidden}
 .course .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff62b6,#ffd1ea);border-radius:3px}
+.updnote{display:block;width:100%;margin-top:14px;min-height:46px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#fff;font:700 15px/1.3 var(--head)}
 
 /* ---------- route (unit list) ---------- */
 .sect{display:flex;align-items:baseline;justify-content:space-between;margin:24px 0 8px}
@@ -76,9 +77,10 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;o
 .route li:last-child .unit{border-bottom:0}
 .wp{width:42px;height:42px;display:grid;place-items:center;position:relative;z-index:1}
 .wp i{width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--mag)}
-.wp.done i{background:var(--mag)}
+.wp.fin i{background:var(--mag)}
 .wp.part i{background:linear-gradient(90deg,var(--mag) 50%,var(--bg) 50%)}
-.wp.now svg{width:34px;height:34px;color:var(--mag);filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.wp.now b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--chart);color:var(--bg);box-shadow:0 0 0 3px var(--bg),0 2px 8px rgba(0,0,0,.28)}
+.wp.now svg{width:22px;height:22px;transform:rotate(180deg)}
 .wp.off i{border-color:var(--line)}
 .unit .t{display:block;font:700 16.5px/1.25 var(--head)}
 .unit .m{display:block;font-size:13.5px;color:var(--ink2);margin-top:3px}
@@ -98,6 +100,7 @@ main{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;o
 .row:last-child{border-bottom:0}
 .row label{flex:1}
 .row small{display:block;color:var(--ink2);font-size:13.5px}
+.row.ver>b{font:700 18px/1.2 var(--head);white-space:nowrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:13px;border:1px solid var(--line);background:var(--card);font:700 15px/1 var(--head);color:var(--ink)}
 .btn svg{width:19px;height:19px;flex:none}
 .btn.pri{background:var(--btn);border-color:var(--btn);color:#fff}
@@ -136,7 +139,7 @@ details summary{cursor:pointer;font:700 15px/1.3 var(--head);padding:6px 0;min-h
 .n{margin-top:12px;font-size:16.5px;color:var(--ink2);line-height:1.55}
 .ref{margin-top:16px;font:400 13px/1.4 var(--body);color:var(--ink2)}
 .q code,.a code,.n code,.mono{font:500 .86em/1.5 ui-monospace,'SF Mono',Menlo,monospace;background:var(--bg2);padding:2px 6px;border-radius:6px;word-break:break-word}
-.n ul,.a ul{margin:6px 0 0;padding-left:1.2em}
+.n ul,.a ul{margin:6px 0;padding-left:1.2em}
 .fig{margin:18px 0 6px;background:var(--plate);border-radius:16px;padding:10px;border:1px solid var(--line);text-align:center;cursor:zoom-in;position:relative}
 .fig img,.fig svg{display:block;max-width:100%;max-height:min(46vh,420px);width:auto;height:auto;margin:0 auto;border-radius:8px}
 .fig svg{width:100%}

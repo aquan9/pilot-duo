@@ -278,6 +278,35 @@
 
   /* ---------------- views ---------------- */
   let view = 'decks';
+  // Offline copy (GitHub site): the service worker registration, and whether a new version has taken over.
+  const SW = { reg: null, ready: false };
+  function fmtDay(iso) {
+    const d = new Date(iso || '');
+    return isNaN(d) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  }
+  function verText() {
+    if (SW.ready) return 'A new version is ready. Restart the app to use it.';
+    const day = fmtDay(DATA.released);
+    return ((day ? `Released ${day}. ` : '') + (SW.reg ? 'Updates download by themselves when you open the app online.' : '')).trim();
+  }
+  function updateReady() {
+    SW.ready = true;
+    if (view === 'decks') render();
+    const st = $('#verState'), b = $('#pUpd');
+    if (st) st.textContent = verText();
+    if (b) { b.disabled = false; b.textContent = 'Restart to update'; }
+  }
+  async function checkUpdate() {
+    if (SW.ready) { location.reload(); return; }
+    const st = $('#verState'), b = $('#pUpd');
+    if (!SW.reg || !st || !b) return;
+    b.disabled = true; st.textContent = 'Checking for updates…';
+    try { await SW.reg.update(); }
+    catch (e) { st.textContent = 'Could not check for updates. Are you offline?'; b.disabled = false; return; }
+    if (SW.ready) return;
+    if (SW.reg.installing || SW.reg.waiting) st.textContent = 'Downloading the new version…';
+    else { st.textContent = 'You have the latest version.'; b.disabled = false; }
+  }
   const main = () => $('#main');
   function setView(v) {
     view = ['decks', 'browse', 'stats', 'prefs'].includes(v) ? v : 'decks';
@@ -330,14 +359,15 @@
       <button class="go" id="goAll" ${any ? '' : 'disabled'}>${any ? I.play : ''}${esc(goLabel)}</button>
       <div class="course">${seen} of ${total} cards started · ${pct}% of the course<div class="bar"><i style="width:${pct}%"></i></div></div>
       ${!any && q.unseen ? `<div class="btns"><button class="btn" id="moreNew" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)">Learn 10 more new cards today</button></div>` : ''}
+      ${SW.ready ? '<button class="updnote" id="updGo">A new version is ready. Tap to restart.</button>' : ''}
     </div></section>
     <div class="wrap"><div class="sect"><h2>Your route</h2><small>${UNITS.length} units</small></div><ol class="route">`;
     for (const u of UNITS) {
       const c = counts(u.id), done = unitProgress(u), off = unitOff(u.id);
-      const cls = off ? 'off' : u === cur ? 'now' : done >= u.cards.length ? 'done' : done ? 'part' : '';
+      const cls = off ? 'off' : u === cur ? 'now' : done >= u.cards.length ? 'fin' : done ? 'part' : '';
       const z = v => `<span class="${v[1]}${v[0] ? '' : ' z'}">${v[0]}</span>`;
       html += `<li><button class="unit" data-unit="${u.id}" aria-label="${esc(u.title)}">
-        <span class="wp ${cls}">${cls === 'now' ? I.plane : '<i></i>'}</span>
+        <span class="wp ${cls}">${cls === 'now' ? `<b>${I.plane}</b>` : '<i></i>'}</span>
         <span><span class="t">${u.n}. ${esc(u.title)}</span><span class="m">${esc(u.src)} · ${u.cards.length} cards${off ? ' · not in daily study' : ''}</span>
         <span class="pb" style="display:block"><i style="width:${Math.round(done / u.cards.length * 100)}%"></i></span></span>
         <span class="cnt">${z([c.n, 'c-n'])}${z([c.l, 'c-l'])}${z([c.d, 'c-d'])}</span></button></li>`;
@@ -658,7 +688,10 @@
       <div class="panel"><h3>Your progress</h3><p class="note" id="syncState">${esc(syncText())}</p>
         <div class="btns"><button class="btn" id="pExport">Save a backup</button><button class="btn" id="pCopy">Copy backup</button><button class="btn" id="pImport">Restore a backup</button><button class="btn danger" id="pReset">Reset all progress</button></div>
         <input type="file" id="pFile" accept="application/json,.json" hidden></div>
-      <div class="panel"><h3>About</h3><p class="note">${CARDS.length} cards in ${UNITS.length} units, content version ${esc(DATA.version)}. Figures come from the FAA's Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C) and Airplane Flying Handbook (FAA-H-8083-3C), U.S. government works; instrument, sign and chart drawings are original. Scheduling follows Anki's SM-2 algorithm.</p>
+      <div class="panel"><h3>About</h3>
+        <div class="row ver"><label>App version<small id="verState">${esc(verText())}</small></label><b>${DATA.release ? 'Version ' + DATA.release : esc(DATA.version)}</b></div>
+        ${SW.reg ? `<div class="btns"><button class="btn" id="pUpd">${SW.ready ? 'Restart to update' : 'Check for updates'}</button></div>` : ''}
+        <p class="note">${CARDS.length} cards in ${UNITS.length} units, content version ${esc(DATA.version)}. Figures come from the FAA's Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C) and Airplane Flying Handbook (FAA-H-8083-3C), U.S. government works; instrument, sign and chart drawings are original. Scheduling follows Anki's SM-2 algorithm.</p>
       <p class="note">A study aid, not a substitute for the FAA handbooks, the regulations (14 CFR), the AIM, your aircraft's POH or your flight instructor. Check current rules before you fly.</p></div>
     </div>`;
     const bind = (id, fn) => { const el = $('#' + id); el.onchange = () => { const v = fn(el.value); if (v === false) { toast('That value was not accepted.'); renderPrefs(); return; } prefsChanged(); }; };
@@ -737,7 +770,9 @@
   document.addEventListener('click', e => {
     const u = e.target.closest('[data-unit]'); if (u) { openUnit(u.dataset.unit); return; }
     if (e.target.closest('#goAll')) { openStudy('all'); return; }
-    if (e.target.closest('#moreNew')) { addNew(10); openStudy('all'); }
+    if (e.target.closest('#moreNew')) { addNew(10); openStudy('all'); return; }
+    if (e.target.closest('#updGo')) { location.reload(); return; }
+    if (e.target.closest('#pUpd')) checkUpdate();
   });
   document.addEventListener('keydown', e => {
     if (e.target.matches('input,textarea,select')) return;
@@ -763,7 +798,15 @@
     if (hot && typeof hot.snapshot === 'function') hot.snapshot(() => ({ v: view, s: $('#study').hidden ? '' : S.scope, c: S.card ? S.card.id : '' }));
     Remote.init();
     const standalone = !window.claude && (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) && 'serviceWorker' in navigator;
-    if (standalone) { navigator.serviceWorker.register('sw.js').catch(() => { }); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { }); }
+    if (standalone) {
+      // A page that was already running from the offline copy gets a new controller when an update installs.
+      const hadCopy = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCopy) updateReady(); });
+      navigator.serviceWorker.register('sw.js').then(r => { SW.reg = r; if (view === 'prefs' && !$('#pUpd')) renderPrefs(); }).catch(() => { });
+      // An app brought back from the background is not reloaded, so look for an update then too.
+      document.addEventListener('visibilitychange', () => { if (!document.hidden && SW.reg) SW.reg.update().catch(() => { }); });
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
+    }
     setInterval(() => { if (!document.hidden) refresh(); }, 60000);
   }
   const hot = window.claude && window.claude.hot;

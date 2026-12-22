@@ -89,7 +89,13 @@ B: faa:2-14
 ID: u02-110f90
 
 Q: What does the **CARE** checklist help you review when assessing a hazard?
-A: **C**onsequences, **A**lternatives, **R**eality, **E**xternal pressures.
+A: **C**onsequences, **A**lternatives, **R**eality, **E**xternal pressures. You run each hazard through them to judge **how much risk** it brings.
+N: CARE is the **Process** step of the 3P model: PAVE finds the hazards, CARE weighs them, and TEAM decides what to do about each one. For each hazard, ask:
+- **Consequences:** what could it lead to?
+- **Alternatives:** what else could I do?
+- **Reality:** is the danger real? Be honest with yourself.
+- **External pressures** (or factors): what is pushing me to go anyway?
+The PHAK's example is a night flight to a business meeting after a full workday. Consequence: fatigue. Alternatives: leave in the morning, reschedule or drive. Reality: fatigue could cause an accident. External pressure: the meeting. If you catch yourself saying it will "probably" be okay, stop for a reality check.
 B: faa:2-12
 
 Q: What are the four ways to handle a risk under **TEAM**?

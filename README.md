@@ -23,6 +23,9 @@ and night flying, and the knowledge test and checkride.
   without the labels that would answer it; the labels appear when you flip the
   card.
 - **Offline:** a service worker caches the whole app (about 13 MB) on first visit.
+  Later updates download only the files that changed. When one is ready, the app
+  says so and offers a restart; **Settings > About** shows the version you are
+  running and can check for updates.
 
 ## Folders
 
@@ -81,7 +84,9 @@ cd docs && python3 -m http.server 8000   # then open http://localhost:8000
 
 Commit the rebuilt `docs/` folder and push: GitHub Pages updates the site within
 a minute or two, and installed copies pick up the new version the next time
-they are opened online.
+they are opened online. The build numbers each version (shown in Settings): the
+number goes up by one when anything in the app changes since the last commit,
+so building again before you commit keeps the same number.
 
 ## GitHub Pages setup (once)
 
