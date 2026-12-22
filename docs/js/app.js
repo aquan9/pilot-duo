@@ -644,22 +644,44 @@
     phak: `<svg viewBox="0 0 160 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 52c18-20 60-24 132-8-60 10-104 18-132 8z" fill="#fff" fill-opacity=".18"/><path d="M2 30c40-14 90-18 156-6M2 70c50 6 100 4 156-6" stroke-opacity=".7"/><path d="M2 16c44-10 96-12 156-2" stroke-opacity=".45"/></svg>`,
     afh: `<svg viewBox="0 0 160 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="16" width="120" height="56" rx="12" stroke-opacity=".65"/><path d="M46 16h68" stroke-width="7" stroke-opacity=".5"/><path d="M154 88l-24-16" stroke-dasharray="4 5" stroke-opacity=".65"/><path transform="translate(80 72) rotate(90) scale(.8) translate(-12 -12)" fill="#fff" stroke="none" d="M12 1.6c.9 0 1.5.8 1.5 1.8v5.4l8 4.9v2.2l-8-2.4v5.1l2.3 1.7v1.6L12 21.1l-3.8 1.1v-1.6l2.3-1.7v-5.1l-8 2.4v-2.2l8-4.9V3.4c0-1 .6-1.8 1.5-1.8z"/></svg>`,
   };
+  // the smaller references below them: a tile with an icon each (white on the tile's color, set in app.css)
+  const tileIcon = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const refArt = {
+    cfr: '<b>§</b>',
+    aim: tileIcon('<path d="M4.5 7h15L17 12.5H7z"/><path d="M9.5 12.5L8.6 21M14.5 12.5l.9 8.5M12 7V2.5M10.2 3.8h3.6M5 21h14"/>'),
+    acs: tileIcon('<path d="M9 4H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M8.5 13.5l2.5 2.5 4.5-5"/>'),
+    awh: tileIcon('<path d="M16.5 17H18a4 4 0 0 0 .4-7.98A6 6 0 0 0 6.8 8a4.5 4.5 0 0 0 .2 9h.5"/><path d="M12.8 11.5l-2.8 4.5h4l-2.8 4.5"/>'),
+    cug: tileIcon('<path d="M3 6.5L9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/>'),
+    akts: tileIcon('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 17l2.5-3.5 2 2 2.5-4"/>'),
+  };
   function renderBooks() {
-    const row = (n, c) => `<li>${extLink(c.u, 'ch', `<i>${n}</i><span>${esc(c.t)}</span><small>${esc(c.s)}</small>`, `${c.t}, PDF, ${c.s}`)}</li>`;
+    const what = c => /\.pdf$/i.test(c.u) ? `PDF, ${c.s}` : 'web page';
+    const row = (n, c, name = c.t) => `<li>${extLink(c.u, 'ch', `<i>${esc(n)}</i><span>${esc(c.t)}</span><small>${esc(c.s || '')}</small>`, `${name}, ${what(c)}`)}</li>`;
+    const chapters = b => b.ch ? `<details class="toc"><summary>Chapters<small>${esc(b.chNote || 'Smaller files, quicker on a phone')}</small></summary><ol>
+            ${b.ch.map(c => row(c.n, c)).join('')}${(b.more || []).map(c => row('', c)).join('')}
+          </ol></details>` : '';
     const homeApp = navigator.standalone === true;
+    const refs = window.PPF_REFS || [];
     main().innerHTML = `<div class="wrap page"><h1>Books</h1>
-      <p class="muted lead">The FAA handbooks this course follows, opened from faa.gov. You need a connection to read them.${homeApp ? ' A book opens over the app: tap Done to come back.' : ''}</p>
+      <p class="muted lead">The FAA handbooks and references this course follows, opened from faa.gov and the eCFR. You need a connection to read them.${homeApp ? ' A book opens over the app: tap Done to come back.' : ''}</p>
       ${(window.PPF_BOOKS || []).map(b => `<section class="book ${esc(b.id)}">
         <div class="cover">${bookArt[b.id] || ''}<b>${esc(b.short)}</b><span>${esc(b.title)}</span><small>${esc(b.code)}</small></div>
         <div class="bbody"><p class="note">${esc(b.about)}</p>
           ${extLink(b.full.u, 'bookgo', `${I.book}<span>Open the whole book<small>PDF, ${esc(b.full.s)}</small></span>${I.ext}`, `Open the whole ${b.title}, PDF, ${b.full.s}`)}
-          <details class="toc"><summary>Chapters<small>Smaller files, quicker on a phone</small></summary><ol>
-            ${b.ch.map(c => row(c.n, c)).join('')}${(b.more || []).map(c => row('', c)).join('')}
-          </ol></details>
+          ${chapters(b)}
           ${extLink(b.page, 'srcl', `The ${esc(b.short)} page on faa.gov`)}
         </div>
       </section>`).join('')}
-      <p class="note">Both are free U.S. government works from the FAA.</p>
+      ${refs.length ? `<div class="sect"><h2>More references</h2></div>` : ''}
+      ${refs.map(r => `<section class="rbook ${esc(r.id)}">
+        <header><span class="tile" aria-hidden="true">${refArt[r.id] || I.book}</span><div><h3>${esc(r.title)}</h3><small>${esc(r.code)}</small></div></header>
+        <p class="note">${esc(r.about)}</p>
+        ${r.open ? extLink(r.open.u, 'refgo', `<span>${esc(r.open.t)}<small>${esc(r.open.s)}</small></span>${I.ext}`, `${r.open.t}: ${r.title}, ${r.open.s}`) : ''}
+        ${r.parts ? `<div class="toc parts"><ol>${r.parts.map(c => row(c.n, c, `Part ${c.n}, ${c.t}`)).join('')}</ol></div>` : ''}
+        ${chapters(r)}
+        ${r.page ? extLink(r.page.u, 'srcl', esc(r.page.t)) : ''}
+      </section>`).join('')}
+      <p class="note">All of them are free U.S. government publications.</p>
     </div>`;
   }
 

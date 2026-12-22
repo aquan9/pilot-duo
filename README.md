@@ -23,8 +23,12 @@ and night flying, and the knowledge test and checkride.
   without the labels that would answer it; the labels appear when you flip the
   card.
 - **Books:** a Books tab opens the FAA's own copies of the PHAK and the Airplane
-  Flying Handbook on faa.gov, whole or chapter by chapter (the links are in
-  `docs/js/books.js`).
+  Flying Handbook on faa.gov, whole or chapter by chapter, with their 2025
+  addenda. Below them are the regulations (14 CFR parts 1, 61 and 91, and NTSB
+  part 830, on the eCFR), the AIM, the Private Pilot ACS, the Aviation Weather
+  Handbook, the Chart Users' Guide and the knowledge test supplement. The AIM
+  and the chart guide open pages the FAA updates in place, because their PDF
+  names change with each edition. The links are in `docs/js/books.js`.
 - **ATC guide:** an ATC tab teaches how to talk to air traffic control, from how
   the radio works to emergencies: 21 short chapters with example calls,
   drawings, the phonetic alphabet, light signals and a phrasebook. Each rule
