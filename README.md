@@ -22,6 +22,9 @@ and night flying, and the knowledge test and checkride.
   (read this altimeter, name this airspace) show a drawing on the question side,
   without the labels that would answer it; the labels appear when you flip the
   card.
+- **Books:** a Books tab opens the FAA's own copies of the PHAK and the Airplane
+  Flying Handbook on faa.gov, whole or chapter by chapter (the links are in
+  `docs/js/books.js`).
 - **Offline:** a service worker caches the whole app (about 13 MB) on first visit.
   Later updates download only the files that changed. When one is ready, the app
   says so and offers a restart; **Settings > About** shows the version you are

@@ -309,7 +309,7 @@
   }
   const main = () => $('#main');
   function setView(v) {
-    view = ['decks', 'browse', 'stats', 'prefs'].includes(v) ? v : 'decks';
+    view = ['decks', 'browse', 'books', 'stats', 'prefs'].includes(v) ? v : 'decks';
     $$('#tabs a').forEach(a => { if (a.dataset.v === view) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     render();
     main().scrollTop = 0;
@@ -317,6 +317,7 @@
   function render() {
     if (view === 'decks') renderDecks();
     else if (view === 'browse') renderBrowse();
+    else if (view === 'books') renderBooks();
     else if (view === 'stats') renderStats();
     else renderPrefs();
   }
@@ -613,6 +614,34 @@
   }
 
   /* ---------------- stats ---------------- */
+  /* ---------- books: the FAA handbooks, opened from faa.gov (list in js/books.js) ---------- */
+  const bookArt = {
+    // an airfoil with streamlines, and a traffic pattern with its 45-degree entry
+    phak: `<svg viewBox="0 0 160 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 52c18-20 60-24 132-8-60 10-104 18-132 8z" fill="#fff" fill-opacity=".18"/><path d="M2 30c40-14 90-18 156-6M2 70c50 6 100 4 156-6" stroke-opacity=".7"/><path d="M2 16c44-10 96-12 156-2" stroke-opacity=".45"/></svg>`,
+    afh: `<svg viewBox="0 0 160 90" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="16" width="120" height="56" rx="12" stroke-opacity=".65"/><path d="M46 16h68" stroke-width="7" stroke-opacity=".5"/><path d="M154 88l-24-16" stroke-dasharray="4 5" stroke-opacity=".65"/><path transform="translate(80 72) rotate(90) scale(.8) translate(-12 -12)" fill="#fff" stroke="none" d="M12 1.6c.9 0 1.5.8 1.5 1.8v5.4l8 4.9v2.2l-8-2.4v5.1l2.3 1.7v1.6L12 21.1l-3.8 1.1v-1.6l2.3-1.7v-5.1l-8 2.4v-2.2l8-4.9V3.4c0-1 .6-1.8 1.5-1.8z"/></svg>`,
+  };
+  const extIcon = '<svg class="ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  function renderBooks() {
+    // target=_blank: a home screen app on iPhone opens the file in a sheet over the app, with Done to come back.
+    const link = (u, cls, body, label) => `<a class="${cls}" href="${esc(u)}" target="_blank" rel="noopener"${label ? ` aria-label="${esc(label)}"` : ''}>${body}</a>`;
+    const row = (n, c) => `<li>${link(c.u, 'ch', `<i>${n}</i><span>${esc(c.t)}</span><small>${esc(c.s)}</small>`, `${c.t}, PDF, ${c.s}`)}</li>`;
+    const homeApp = navigator.standalone === true;
+    main().innerHTML = `<div class="wrap page"><h1>Books</h1>
+      <p class="muted lead">The FAA handbooks this course follows, opened from faa.gov. You need a connection to read them.${homeApp ? ' A book opens over the app: tap Done to come back.' : ''}</p>
+      ${(window.PPF_BOOKS || []).map(b => `<section class="book ${esc(b.id)}">
+        <div class="cover">${bookArt[b.id] || ''}<b>${esc(b.short)}</b><span>${esc(b.title)}</span><small>${esc(b.code)}</small></div>
+        <div class="bbody"><p class="note">${esc(b.about)}</p>
+          ${link(b.full.u, 'bookgo', `${I.book}<span>Open the whole book<small>PDF, ${esc(b.full.s)}</small></span>${extIcon}`, `Open the whole ${b.title}, PDF, ${b.full.s}`)}
+          <details class="toc"><summary>Chapters<small>Smaller files, quicker on a phone</small></summary><ol>
+            ${b.ch.map(c => row(c.n, c)).join('')}${(b.more || []).map(c => row('', c)).join('')}
+          </ol></details>
+          ${link(b.page, 'srcl', `The ${esc(b.short)} page on faa.gov`)}
+        </div>
+      </section>`).join('')}
+      <p class="note">Both are free U.S. government works from the FAA.</p>
+    </div>`;
+  }
+
   function renderStats() {
     const t = today(), d = dayStats();
     let nw = 0, lr = 0, young = 0, mature = 0, susp = 0;
