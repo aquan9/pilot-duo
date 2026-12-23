@@ -1,0 +1,20 @@
+{
+ "text": "Northgate information Uniform. One three five three zulu. Wind three four zero at two two, gusts three one. Visibility three quarters, light snow, blowing snow. Ceiling one thousand two hundred broken. Two thousand five hundred overcast. Temperature minus niner. Dew point minus one three. Altimeter three zero zero eight. ILS runway three four approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Uniform.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 35.2,
+ "cues": [
+  0.6,
+  3.05,
+  5.15,
+  8.74,
+  12.49,
+  15.25,
+  17.92,
+  19.97,
+  22.06,
+  24.6,
+  27.63,
+  30.74
+ ]
+}

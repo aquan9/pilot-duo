@@ -1,6 +1,7 @@
 // Builds docs/cards.js from content/*.txt, copies the FAA figures that the cards and the
-// ATC guide (docs/js/atc.js) use into docs/img/faa/, and writes docs/sw.js with the offline
-// file list.
+// ATC guide (docs/js/atc.js) use into docs/img/faa/, copies the radio recordings that the cards
+// use (S: lines, MP3s made by tools/atis_audio.py) into docs/audio/, and writes docs/sw.js with the
+// offline file list.
 // docs/ is the finished web app; GitHub Pages serves it as the site.
 //   node tools/build.mjs            build
 //   node tools/build.mjs --check    validate only
@@ -17,12 +18,14 @@ const CONTENT = path.join(ROOT, 'content');
 const APP = path.join(ROOT, 'docs');
 const FIGSRC = path.join(ROOT, 'figures', 'faa');
 const IMGOUT = path.join(APP, 'img', 'faa');
+const AUDIOSRC = path.join(ROOT, 'audio');
+const AUDIOOUT = path.join(APP, 'audio');
 const checkOnly = process.argv.includes('--check');
 const Figs = createRequire(import.meta.url)(path.join(APP, 'js', 'figs.js'));
 
 const errors = [];
 const err = (file, line, msg) => errors.push(`${path.basename(file)}:${line}: ${msg}`);
-const FIELDS = { 'Q': 'q', 'A': 'a', 'N': 'n', 'F': 'f', 'B': 'b', 'R': 'r', 'ID': 'id' };
+const FIELDS = { 'Q': 'q', 'A': 'a', 'N': 'n', 'S': 's', 'F': 'f', 'B': 'b', 'R': 'r', 'ID': 'id' };
 const LIST = new Set(['f', 'b']);
 
 function parse(file) {
@@ -49,7 +52,7 @@ function parse(file) {
       else err(file, ln, 'unknown directive @' + k);
       return;
     }
-    const m = line.match(/^(Q|A|N|F|B|R|ID):\s?(.*)$/);
+    const m = line.match(/^(Q|A|N|S|F|B|R|ID):\s?(.*)$/);
     if (m) {
       const key = FIELDS[m[1]], val = m[2];
       if (key === 'q') { finish(); card = {}; cardLine = ln; }
@@ -63,6 +66,25 @@ function parse(file) {
   });
   finish();
   return unit;
+}
+
+// A radio broadcast on the back of a card (S:): an ATIS, "<Airport> information <Letter>. ...", or
+// the ASOS of an airport without a tower, "<Airport>, automated weather observation. ...".
+// tools/atis_audio.py uses the same rule and names each recording after a hash of its text.
+const radioKind = t => /^[A-Z][\w .'-]* information [A-Z][a-z]+\. /.test(t) ? 'atis' : /^[A-Z][\w .'-]*, automated weather observation\. /.test(t) ? 'asos' : '';
+const audioUse = new Set();
+function checkRadio(c, report) {
+  const t = c.s.replace(/\s+/g, ' ').trim(), k = radioKind(t);
+  if (!k) { report('S: must start "<Airport> information <Letter>." (ATIS) or "<Airport>, automated weather observation." (ASOS)'); return; }
+  const name = k + '-' + crypto.createHash('sha1').update(t).digest('hex').slice(0, 10);
+  let meta = null;
+  try { meta = JSON.parse(fs.readFileSync(path.join(AUDIOSRC, name + '.json'), 'utf8')); } catch (e) { }
+  if (!meta || meta.text !== t || !fs.existsSync(path.join(AUDIOSRC, name + '.mp3'))) { report(`no recording audio/${name}.mp3 for this S: text: run python3 tools/atis_audio.py`); return; }
+  const p = t.split(/(?<=\.)\s+/);
+  if (meta.cues.length !== p.length) { report(`audio/${name}.json has ${meta.cues.length} sentence times for ${p.length} sentences: run python3 tools/atis_audio.py --all`); return; }
+  audioUse.add(name);
+  // k: ATIS or ASOS; at: the airport; p: the sentences and c: when each starts (seconds); d: length
+  c.s = { k: k.toUpperCase(), at: t.match(k === 'atis' ? /^(.*?) information / : /^(.*?)(?: Airport)?, automated/)[1], p, c: meta.cues, au: `audio/${name}.mp3`, d: meta.d };
 }
 
 // One picture: count it as used, or report what is wrong with it.
@@ -99,6 +121,7 @@ for (const f of files) {
     if (seen.has(c.id)) err(file, c._line, 'duplicate card id ' + c.id + ' (same question and picture twice?)');
     seen.add(c.id);
     for (const spec of [...(c.f || []), ...(c.b || [])]) checkFig(spec, msg => err(file, c._line, msg));
+    if (c.s) checkRadio(c, msg => err(file, c._line, msg));
     for (const k of ['q', 'a', 'n']) if (c[k]) {
       c[k] = c[k].trim();
       if ((c[k].match(/\*\*/g) || []).length % 2) err(file, c._line, 'unbalanced ** in ' + k);
@@ -150,6 +173,7 @@ const out = {
     cards: u.cards.map(c => {
       const o = { id: c.id, q: c.q, a: c.a };
       if (c.n) o.n = c.n;
+      if (c.s) o.s = c.s;
       if (c.f) o.f = c.f;
       if (c.b) o.b = c.b;
       o.r = c.r ? c.r.trim() : u.ref;
@@ -161,13 +185,16 @@ const body = JSON.stringify(out.units);
 const today = new Date().toISOString().slice(0, 10);
 out.version = today + '.' + crypto.createHash('sha1').update(body).digest('hex').slice(0, 6);
 console.log(units.map(u => `${String(u.n).padStart(2)}. ${u.title.padEnd(48)} ${String(u.cards.length).padStart(3)} cards`).join('\n'));
-console.log(`\n${total} cards in ${units.length} units; ${cardFigs} FAA figures, ${cardDrawings} drawings.`);
+console.log(`\n${total} cards in ${units.length} units; ${cardFigs} FAA figures, ${cardDrawings} drawings, ${audioUse.size} radio recordings.`);
 console.log(`ATC guide: ${chapters.length} chapters; ${figUse.size - cardFigs} more FAA figures, ${svgCount - cardDrawings} drawings.`);
 if (checkOnly) process.exit(0);
 
 fs.mkdirSync(IMGOUT, { recursive: true });
 for (const f of fs.readdirSync(IMGOUT)) if (!figUse.has(f.replace(/\.webp$/, ''))) fs.unlinkSync(path.join(IMGOUT, f));
 for (const id of figUse.keys()) fs.copyFileSync(path.join(FIGSRC, id + '.webp'), path.join(IMGOUT, id + '.webp'));
+fs.mkdirSync(AUDIOOUT, { recursive: true });
+for (const f of fs.readdirSync(AUDIOOUT)) if (!audioUse.has(f.replace(/\.mp3$/, ''))) fs.unlinkSync(path.join(AUDIOOUT, f));
+for (const n of audioUse) fs.copyFileSync(path.join(AUDIOSRC, n + '.mp3'), path.join(AUDIOOUT, n + '.mp3'));
 
 // Offline file list for the service worker (used when the app is hosted on its own, e.g. GitHub Pages).
 const list = [];
@@ -205,13 +232,14 @@ else {
 const data = Object.assign({ version: out.version, release, released, build }, { units: out.units });
 fs.writeFileSync(path.join(APP, 'cards.js'), '/* Generated by tools/build.mjs from content/*.txt. Do not edit by hand. */\nwindow.PPF_DATA = ' + JSON.stringify(data) + ';\n');
 
-// Offline list. Figures carry their content hash, so an update downloads only the figures that changed.
-const core = list.filter(f => !f.startsWith('img/'));
-const imgs = list.filter(f => f.startsWith('img/')).map(f => f + '?v=' + sha(fs.readFileSync(path.join(APP, f))).slice(0, 8));
+// Offline list. Figures and recordings carry their content hash, so an update downloads only the ones that changed.
+const isMedia = f => f.startsWith('img/') || f.startsWith('audio/');
+const core = list.filter(f => !isMedia(f));
+const media = list.filter(isMedia).map(f => f + '?v=' + sha(fs.readFileSync(path.join(APP, f))).slice(0, 8));
 const sw = template
   .replace('__VERSION__', 'r' + release + '.' + build)
   .replace('__CORE__', JSON.stringify(['./', ...core]))
-  .replace('__IMAGES__', JSON.stringify(imgs));
+  .replace('__MEDIA__', JSON.stringify(media));
 fs.writeFileSync(path.join(APP, 'sw.js'), sw);
 const size = list.reduce((s, f) => s + fs.statSync(path.join(APP, f)).size, 0);
-console.log(`Wrote docs/cards.js (version ${release}, content ${out.version}, build ${build}), ${figUse.size} images, sw.js with ${list.length} files (${(size / 1048576).toFixed(1)} MB).`);
+console.log(`Wrote docs/cards.js (version ${release}, content ${out.version}, build ${build}), ${figUse.size} images, ${audioUse.size} recordings, sw.js with ${list.length} files (${(size / 1048576).toFixed(1)} MB).`);

@@ -1,0 +1,21 @@
+{
+ "text": "Iron Ridge information Foxtrot. Zero one five four zulu. Wind calm. Visibility one quarter. Runway two seven RVR variable one thousand six hundred to two thousand four hundred. Freezing fog. Indefinite ceiling two hundred. Temperature minus four. Dew point minus four. Altimeter three zero three one. ILS runway two seven approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Foxtrot.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 36.31,
+ "cues": [
+  0.6,
+  3.08,
+  5.33,
+  6.69,
+  8.6,
+  15.35,
+  16.75,
+  18.93,
+  20.87,
+  22.78,
+  25.34,
+  28.66,
+  31.88
+ ]
+}

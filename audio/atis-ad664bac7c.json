@@ -1,0 +1,24 @@
+{
+ "text": "Sage Prairie information Mike. Two two one four zulu. Wind two six zero at two one, gusts three four. Visibility one and one half, thunderstorm, heavy rain, mist. One thousand scattered. Ceiling three thousand five hundred broken, cumulonimbus. Six thousand overcast. Temperature two two. Dew point two zero. Altimeter two niner eight four. Frequent lightning in cloud and cloud to ground overhead. Thunderstorm overhead, moving east. Low level wind shear advisories in effect. ILS runway two six approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Mike.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 46.4,
+ "cues": [
+  0.6,
+  2.95,
+  4.93,
+  8.61,
+  12.96,
+  14.62,
+  18.68,
+  20.67,
+  22.37,
+  24.04,
+  26.35,
+  30.5,
+  32.95,
+  35.95,
+  39.09,
+  42.24
+ ]
+}

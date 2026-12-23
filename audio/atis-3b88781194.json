@@ -1,0 +1,19 @@
+{
+ "text": "Heron Point information Tango. Zero five five six zulu. Wind one eight zero at five. Visibility two and one half, mist. Ceiling seven hundred overcast. Temperature one two. Dew point one one. Altimeter three zero zero two. ILS runway one eight approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Tango.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 28.56,
+ "cues": [
+  0.6,
+  2.94,
+  5.23,
+  7.48,
+  9.95,
+  12.34,
+  14.01,
+  15.58,
+  18.17,
+  21.16,
+  24.26
+ ]
+}

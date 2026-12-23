@@ -326,6 +326,23 @@ details summary{cursor:pointer;font:700 15px/1.3 var(--head);padding:6px 0;min-h
 .ref{margin-top:16px;font:400 13px/1.4 var(--body);color:var(--ink2)}
 .q code,.a code,.n code,.mono{font:500 .86em/1.5 ui-monospace,'SF Mono',Menlo,monospace;background:var(--bg2);padding:2px 6px;border-radius:6px;word-break:break-word}
 .n ul,.a ul{margin:6px 0;padding-left:1.2em}
+.a li+li{margin-top:2px}
+/* the radio broadcast on the back of a METAR card (ATIS or ASOS): play button, progress, the words */
+.radio{margin:18px 0 6px;padding:14px 14px 13px;border-radius:16px;background:color-mix(in srgb,var(--chart) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--chart) 22%,var(--line))}
+.rtop{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center}
+.rplay{width:50px;height:50px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;background:var(--btn);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--btn) 32%,transparent);transition:transform .08s}
+.rplay:active{transform:scale(.94)}
+.rplay svg{width:22px;height:22px}
+.rplay:not([data-on=true]) svg{margin-left:3px}
+.rmeta{min-width:0}
+.rmeta b{display:block;font:700 16px/1.25 var(--head);overflow-wrap:anywhere}
+.rmeta span{display:block;font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.rtime{font:600 13.5px/1 ui-monospace,'SF Mono',Menlo,monospace;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.rbar{height:4px;border-radius:2px;margin:13px 0 11px;background:color-mix(in srgb,var(--chart) 16%,transparent);overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--chart);transform:scaleX(0);transform-origin:left}
+.rtext{margin:0;font:400 15.5px/1.6 var(--body);color:var(--ink2)}
+.cue{cursor:pointer;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-color .2s,color .2s}
+.radio.on .cue.now{color:var(--ink);background:color-mix(in srgb,var(--chart) 17%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--chart) 17%,transparent)}
 .fig{margin:18px 0 6px;background:var(--plate);border-radius:16px;padding:10px;border:1px solid var(--line);text-align:center;cursor:zoom-in;position:relative}
 .fig img,.fig svg{display:block;max-width:100%;max-height:min(46vh,420px);width:auto;height:auto;margin:0 auto;border-radius:8px}
 .fig svg{width:100%}

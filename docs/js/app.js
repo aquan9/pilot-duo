@@ -20,6 +20,7 @@
     undo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
     plane: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.6c.9 0 1.5.8 1.5 1.8v5.4l8 4.9v2.2l-8-2.4v5.1l2.3 1.7v1.6L12 21.1l-3.8 1.1v-1.6l2.3-1.7v-5.1l-8 2.4v-2.2l8-4.9V3.4c0-1 .6-1.8 1.5-1.8z"/></svg>',
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
+    hold: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.3"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.3"/></svg>',
     zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 15v5h-5M15 4h5v5M9 20H4v-5"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
     minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>',
@@ -49,7 +50,7 @@
     saveT = setTimeout(() => { lsSet('cards', store.cards); lsSet('days', store.days); lsSet('prefs', store.prefs); }, 120);
   }
   addEventListener('pagehide', () => { lsSet('cards', store.cards); lsSet('days', store.days); lsSet('prefs', store.prefs); Remote.flushNow(); });
-  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { lsSet('cards', store.cards); lsSet('days', store.days); Remote.flushNow(); } else refresh(); });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { lsSet('cards', store.cards); lsSet('days', store.days); Remote.flushNow(); Radio.pause(); } else refresh(); });
 
   const today = (now = Date.now()) => Sched.dayNum(now, P().rollover);
   const todayKey = (now = Date.now()) => Sched.dayKey(today(now));
@@ -244,6 +245,111 @@
     return '';
   }
 
+  /* ---------------- the radio broadcast on the back of a METAR card ---------------- */
+  // A recording made by tools/atis_audio.py: an ATIS, or the ASOS of an airport without a tower.
+  // c.s = { k: 'ATIS' or 'ASOS', at: airport, p: sentences, c: when each starts (s), au: file, d: length }
+  const clock = sec => { sec = Math.max(0, Math.round(sec || 0)); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); };
+  function radioHTML(s) {
+    if (!s) return '';
+    const name = esc(s.at + ' ' + s.k);
+    return `<div class="radio" data-au="${esc(s.au)}" data-d="${s.d}">
+      <div class="rtop"><button class="rplay" type="button" aria-label="Play the ${name}">${I.play}</button>
+      <div class="rmeta"><b>${name}</b><span>How it sounds on the radio</span></div><span class="rtime">${clock(s.d)}</span></div>
+      <div class="rbar"><i></i></div>
+      <p class="rtext">${s.p.map((x, i) => `<span class="cue" data-t="${s.c[i]}">${esc(x)}</span>`).join(' ')}</p></div>`;
+  }
+  // One <audio> element plays every recording. Each one is downloaded when its card's answer shows
+  // and played from memory (a blob: address): iPhone Safari plays a file it was handed whole more
+  // reliably than one it has to ask for in pieces. If that copy is missing or fails, it plays the
+  // file's own address. Tapping a sentence plays from there.
+  const Radio = (() => {
+    let el = null, box = null, raf = 0;
+    const mem = new Map(); // file -> blob: address once downloaded
+    function load(url) {
+      if (mem.has(url) || !window.fetch || !window.Blob || !URL.createObjectURL) return;
+      mem.set(url, '');
+      fetch(url).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status))))
+        .then(b => { mem.set(url, URL.createObjectURL(new Blob([b], { type: 'audio/mpeg' }))); })
+        .catch(() => { mem.delete(url); });
+    }
+    function media() {
+      if (el) return el;
+      el = document.createElement('audio');
+      el.preload = 'auto';
+      el.setAttribute('playsinline', '');
+      for (const ev of ['play', 'playing', 'pause', 'ended', 'seeked']) el.addEventListener(ev, show);
+      el.addEventListener('error', () => {
+        if (!box) return;
+        if (el.src.startsWith('blob:')) { start(box, 0, true); return; } // the copy in memory failed: try the file itself
+        const b = box; stop(); idle(b); toast('This recording could not be played.');
+      });
+      return el;
+    }
+    function start(b, at, direct) {
+      const a = media(), url = b.dataset.au, copy = !direct && mem.get(url);
+      if (box && box !== b) idle(box);
+      box = b;
+      a.src = copy || url;
+      if (at) { if (a.readyState >= 1) a.currentTime = at; else a.addEventListener('loadedmetadata', () => { a.currentTime = at; }, { once: true }); }
+      try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { } // play even with the iPhone's silent switch on
+      const p = a.play();
+      if (p && p.catch) p.catch(e => { if (e && e.name === 'NotAllowedError' && box === b) { idle(b); toast('Tap play again to hear the recording.'); } });
+      show();
+    }
+    function toggle(b) {
+      const a = media();
+      if (box === b && box.isConnected && a.src && !a.ended) { if (a.paused) a.play().catch(() => { }); else a.pause(); return; }
+      start(b, 0);
+    }
+    function from(cue) {
+      const b = cue.closest('.radio'), t = +cue.dataset.t || 0;
+      if (box === b && el && el.src && !el.ended) { el.currentTime = t; if (el.paused) el.play().catch(() => { }); }
+      else start(b, t);
+    }
+    function idle(b) {
+      b.classList.remove('on');
+      b.querySelector('.rbar i').style.transform = 'scaleX(0)';
+      b.querySelector('.rtime').textContent = clock(+b.dataset.d);
+      for (const c of b.querySelectorAll('.cue.now')) c.classList.remove('now');
+      const btn = b.querySelector('.rplay'); delete btn.dataset.on; btn.innerHTML = I.play; btn.setAttribute('aria-label', 'Play the ' + b.querySelector('.rmeta b').textContent);
+    }
+    function show() {
+      cancelAnimationFrame(raf);
+      if (!box || !el) return;
+      if (!box.isConnected) { // the card was drawn again: follow the same recording, or stop if it is gone
+        const again = $$('.radio').find(x => x.dataset.au === box.dataset.au);
+        if (!again) { stop(); return; }
+        box = again;
+      }
+      if (el.ended) { idle(box); return; }
+      const playing = !el.paused, t = el.currentTime || 0, d = el.duration || +box.dataset.d || 1;
+      box.classList.add('on');
+      const btn = box.querySelector('.rplay');
+      if (btn.dataset.on !== String(playing)) {
+        btn.dataset.on = String(playing); btn.innerHTML = playing ? I.hold : I.play;
+        btn.setAttribute('aria-label', (playing ? 'Pause' : 'Play') + ' the ' + box.querySelector('.rmeta b').textContent);
+      }
+      box.querySelector('.rbar i').style.transform = `scaleX(${Math.min(1, t / d).toFixed(4)})`;
+      box.querySelector('.rtime').textContent = clock(t);
+      let now = null;
+      for (const c of box.querySelectorAll('.cue')) if (+c.dataset.t <= t + 0.05) now = c;
+      for (const c of box.querySelectorAll('.cue.now')) if (c !== now) c.classList.remove('now');
+      if (now && !now.classList.contains('now')) now.classList.add('now');
+      if (playing) raf = requestAnimationFrame(show);
+    }
+    function stop() {
+      cancelAnimationFrame(raf);
+      const b = box; box = null;
+      if (el && !el.paused) el.pause();
+      if (b && b.isConnected) idle(b);
+    }
+    return { load, toggle, from, stop, pause: () => { if (el && !el.paused) el.pause(); } };
+  })();
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.radio .rplay'); if (b) { Radio.toggle(b.closest('.radio')); return; }
+    const c = e.target.closest('.radio .cue'); if (c) Radio.from(c);
+  });
+
   /* ---------------- toast, sheets, dialogs ---------------- */
   let toastT = 0;
   function toast(msg) {
@@ -256,7 +362,7 @@
     s.hidden = false;
     s.onclick = e => { if (e.target === s) closeSheet(); else if (onClick) onClick(e); };
   }
-  function closeSheet() { const s = $('#sheet'); s.hidden = true; s.innerHTML = ''; }
+  function closeSheet() { const s = $('#sheet'); if (s.querySelector('.radio')) Radio.stop(); s.hidden = true; s.innerHTML = ''; }
   function confirmBox(title, text, okLabel, danger) {
     return new Promise(res => {
       const d = $('#dialog');
@@ -437,7 +543,7 @@
     if (keepCard && BYID.has(keepCard)) { S.card = BYID.get(keepCard); S.revealed = false; S.shownAt = Date.now(); renderStudy(); }
     else nextCard();
   }
-  function closeStudy() { const st = $('#study'); st.hidden = true; st.innerHTML = ''; clearTimeout(S.timer); S.card = null; render(); }
+  function closeStudy() { Radio.stop(); const st = $('#study'); st.hidden = true; st.innerHTML = ''; clearTimeout(S.timer); S.card = null; render(); }
   function pick(now = Date.now()) {
     const q = queues(S.scope, now);
     if (q.learnNow.length) return { c: q.learnNow[0], k: 'l' };
@@ -451,6 +557,7 @@
     return null;
   }
   function nextCard() {
+    Radio.stop();
     const p = pick();
     S.card = p ? p.c : null; S.kind = p ? p.k : ''; S.revealed = false; S.shownAt = Date.now();
     renderStudy();
@@ -489,8 +596,9 @@
     const backs = pics.b.map(figHTML).join('');
     stage.innerHTML = `<article class="qa"><div class="tag">${c.u.n}. ${esc(c.u.short)}</div>
       <div class="q">${md(c.q)}</div>${fronts}
-      ${S.revealed ? `<section class="ans"><div class="a">${md(c.a)}</div>${c.n ? `<div class="n">${md(c.n)}</div>` : ''}${backs}${c.r ? `<div class="ref">Source: ${esc(c.r)}</div>` : ''}</section>` : ''}</article>`;
+      ${S.revealed ? `<section class="ans"><div class="a">${md(c.a)}</div>${c.n ? `<div class="n">${md(c.n)}</div>` : ''}${radioHTML(c.s)}${backs}${c.r ? `<div class="ref">Source: ${esc(c.r)}</div>` : ''}</section>` : ''}</article>`;
     stage.scrollTop = 0;
+    if (S.revealed && c.s) Radio.load(c.s.au);
     if (!S.revealed) {
       bbar.innerHTML = `<button class="show" id="showAns">Show answer</button>`;
       $('#showAns').onclick = reveal;
@@ -629,13 +737,14 @@
     const s = store.cards[c.id];
     const pics = sides(c, true);
     openSheet(`<div class="tag">${c.u.n}. ${esc(c.u.short)}</div><div class="q" style="font-size:20px">${md(c.q)}</div>${pics.f.map(figHTML).join('')}
-      <section class="ans"><div class="a" style="font-size:18px">${md(c.a)}</div>${c.n ? `<div class="n">${md(c.n)}</div>` : ''}${pics.b.map(figHTML).join('')}${c.r ? `<div class="ref">Source: ${esc(c.r)}</div>` : ''}</section>
+      <section class="ans"><div class="a" style="font-size:18px">${md(c.a)}</div>${c.n ? `<div class="n">${md(c.n)}</div>` : ''}${radioHTML(c.s)}${pics.b.map(figHTML).join('')}${c.r ? `<div class="ref">Source: ${esc(c.r)}</div>` : ''}</section>
       <div class="btns"><button class="btn" data-p="info">${I.info} Card info</button>${s && s.susp ? '<button class="btn" data-p="unsusp">Unsuspend</button>' : ''}</div>`, e => {
       const f = e.target.closest('.fig'); if (f) { openViewer(f.dataset.fig); return; }
       const b = e.target.closest('[data-p]'); if (!b) return;
       if (b.dataset.p === 'info') cardInfo(c);
       if (b.dataset.p === 'unsusp') { setFlag(c, 'susp', 0); closeSheet(); toast('Back in rotation.'); listBrowse(); }
     });
+    if (c.s) Radio.load(c.s.au);
   }
 
   /* ---------------- books: the FAA handbooks, opened from faa.gov (list in js/books.js) ---------------- */
@@ -943,6 +1052,7 @@
     if (!S.card) return;
     if (!S.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); reveal(); return; }
     if (S.revealed && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); rate(3); return; }
+    if (S.revealed && e.key === 'p') { const r = $('#stage .radio'); if (r) { e.preventDefault(); Radio.toggle(r); } return; }
     if (S.revealed && /^[1-4]$/.test(e.key)) { e.preventDefault(); rate(+e.key); }
   });
   addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h && h !== route()) setView(h); });

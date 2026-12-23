@@ -1,0 +1,16 @@
+{
+ "text": "Frost Lake Airport, automated weather observation. One three five six zulu. Wind calm. Visibility one zero. Sky condition clear below one two thousand. Temperature minus eight Celsius. Dew point minus one three Celsius. Altimeter three zero three six.",
+ "voice": "am_echo",
+ "speed": 1.0,
+ "d": 22.29,
+ "cues": [
+  0.6,
+  4.08,
+  6.58,
+  8.12,
+  10.32,
+  13.73,
+  16.35,
+  19.33
+ ]
+}

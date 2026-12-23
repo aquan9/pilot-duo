@@ -1,0 +1,21 @@
+{
+ "text": "Brightwater information Bravo. One seven five three zulu. Wind two zero zero at one two, gusts two two. Visibility one zero. Few clouds at three thousand five hundred. Ceiling eight thousand broken. Temperature two four. Dew point one two. Altimeter two niner niner eight. Visual approaches in use. Landing and departing runway two zero. Read back all runway hold short instructions. Advise on initial contact you have information Bravo.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 34.3,
+ "cues": [
+  0.6,
+  2.92,
+  5.12,
+  8.73,
+  10.7,
+  13.55,
+  15.82,
+  17.61,
+  19.25,
+  21.87,
+  24.0,
+  26.91,
+  30.03
+ ]
+}

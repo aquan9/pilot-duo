@@ -1,0 +1,22 @@
+{
+ "text": "Red Mesa information Lima. Two two five three zulu. Wind three one zero at one niner, gusts three zero. Visibility one zero. Few clouds at four thousand five hundred. Temperature one three. Dew point minus one. Altimeter two niner niner eight. Wind shifted at zero niner, frontal passage. Pressure rising rapidly. Visual approaches in use. Landing and departing runway three one. Read back all runway hold short instructions. Advise on initial contact you have information Lima.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 37.54,
+ "cues": [
+  0.6,
+  2.93,
+  4.88,
+  8.76,
+  10.83,
+  13.77,
+  15.59,
+  17.35,
+  19.9,
+  23.35,
+  25.36,
+  27.56,
+  30.18,
+  33.36
+ ]
+}

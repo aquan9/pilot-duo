@@ -4,7 +4,7 @@ An Anki style flashcard setup for folks learning how to become pilots.
 **Use it:** https://aquan9.github.io/pilot-duo/ (on an iPhone, open it in Safari and
 tap **Share > Add to Home Screen**; it then opens full screen and works offline).
 
-808 cards in 24 units follow the FAA curriculum in order: the 17 chapters of the
+818 cards in 24 units follow the FAA curriculum in order: the 17 chapters of the
 Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), then regulations,
 cross-country planning, radio and ATC, maneuvers and ACS standards, emergencies
 and night flying, and the knowledge test and checkride.
@@ -29,12 +29,18 @@ and night flying, and the knowledge test and checkride.
   Handbook, the Chart Users' Guide and the knowledge test supplement. The AIM
   and the chart guide open pages the FAA updates in place, because their PDF
   names change with each edition. The links are in `docs/js/books.js`.
+- **On the radio:** the METAR decoding cards also play the report the way it
+  sounds on the airport's ATIS, or on the ASOS broadcast at an airport without
+  a tower: a recorded voice with the sound of an aircraft radio, with the words
+  below it and the sentence being spoken marked. Tap a sentence to hear it
+  again. Each made-up airport has its own magnetic variation, so the ATIS wind
+  (magnetic) differs from the METAR's (true) as it does in real life.
 - **ATC guide:** an ATC tab teaches how to talk to air traffic control, from how
   the radio works to emergencies: 21 short chapters with example calls,
   drawings, the phonetic alphabet, light signals and a phrasebook. Each rule
   links to its paragraph in the FAA's Aeronautical Information Manual (AIM). It
   works offline; only those links need a connection.
-- **Offline:** a service worker caches the whole app (about 13 MB) on first visit.
+- **Offline:** a service worker caches the whole app (about 15 MB) on first visit.
   Later updates download only the files that changed. When one is ready, the app
   says so and offers a restart; **Settings > About** shows the version you are
   running and can check for updates.
@@ -44,9 +50,10 @@ and night flying, and the knowledge test and checkride.
 | Folder | What is in it |
 | --- | --- |
 | `content/` | The cards, one text file per unit. Edit these, then build. |
-| `docs/` | The finished web app, which GitHub Pages serves. `cards.js`, `sw.js` and `img/faa/` are generated. |
+| `docs/` | The finished web app, which GitHub Pages serves. `cards.js`, `sw.js`, `img/faa/` and `audio/` are generated. |
 | `figures/faa/` | Every cropped FAA figure (WebP): PHAK figures by number, Airplane Flying Handbook ones starting `afh-`, AIM ones starting `aim-`. The build copies the ones the cards and the ATC guide use into `docs/img/faa/`. |
-| `tools/` | `build.mjs` (builds the app from `content/`) and the offline service worker template. |
+| `audio/` | The radio recordings (MP3) that `tools/atis_audio.py` makes from the cards' `S:` lines, each with a `.json` of its length and sentence times. The build copies the ones the cards use into `docs/audio/`. |
+| `tools/` | `build.mjs` (builds the app from `content/`), `atis_audio.py` (makes the radio recordings) and the offline service worker template. |
 | `test/` | Scheduler tests and screenshot scripts. |
 
 ## Card format
@@ -64,6 +71,15 @@ B: faa:8-1
 N: Optional note shown under the answer.
 R: Optional source; defaults to the unit's @ref.
 ```
+
+A METAR card can also have an `S:` line: the same weather as it is spoken on the
+radio, shown and played under the answer. Start it `<Airport> information
+<Letter>.` for an ATIS, or `<Airport>, automated weather observation.` for the
+ASOS of an airport without a tower, and say every number the way the FAA does
+(AIM 4-1-13; FAA Orders JO 7110.65 2-4-17 and 2-9-3, JO 7110.10 2-4). Give the
+wind in magnetic degrees. Each sentence ends with a period, and the app marks
+it while it is spoken. After adding or changing an `S:` line, make its recording
+with `tools/atis_audio.py` (below); the build stops until it exists.
 
 `B:` is a picture on the answer side and `F:` one on the question side. Put
 pictures on the answer side so they can't give the answer away. Use `F:` only for
@@ -104,6 +120,18 @@ node test/sched.test.js        # scheduler tests
 cd docs && python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
+The radio recordings need Python 3.10 or later, ffmpeg and
+`pip install kokoro-onnx soundfile scipy`:
+
+```
+python3 tools/atis_audio.py           # make the recordings that are missing
+python3 tools/atis_audio.py --all     # make them all again, e.g. after changing the voice
+python3 tools/atis_audio.py --prune   # also delete the ones no card uses
+```
+
+The first run downloads the Kokoro voice model (about 330 MB) from Hugging Face.
+The voices and the radio sound are set at the top of the script.
+
 Commit the rebuilt `docs/` folder and push: GitHub Pages updates the site within
 a minute or two, and installed copies pick up the new version the next time
 they are opened online. The build numbers each version (shown in Settings): the
@@ -137,6 +165,12 @@ it between devices, or between this site and the Claude version, use
   Calls marked "From the AIM" are quoted; the others follow the AIM's formats
   and the phrases in the controllers' handbook (FAA Order JO 7110.65), with
   made-up airports.
+- Radio recordings: spoken by Kokoro-82M (Apache-2.0,
+  https://huggingface.co/hexgrad/Kokoro-82M), run on our side and shipped as MP3
+  files, so they play offline. The wording follows the AIM's ATIS example, the
+  controllers' handbook (JO 7110.65) and the Flight Service weather phraseology
+  (JO 7110.10), and the NWS ASOS User's Guide for the ASOS broadcast. The
+  airports are made up.
 - Fonts: B612 (Airbus / PolarSys) and Atkinson Hyperlegible Next (Braille
   Institute), both under the SIL Open Font License 1.1.
 - Scheduling follows Anki's published SM-2 behaviour; no Anki code is used.

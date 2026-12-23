@@ -3,7 +3,7 @@
    browsers fetch the new files once and then serve them from the cache. */
 const VERSION = '__VERSION__';
 const CORE = __CORE__;
-const IMAGES = __IMAGES__;
+const MEDIA = __MEDIA__;
 const CACHE = 'ppf-' + VERSION;
 
 self.addEventListener('install', event => {
@@ -11,12 +11,12 @@ self.addEventListener('install', event => {
     const cache = await caches.open(CACHE);
     // 'reload' skips the browser's own HTTP cache, which could still hold the files of the last version.
     await cache.addAll(CORE.map(u => new Request(u, { cache: 'reload' })));
-    // Figure URLs carry a hash of their content: one that did not change is copied from the last
-    // version's cache instead of downloaded again. Each is cached on its own so one failure does
-    // not block the update.
+    // Figure and recording URLs carry a hash of their content: one that did not change is copied
+    // from the last version's cache instead of downloaded again. Each is cached on its own so one
+    // failure does not block the update.
     const old = [];
     for (const key of await caches.keys()) if (key.startsWith('ppf-') && key !== CACHE) old.push(await caches.open(key));
-    await Promise.all(IMAGES.map(async u => {
+    await Promise.all(MEDIA.map(async u => {
       for (const c of old) { const hit = await c.match(u); if (hit) return cache.put(u, hit); }
       return cache.add(u).catch(() => { });
     }));
@@ -31,16 +31,31 @@ self.addEventListener('activate', event => {
   })());
 });
 
+// Safari asks for an audio file in pieces (byte ranges) and won't play a whole file sent instead,
+// so a range is cut out of the cached copy.
+async function piece(req, hit) {
+  const buf = await hit.arrayBuffer(), size = buf.byteLength;
+  const m = /^bytes=(\d*)-(\d*)$/.exec((req.headers.get('range') || '').trim());
+  let start = 0, end = size - 1;
+  if (m && m[1]) { start = +m[1]; if (m[2]) end = Math.min(+m[2], size - 1); }
+  else if (m && m[2]) start = Math.max(0, size - +m[2]);
+  if (!m || start > end) return new Response(null, { status: 416, headers: { 'Content-Range': 'bytes */' + size } });
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: { 'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg', 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': String(end - start + 1), 'Accept-Ranges': 'bytes' },
+  });
+}
+
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const hit = await cache.match(req, { ignoreSearch: true });
-    if (hit) return hit;
+    if (hit) return req.headers.has('range') ? piece(req, hit) : hit;
     try {
       const res = await fetch(req);
-      if (res.ok && res.type === 'basic') cache.put(req, res.clone());
+      if (res.status === 200 && res.type === 'basic') cache.put(req, res.clone());
       return res;
     } catch (e) {
       if (req.mode === 'navigate') return (await cache.match('./')) || (await cache.match('index.html')) || Response.error();

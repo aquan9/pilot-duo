@@ -1,0 +1,20 @@
+{
+ "text": "Birch Harbor information Hotel. Zero one five one zulu. Wind zero seven zero at niner. Visibility two, light freezing drizzle, mist. Ceiling six hundred overcast. Temperature minus one. Dew point minus two. Altimeter two niner niner six. ILS runway seven approach in use. Pilots report light mixed icing between one thousand and four thousand. Read back all runway hold short instructions. Advise on initial contact you have information Hotel.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 35.05,
+ "cues": [
+  0.6,
+  3.11,
+  5.25,
+  7.78,
+  11.08,
+  13.44,
+  15.32,
+  17.12,
+  19.69,
+  22.75,
+  27.55,
+  30.7
+ ]
+}

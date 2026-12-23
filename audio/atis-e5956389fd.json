@@ -1,0 +1,19 @@
+{
+ "text": "Juniper Bay information Romeo. Zero eight three five zulu. Wind calm. Visibility one half, fog. Indefinite ceiling one hundred. Temperature eight. Dew point eight. Altimeter three zero two one. ILS runway two niner approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Romeo.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 26.99,
+ "cues": [
+  0.6,
+  3.19,
+  5.33,
+  6.69,
+  8.78,
+  11.06,
+  12.5,
+  13.86,
+  16.26,
+  19.44,
+  22.62
+ ]
+}

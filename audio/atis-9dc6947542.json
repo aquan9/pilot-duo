@@ -1,0 +1,21 @@
+{
+ "text": "Copper Ridge information Charlie. One eight five three zulu. Wind two four zero at one seven, gusts two eight, variable between two one zero and two eight zero. Visibility one zero. Few clouds at six thousand. Two five thousand scattered. Temperature two one. Dew point minus two. Altimeter two niner eight niner. Visual approaches in use. Landing and departing runway two four. Read back all runway hold short instructions. Advise on initial contact you have information Charlie.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 36.53,
+ "cues": [
+  0.6,
+  3.01,
+  4.92,
+  12.29,
+  14.32,
+  16.51,
+  18.49,
+  20.13,
+  21.91,
+  24.22,
+  26.38,
+  29.19,
+  32.32
+ ]
+}

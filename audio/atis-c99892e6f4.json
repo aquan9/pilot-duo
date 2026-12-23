@@ -1,0 +1,24 @@
+{
+ "text": "Pelican Key information Papa. One niner five three zulu. Wind one four zero at one zero. Visibility one zero, showers in the vicinity. Few clouds at three thousand five hundred. Five thousand scattered, towering cumulus. Ceiling one two thousand broken. Temperature three one. Dew point two three. Altimeter three zero zero one. Lightning distant west. Towering cumulus west. Visual approaches in use. Landing and departing runway one four. Read back all runway hold short instructions. Advise on initial contact you have information Papa.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 41.26,
+ "cues": [
+  0.6,
+  2.84,
+  4.86,
+  7.4,
+  10.77,
+  13.63,
+  16.73,
+  19.13,
+  20.8,
+  22.53,
+  25.21,
+  27.05,
+  28.9,
+  31.08,
+  33.89,
+  37.07
+ ]
+}

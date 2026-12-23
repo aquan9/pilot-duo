@@ -1,0 +1,22 @@
+{
+ "text": "Osprey Harbor information Kilo. One one five six zulu. Wind one zero zero at one two. Visibility one and one half, light rain, mist. Ceiling five hundred broken. One thousand two hundred overcast. Temperature niner. Dew point eight. Altimeter two niner seven niner. Visibility variable between one and two. Ceiling variable between four hundred and seven hundred. ILS runway one zero approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Kilo.",
+ "voice": "am_michael",
+ "speed": 1.0,
+ "d": 38.33,
+ "cues": [
+  0.6,
+  3.08,
+  5.13,
+  7.57,
+  10.89,
+  13.12,
+  15.64,
+  17.1,
+  18.47,
+  20.97,
+  23.93,
+  27.58,
+  30.87,
+  34.08
+ ]
+}

@@ -68,10 +68,28 @@ Q: In a METAR, what do `M02/M05` and `A3012` mean?
 A: Temperature **−2 °C**, dewpoint **−5 °C**. Altimeter setting **30.12 in Hg**.
 
 Q: Decode this METAR: `METAR KABC 171753Z 21012G22KT 10SM FEW035 BKN080 24/12 A2998 RMK AO2`
-A: Routine report for **KABC**, issued the **17th at 1753 UTC**. Wind **210° true at 12 knots gusting 22**, visibility **10 SM**, **few clouds at 3,500 ft**, **broken at 8,000 ft** (the ceiling), temperature **24 °C**, dewpoint **12 °C**, altimeter **29.98**. Remarks: automated station with a precipitation sensor.
+A: - `METAR KABC 171753Z`: routine report from **KABC**, the **17th at 1753 UTC**
+- `21012G22KT`: wind **210° true at 12 knots, gusting 22**
+- `10SM`: visibility **10 statute miles**
+- `FEW035`: **few clouds at 3,500 ft**
+- `BKN080`: **broken at 8,000 ft**, the ceiling
+- `24/12`: temperature **24 °C**, dewpoint **12 °C**
+- `A2998`: altimeter **29.98 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+N: **VFR**. The ATIS gives the wind in **magnetic** degrees, to match the runway numbers. Brightwater (KABC) has **10° east** variation, so 210° true is **200° magnetic**. The ATIS also adds what a METAR can't tell you, such as the runway in use.
+S: Brightwater information Bravo. One seven five three zulu. Wind two zero zero at one two, gusts two two. Visibility one zero. Few clouds at three thousand five hundred. Ceiling eight thousand broken. Temperature two four. Dew point one two. Altimeter two niner niner eight. Visual approaches in use. Landing and departing runway two zero. Read back all runway hold short instructions. Advise on initial contact you have information Bravo.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
 
 Q: Decode this METAR: `SPECI KXYZ 090835Z 00000KT 1/2SM FG VV001 08/08 A3021`
-A: Special report for **KXYZ**, the **9th at 0835 UTC**. **Calm** wind, visibility **½ SM in fog**, **vertical visibility 100 ft** (indefinite ceiling), temperature and dewpoint both **8 °C**, altimeter **30.21**. Conditions are well below VFR.
+A: - `SPECI KXYZ 090835Z`: **special report** from **KXYZ**, the **9th at 0835 UTC**
+- `00000KT`: wind **calm**
+- `1/2SM FG`: visibility **½ statute mile** in **fog**
+- `VV001`: sky obscured, **vertical visibility 100 ft**: an indefinite ceiling of 100 ft
+- `08/08`: temperature and dewpoint both **8 °C**
+- `A3021`: altimeter **30.21 in Hg**
+N: **LIFR**. Below 5/8 mile of visibility it is **fog** (`FG`), not mist. A temperature equal to the dewpoint means saturated air. The ATIS is updated with each special report.
+S: Juniper Bay information Romeo. Zero eight three five zulu. Wind calm. Visibility one half, fog. Indefinite ceiling one hundred. Temperature eight. Dew point eight. Altimeter three zero two one. ILS runway two niner approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Romeo.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
 
 Q: What are the four **flight categories** used on weather charts and maps?
 A: - **LIFR**: ceiling below 500 ft and/or visibility below 1 SM
@@ -79,6 +97,171 @@ A: - **LIFR**: ceiling below 500 ft and/or visibility below 1 SM
 - **MVFR**: ceiling 1,000 to 3,000 ft and/or visibility 3 to 5 SM
 - **VFR**: ceiling above 3,000 ft and visibility above 5 SM
 B: faa:13-12
+
+Q: Decode this METAR: `METAR KFSL 061356Z AUTO 00000KT 10SM CLR M08/M13 A3036 RMK AO2 SLP281 T10831133`
+A: - `METAR KFSL 061356Z`: routine report from **KFSL**, the **6th at 1356 UTC**
+- `AUTO`: **fully automated**, with no human observer
+- `00000KT`: wind **calm**
+- `10SM`: visibility **10 statute miles**
+- `CLR`: **no clouds below 12,000 ft**
+- `M08/M13`: temperature **−8 °C**, dewpoint **−13 °C**
+- `A3036`: altimeter **30.36 in Hg**
+- `RMK AO2`: remarks: automated station **with a precipitation sensor**
+- `SLP281`: sea level pressure **1028.1 hPa**
+- `T10831133`: temperature and dewpoint to the tenth, **−8.3 °C** and **−13.3 °C** (a `1` after the T means minus)
+N: **VFR**. `CLR` only means the automated sensor saw no clouds up to **12,000 ft**; it can't see higher. Frost Lake (KFSL) has no tower, so there is no ATIS: you hear its **ASOS**, a computer voice reading the same observation, with the wind in **magnetic** degrees. It skips the codes meant for forecasters (`AO2`, `SLP`, the `T` group).
+S: Frost Lake Airport, automated weather observation. One three five six zulu. Wind calm. Visibility one zero. Sky condition clear below one two thousand. Temperature minus eight Celsius. Dew point minus one three Celsius. Altimeter three zero three six.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 7-1-10
+
+Q: Decode this METAR: `METAR KCPG 151853Z 25017G28KT 220V290 10SM FEW060 SCT250 21/M02 A2989 RMK AO2 PK WND 26033/21 SLP122 T02111022`
+A: - `METAR KCPG 151853Z`: routine report from **KCPG**, the **15th at 1853 UTC**
+- `25017G28KT`: wind **250° true at 17 knots, gusting 28**
+- `220V290`: wind direction **varying between 220° and 290°**
+- `10SM`: visibility **10 statute miles**
+- `FEW060 SCT250`: **few clouds at 6,000 ft**, **scattered at 25,000 ft**, so **no ceiling**
+- `21/M02`: temperature **21 °C**, dewpoint **−2 °C**
+- `A2989`: altimeter **29.89 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+- `PK WND 26033/21`: **peak wind** 260° at **33 knots**, at **1821 UTC**
+- `SLP122`: sea level pressure **1012.2 hPa**
+- `T02111022`: **21.1 °C** and **−2.2 °C**
+N: **VFR**, but gusty. The variable group is added when the direction swings **60° or more** and the wind is over 6 knots. Copper Ridge (KCPG) has **10° east** variation. East is least: subtract it, so on the ATIS 250° true becomes **240° magnetic**, and 220° to 290° becomes 210° to 280°.
+S: Copper Ridge information Charlie. One eight five three zulu. Wind two four zero at one seven, gusts two eight, variable between two one zero and two eight zero. Visibility one zero. Few clouds at six thousand. Two five thousand scattered. Temperature two one. Dew point minus two. Altimeter two niner eight niner. Visual approaches in use. Landing and departing runway two four. Read back all runway hold short instructions. Advise on initial contact you have information Charlie.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
+
+Q: Decode this METAR: `METAR KHRN 220556Z 17005KT 2 1/2SM BR OVC007 12/11 A3002 RMK AO2 SLP166 T01170106`
+A: - `METAR KHRN 220556Z`: routine report from **KHRN**, the **22nd at 0556 UTC**
+- `17005KT`: wind **170° true at 5 knots**
+- `2 1/2SM BR`: visibility **2½ statute miles** in **mist**
+- `OVC007`: **overcast at 700 ft**, the ceiling
+- `12/11`: temperature **12 °C**, dewpoint **11 °C**
+- `A3002`: altimeter **30.02 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+- `SLP166`: sea level pressure **1016.6 hPa**
+- `T01170106`: **11.7 °C** and **10.6 °C**
+N: **IFR**: a ceiling of 500 to below 1,000 ft, and visibility of 1 to below 3 miles. A **1 °C spread** means the air is nearly saturated, so fog can form as it cools. Mist (`BR`) is reported from 5/8 mile to under 7 miles; below 5/8 mile it becomes fog (`FG`). Heron Point (KHRN) has **10° west** variation. West is best: add it, so 170° true is **180° magnetic** on the ATIS.
+S: Heron Point information Tango. Zero five five six zulu. Wind one eight zero at five. Visibility two and one half, mist. Ceiling seven hundred overcast. Temperature one two. Dew point one one. Altimeter three zero zero two. ILS runway one eight approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Tango.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
+
+Q: Decode this METAR: `METAR KPKY 091953Z 13010KT 10SM VCSH FEW035 SCT050TCU BKN120 31/23 A3001 RMK AO2 LTG DSNT W TCU W SLP163 T03110228`
+A: - `METAR KPKY 091953Z`: routine report from **KPKY**, the **9th at 1953 UTC**
+- `13010KT`: wind **130° true at 10 knots**
+- `10SM VCSH`: visibility **10 statute miles**, with **showers in the vicinity** (5 to 10 miles away)
+- `FEW035`: **few clouds at 3,500 ft**
+- `SCT050TCU`: **scattered towering cumulus at 5,000 ft**
+- `BKN120`: **broken at 12,000 ft**, the ceiling
+- `31/23`: temperature **31 °C**, dewpoint **23 °C**
+- `A3001`: altimeter **30.01 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+- `LTG DSNT W`: **lightning distant west**, more than 10 miles away
+- `TCU W`: the towering cumulus are **to the west**, within 10 miles
+- `SLP163`: sea level pressure **1016.3 hPa**
+- `T03110228`: **31.1 °C** and **22.8 °C**
+N: **VFR**, but storms are building nearby. Only a person reports towering cumulus, so an observer has added to this automated report. An ATIS must always mention remarks of **lightning, cumulonimbus and towering cumulus**. Pelican Key (KPKY) has **6° west** variation, so 130° true is 136° magnetic, rounded to **140**.
+S: Pelican Key information Papa. One niner five three zulu. Wind one four zero at one zero. Visibility one zero, showers in the vicinity. Few clouds at three thousand five hundred. Five thousand scattered, towering cumulus. Ceiling one two thousand broken. Temperature three one. Dew point two three. Altimeter three zero zero one. Lightning distant west. Towering cumulus west. Visual approaches in use. Landing and departing runway one four. Read back all runway hold short instructions. Advise on initial contact you have information Papa.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
+
+Q: Decode this METAR: `METAR KRMA 042253Z 32019G30KT 10SM FEW045 13/M01 A2998 RMK AO2 PK WND 31035/14 WSHFT 09 FROPA PRESRR SLP152 T01331011`
+A: - `METAR KRMA 042253Z`: routine report from **KRMA**, the **4th at 2253 UTC**
+- `32019G30KT`: wind **320° true at 19 knots, gusting 30**
+- `10SM`: visibility **10 statute miles**
+- `FEW045`: **few clouds at 4,500 ft**, no ceiling
+- `13/M01`: temperature **13 °C**, dewpoint **−1 °C**
+- `A2998`: altimeter **29.98 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+- `PK WND 31035/14`: **peak wind** 310° at **35 knots**, at **2214 UTC**
+- `WSHFT 09 FROPA`: the **wind shifted at 2209 UTC**, from a **frontal passage**
+- `PRESRR`: **pressure rising rapidly**
+- `SLP152`: sea level pressure **1015.2 hPa**
+- `T01331011`: **13.3 °C** and **−1.1 °C**
+N: **VFR**, just after a **cold front**: behind it the wind is northwest and gusty, the air is dry and the pressure is rising. Times in remarks give only the **minutes** when they fall in the same hour as the report. Red Mesa (KRMA) has **9° east** variation, so 320° true is 311° magnetic, rounded to **310**.
+S: Red Mesa information Lima. Two two five three zulu. Wind three one zero at one niner, gusts three zero. Visibility one zero. Few clouds at four thousand five hundred. Temperature one three. Dew point minus one. Altimeter two niner niner eight. Wind shifted at zero niner, frontal passage. Pressure rising rapidly. Visual approaches in use. Landing and departing runway three one. Read back all runway hold short instructions. Advise on initial contact you have information Lima.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
+
+Q: Decode this METAR: `METAR KBHR 280151Z 06009KT 2SM -FZDZ BR OVC006 M01/M02 A2996 RMK AO2 SLP146 T10061017`
+A: - `METAR KBHR 280151Z`: routine report from **KBHR**, the **28th at 0151 UTC**
+- `06009KT`: wind **060° true at 9 knots**
+- `2SM -FZDZ BR`: visibility **2 statute miles** in **light freezing drizzle** and **mist**
+- `OVC006`: **overcast at 600 ft**, the ceiling
+- `M01/M02`: temperature **−1 °C**, dewpoint **−2 °C**
+- `A2996`: altimeter **29.96 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+- `SLP146`: sea level pressure **1014.6 hPa**
+- `T10061017`: **−0.6 °C** and **−1.7 °C**
+N: **IFR**, with **freezing drizzle**: supercooled drops that freeze on whatever they hit, so expect **structural icing** in the clouds and even on the ground. The icing report on the ATIS comes from pilots, not from the METAR. Birch Harbor (KBHR) has **14° west** variation, so 060° true is 074° magnetic, rounded to **070**.
+S: Birch Harbor information Hotel. Zero one five one zulu. Wind zero seven zero at niner. Visibility two, light freezing drizzle, mist. Ceiling six hundred overcast. Temperature minus one. Dew point minus two. Altimeter two niner niner six. ILS runway seven approach in use. Pilots report light mixed icing between one thousand and four thousand. Read back all runway hold short instructions. Advise on initial contact you have information Hotel.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
+
+Q: Decode this METAR: `METAR KOPH 171156Z COR 09012KT 1 1/2SM -RA BR BKN005 OVC012 09/08 A2979 RMK AO2 VIS 1V2 RAB32 CIG 004V007 SLP088 T00890078`
+A: - `METAR KOPH 171156Z`: routine report from **KOPH**, the **17th at 1156 UTC**
+- `COR`: a **corrected** report, sent again to fix an error
+- `09012KT`: wind **090° true at 12 knots**
+- `1 1/2SM -RA BR`: visibility **1½ statute miles** in **light rain** and **mist**
+- `BKN005`: **broken at 500 ft**, the ceiling
+- `OVC012`: **overcast at 1,200 ft**
+- `09/08`: temperature **9 °C**, dewpoint **8 °C**
+- `A2979`: altimeter **29.79 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+- `VIS 1V2`: visibility **varying between 1 and 2 miles**
+- `RAB32`: **rain began at 1132 UTC**
+- `CIG 004V007`: ceiling **varying between 400 and 700 ft**
+- `SLP088`: sea level pressure **1008.8 hPa**
+- `T00890078`: **8.9 °C** and **7.8 °C**
+N: **IFR**, and **LIFR** at times, since the ceiling dips to 400 ft. Remarks give a variable visibility when it is under 3 miles, and a variable ceiling when it is under 3,000 ft. Osprey Harbor (KOPH) has **14° west** variation, so 090° true is 104° magnetic, rounded to **100**.
+S: Osprey Harbor information Kilo. One one five six zulu. Wind one zero zero at one two. Visibility one and one half, light rain, mist. Ceiling five hundred broken. One thousand two hundred overcast. Temperature niner. Dew point eight. Altimeter two niner seven niner. Visibility variable between one and two. Ceiling variable between four hundred and seven hundred. ILS runway one zero approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Kilo.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
+
+Q: Decode this METAR: `METAR KNGA 121353Z 34022G31KT 3/4SM -SN BLSN BKN012 OVC025 M09/M13 A3008 RMK AO2 PK WND 35033/18 SNB04 SLP186 T10891133`
+A: - `METAR KNGA 121353Z`: routine report from **KNGA**, the **12th at 1353 UTC**
+- `34022G31KT`: wind **340° true at 22 knots, gusting 31**
+- `3/4SM -SN BLSN`: visibility **¾ statute mile** in **light snow** and **blowing snow**
+- `BKN012`: **broken at 1,200 ft**, the ceiling
+- `OVC025`: **overcast at 2,500 ft**
+- `M09/M13`: temperature **−9 °C**, dewpoint **−13 °C**
+- `A3008`: altimeter **30.08 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+- `PK WND 35033/18`: **peak wind** 350° at **33 knots**, at **1318 UTC**
+- `SNB04`: **snow began at 1304 UTC**
+- `SLP186`: sea level pressure **1018.6 hPa**
+- `T10891133`: **−8.9 °C** and **−13.3 °C**
+N: **LIFR**. The ceiling alone would be MVFR, but visibility under 1 mile makes it LIFR: the worse of the two sets the category. Northgate (KNGA) has **2° west** variation, so 340° true is 342° magnetic, rounded to **340**: a small variation can make no difference.
+S: Northgate information Uniform. One three five three zulu. Wind three four zero at two two, gusts three one. Visibility three quarters, light snow, blowing snow. Ceiling one thousand two hundred broken. Two thousand five hundred overcast. Temperature minus niner. Dew point minus one three. Altimeter three zero zero eight. ILS runway three four approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Uniform.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
+
+Q: Decode this METAR: `METAR KIRG 030154Z 00000KT 1/4SM R27/1600V2400FT FZFG VV002 M04/M04 A3031 RMK AO2 SLP264 T10391044 $`
+A: - `METAR KIRG 030154Z`: routine report from **KIRG**, the **3rd at 0154 UTC**
+- `00000KT`: wind **calm**
+- `1/4SM`: visibility **¼ statute mile**
+- `R27/1600V2400FT`: **runway visual range** on runway 27, **varying from 1,600 to 2,400 ft**
+- `FZFG`: **freezing fog**, fog at a temperature below 0 °C
+- `VV002`: sky obscured, **vertical visibility 200 ft**: an indefinite ceiling of 200 ft
+- `M04/M04`: temperature and dewpoint both **−4 °C**
+- `A3031`: altimeter **30.31 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+- `SLP264`: sea level pressure **1026.4 hPa**
+- `T10391044`: **−3.9 °C** and **−4.4 °C**
+- `$`: the station **needs maintenance**
+N: **LIFR**. RVR is reported when the visibility is **1 mile or less**, or the RVR is 6,000 ft or less. Freezing fog is made of supercooled droplets that freeze on contact, so ice can build on an airplane even while it taxis. With calm wind, the ATIS has no wind direction to change to magnetic.
+S: Iron Ridge information Foxtrot. Zero one five four zulu. Wind calm. Visibility one quarter. Runway two seven RVR variable one thousand six hundred to two thousand four hundred. Freezing fog. Indefinite ceiling two hundred. Temperature minus four. Dew point minus four. Altimeter three zero three one. ILS runway two seven approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Foxtrot.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13, 7-1-13
+
+Q: Decode this METAR: `SPECI KSPX 192214Z 27021G34KT 1 1/2SM +TSRA BR SCT010 BKN035CB OVC060 22/20 A2984 RMK AO2 PK WND 28038/08 FRQ LTGICCG OHD TSB2156 TS OHD MOV E`
+A: - `SPECI KSPX 192214Z`: **special report** from **KSPX**, the **19th at 2214 UTC**
+- `27021G34KT`: wind **270° true at 21 knots, gusting 34**
+- `1 1/2SM +TSRA BR`: visibility **1½ statute miles** in a **thunderstorm with heavy rain**, and **mist**
+- `SCT010`: **scattered at 1,000 ft**
+- `BKN035CB`: **broken cumulonimbus at 3,500 ft**, the ceiling
+- `OVC060`: **overcast at 6,000 ft**
+- `22/20`: temperature **22 °C**, dewpoint **20 °C**
+- `A2984`: altimeter **29.84 in Hg**
+- `RMK AO2`: remarks: automated station with a precipitation sensor
+- `PK WND 28038/08`: **peak wind** 280° at **38 knots**, at **2208 UTC**
+- `FRQ LTGICCG OHD`: **frequent lightning**, in cloud and cloud to ground, **overhead**
+- `TSB2156`: the **thunderstorm began at 2156 UTC**
+- `TS OHD MOV E`: the thunderstorm is **overhead, moving east**
+N: **IFR** because of the visibility, with a thunderstorm over the field: don't take off or land until it has moved on. `TSB2156` has four digits because 2156 falls in an earlier hour than the report. Sage Prairie (KSPX) has **10° east** variation, so 270° true is **260° magnetic** on the ATIS, which is updated with each special report.
+S: Sage Prairie information Mike. Two two one four zulu. Wind two six zero at two one, gusts three four. Visibility one and one half, thunderstorm, heavy rain, mist. One thousand scattered. Ceiling three thousand five hundred broken, cumulonimbus. Six thousand overcast. Temperature two two. Dew point two zero. Altimeter two niner eight four. Frequent lightning in cloud and cloud to ground overhead. Thunderstorm overhead, moving east. Low level wind shear advisories in effect. ILS runway two six approach in use. Read back all runway hold short instructions. Advise on initial contact you have information Mike.
+R: Aviation Weather Handbook (FAA-H-8083-28B), 24.4; AIM 4-1-13
 
 Q: What is a **TAF**, how often is it issued, and what area does it cover?
 A: A **Terminal Aerodrome Forecast** for the area within **5 statute miles** of the center of an airport's runway complex. Issued **four times a day** (0000, 0600, 1200 and 1800 UTC), usually valid for **24 or 30 hours**.
