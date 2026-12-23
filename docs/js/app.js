@@ -494,8 +494,14 @@
       ${SW.ready ? '<button class="updnote" id="updGo">A new version is ready. Tap to restart.</button>' : ''}
     </div></section>
     <div class="wrap"><div class="sect"><h2>Your route</h2><small>${UNITS.length} units</small></div><ol class="route">`;
+    // Each unit shows its share of what "Study now" gives today, so new cards show only on the units
+    // they will come from and the numbers add up to the totals above. A unit left out of "Study now"
+    // shows what studying it on its own gives.
+    const share = {};
+    for (const u of UNITS) share[u.id] = { n: 0, l: 0, d: 0 };
+    for (const [k, list] of [['n', q.fresh], ['l', q.learnToday], ['d', q.rev]]) for (const c of list) share[c.u.id][k]++;
     for (const u of UNITS) {
-      const c = counts(u.id), done = unitProgress(u), off = unitOff(u.id);
+      const done = unitProgress(u), off = unitOff(u.id), c = off ? counts(u.id) : share[u.id];
       const cls = off ? 'off' : u === cur ? 'now' : done >= u.cards.length ? 'fin' : done ? 'part' : '';
       const z = v => `<span class="${v[1]}${v[0] ? '' : ' z'}">${v[0]}</span>`;
       html += `<li><button class="unit" data-unit="${u.id}" aria-label="${esc(u.title)}">
@@ -504,7 +510,8 @@
         <span class="pb" style="display:block"><i style="width:${Math.round(done / u.cards.length * 100)}%"></i></span></span>
         <span class="cnt">${z([c.n, 'c-n'])}${z([c.l, 'c-l'])}${z([c.d, 'c-d'])}</span></button></li>`;
     }
-    html += `</ol><p class="note">Cards follow the FAA's Pilot's Handbook of Aeronautical Knowledge chapter by chapter, then the regulations, charts, radio work, maneuvers and the checkride. Blue numbers are new cards, red are cards you are learning, green are reviews due today.</p><div style="height:20px"></div></div>`;
+    const inOrder = P().newOrder !== 'random', anyOff = UNITS.some(u => unitOff(u.id));
+    html += `</ol><p class="note">Cards follow the FAA's Pilot's Handbook of Aeronautical Knowledge chapter by chapter, then the regulations, charts, radio work, maneuvers and the checkride. Each unit shows what “Study now” gives you from it today: blue numbers are new cards, red are cards you are learning, green are reviews due.${inOrder ? ' New cards come in route order, so blue shows only on the units you reach today.' : ''}${anyOff ? ' A unit taken out of “Study now” shows what studying it on its own gives.' : ''}</p><div style="height:20px"></div></div>`;
     main().innerHTML = html;
   }
 
@@ -512,7 +519,7 @@
     const u = UNITS.find(x => x.id === id); if (!u) return;
     const c = counts(id), done = unitProgress(u);
     openSheet(`<h2>${u.n}. ${esc(u.title)}</h2><p class="muted" style="margin:0 0 10px">${esc(u.desc || '')}</p>
-      <p class="note">${esc(u.src)} · ${done} of ${u.cards.length} cards started · <span class="c-n">${c.n} new</span>, <span class="c-l">${c.l} learning</span>, <span class="c-d">${c.d} to review</span></p>
+      <p class="note">${esc(u.src)} · ${done} of ${u.cards.length} cards started.<br>Studying just this unit today gives <span class="c-n">${c.n} new</span>, <span class="c-l">${c.l} learning</span> and <span class="c-d">${c.d} to review</span>.</p>
       <div class="btns"><button class="btn pri" data-act="study">${I.play} Study this unit</button><button class="btn" data-act="browse">${I.book} See its cards</button></div>
       <div class="row" style="margin-top:12px"><label for="incl">Include in “Study now”<small>When off, this unit's cards only appear when you study the unit itself.</small></label><input type="checkbox" class="switch" id="incl" ${unitOff(id) ? '' : 'checked'}></div>`,
       e => {
