@@ -92,7 +92,7 @@ R: Pilot/Controller Glossary; AIM ch. 5
 
 Q: What does **"cleared for the option"** allow?
 A: Your choice of a **touch-and-go, low approach, missed approach, stop-and-go or full-stop landing**.
-R: AIM 4-3-22
+R: AIM 4-3-23
 
 Q: The tower says "**Cleared for immediate takeoff**". What is expected, and can you decline?
 A: Begin the takeoff **without delay** (taxi onto the runway and go). If you are **not ready**, say "**unable**".

@@ -146,7 +146,7 @@ ID: u12-9a1390
 Q: How far should you stay from a **severe thunderstorm**?
 A: At least **20 nautical miles**. Never fly under a thunderstorm, and do not take off or land when one is approaching.
 B: faa:12-29
-R: AIM 7-1-29
+R: AIM 7-1-27
 ID: u12-b6447d
 
 Q: Name the **hazards** of thunderstorms.

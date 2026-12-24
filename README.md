@@ -160,8 +160,8 @@ it between devices, or between this site and the Claude version, use
   works and in the public domain. The content reflects FAA sources as of December
   2026; rules change, so confirm against current FAA sources before a flight or
   a test.
-- ATC guide: Aeronautical Information Manual dated February 20, 2025, with
-  Changes 1 to 3 (effective July 9, 2026), and the Pilot/Controller Glossary.
+- ATC guide: Aeronautical Information Manual, basic edition effective
+  December 24, 2026, and the Pilot/Controller Glossary.
   Calls marked "From the AIM" are quoted; the others follow the AIM's formats
   and the phrases in the controllers' handbook (FAA Order JO 7110.65), with
   made-up airports.

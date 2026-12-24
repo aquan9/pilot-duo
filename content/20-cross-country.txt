@@ -47,15 +47,15 @@ A: About **12°** toward the course: **6°** to correct the heading error (3 NM 
 
 Q: Is a **VFR flight plan** required?
 A: Usually **no**, but it is **strongly recommended**: it starts a search if you don't arrive. It is required in some cases, such as crossing an **ADIZ**.
-R: AIM 5-1-4
+R: AIM 5-1-5
 
 Q: How do you **open and close** a VFR flight plan, and when does a search begin?
 A: **Open** it with **Flight Service** after takeoff (it is not opened automatically). **Close** it after landing. If you have not closed it within **30 minutes after your ETA**, search and rescue procedures begin.
-R: AIM 5-1-4, 6-2-7
+R: AIM 5-1-5, 5-1-14
 
 Q: On a VFR flight plan, what speed do you enter, and how do you enter fuel on board?
 A: **True airspeed** in knots. Fuel on board in **hours and minutes** of endurance.
-R: AIM 5-1-4
+R: AIM Appendix 4
 
 Q: What is **VFR flight following**?
 A: **Radar traffic advisories** from ATC for VFR pilots, given **workload permitting**. Ask approach or center, give your position, altitude and destination, and you get a squawk code.
