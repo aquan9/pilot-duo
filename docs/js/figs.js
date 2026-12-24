@@ -52,15 +52,34 @@
       <rect x="114" y="58" width="32" height="16" fill="#000"/><rect x="115" y="59" width="30" height="14" fill="url(#hx)"/>` : `<rect x="114" y="58" width="32" height="16" fill="#000" stroke="#444"/>`;
     const a10k = (alt % 100000) / 100000 * 360, a1k = (alt % 10000) / 10000 * 360, a100 = (alt % 1000) / 1000 * 360;
     const [tx, ty] = pt(cx, cy, 99, a10k);
-    return svg(260, 260, bezel(cx, cy, R) +
+    const dial = bezel(cx, cy, R) +
       ticks(cx, cy, 97, 105, 0, 352.8, 7.2, 1.6) + ticks(cx, cy, 92, 105, 0, 324, 36, 3.2) + nums + hatch +
       `<rect x="168" y="118" width="44" height="24" rx="3" fill="#000" stroke="#555"/><text x="190" y="135.5" font-size="12.5" fill="#fff" text-anchor="middle">${esc(set)}</text>
        <text x="${cx}" y="170" font-size="11" fill="#ccc" text-anchor="middle" letter-spacing=".5">ALT</text>
        <text x="${cx}" y="186" font-size="8.5" fill="#aaa" text-anchor="middle">100 FEET</text>
        <g transform="rotate(${f1(a10k)} ${cx} ${cy})"><path d="M${cx} ${cy}L${cx} ${cy - 92}" stroke="#eee" stroke-width="2"/></g>
        <g transform="translate(${f1(tx)} ${f1(ty)}) rotate(${f1(a10k)})"><path d="M0 -8L7 6H-7Z" fill="#fff" stroke="#000" stroke-width=".8"/></g>` +
-      needle(cx, cy, 54, 11, a1k, '#f2f2f2', 10) + needle(cx, cy, 90, 5, a100, '#fff', 18) + hub(cx, cy),
-      'Altimeter indicating ' + alt + ' feet');
+      needle(cx, cy, 54, 11, a1k, '#f2f2f2', 10) + needle(cx, cy, 90, 5, a100, '#fff', 18) + hub(cx, cy);
+    const label = 'Altimeter indicating ' + alt + ' feet';
+    if (!p.lab) return svg(260, 260, dial, label);
+    // lab=1: the setting knob at the bottom of the case, with the knob and the Kollsman window pointed out
+    const kx = 26, ky = 234, O = '#ff4f00';
+    let knurl = '';
+    for (let a = 0; a < 360; a += 15) {
+      const [x1, y1] = pt(kx, ky, 13, a), [x2, y2] = pt(kx, ky, 17, a);
+      knurl += `M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}`;
+    }
+    return svg(440, 290, dial +
+      `<circle cx="${kx}" cy="${ky}" r="17.5" fill="#16171a" stroke="#6b6e74" stroke-width="1.5"/><path d="${knurl}" stroke="#4a4d52" stroke-width="1.6"/>
+       <circle cx="${kx}" cy="${ky}" r="11" fill="#2c2e33"/><path d="M${kx - 7} ${ky - 5}a9 9 0 0 1 10 -5" stroke="#8a8d93" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+       <circle cx="${kx}" cy="${ky}" r="21.5" fill="none" stroke="${O}" stroke-width="3"/><rect x="163" y="113" width="54" height="34" rx="6" fill="none" stroke="${O}" stroke-width="3"/>
+       <path d="M217 130H262M${kx} ${ky + 21.5}V273H46" stroke="${O}" stroke-width="2.5" fill="none"/>
+       <g font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif">
+        <text x="268" y="127" font-size="18" font-weight="700" fill="#0e1a2b">Kollsman window</text>
+        <text x="268" y="148" font-size="15" fill="#3d4c61">the pressure setting</text>
+        <text x="52" y="278.5"><tspan font-size="18" font-weight="700" fill="#0e1a2b">Setting knob</tspan><tspan font-size="15" fill="#3d4c61" dx="8">turn it to change the setting</tspan></text>
+       </g>`,
+      `${label}, with ${set} set in the Kollsman window and the setting knob at the bottom`);
   }
 
   /* ---------------- airspeed indicator ---------------- */

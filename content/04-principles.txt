@@ -23,8 +23,13 @@ A: About **1 inch of mercury per 1,000 feet**.
 B: faa:4-3
 
 Q: What is **pressure altitude**?
-A: The altitude in the standard atmosphere that matches the current pressure: what the altimeter shows with **29.92 set** in the Kollsman window.
-R: PHAK ch. 4, 8
+A: What the altimeter reads with **29.92 set in the Kollsman window**: your height above the **standard datum plane**, the level where the pressure is 29.92 inches of mercury.
+B: svg:altimeter alt=800 set=29.92 lab=1
+N: The **Kollsman window** is the little window on the altimeter's face that shows its pressure setting. The knob at the bottom changes it. With the local altimeter setting in the window, the altimeter shows your height above sea level. With **29.92**, standard sea-level pressure, it shows pressure altitude.
+- The datum plane moves with the weather: it can be below, at or above sea level.
+- Pressure altitude is where performance charts and density altitude start. At and above **18,000 ft** everyone sets 29.92 and flies flight levels.
+- Without turning the knob: field elevation + (29.92 − altimeter setting) × 1,000 ft. At a field 1,000 ft high with 30.12 reported, that is 1,000 − 200 = **800 ft**, the reading in the picture.
+R: PHAK ch. 4 (Pressure Altitude), ch. 8 (Setting the Altimeter)
 
 Q: What is **density altitude**?
 A: **Pressure altitude corrected for nonstandard temperature**. It is the altitude the airplane "feels" and performs at.
