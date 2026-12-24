@@ -444,6 +444,55 @@
     return svg(460, 340, s, 'Airport traffic pattern');
   }
 
+  /* ---------------- angle of incidence ---------------- */
+  // Side view: the wing's chord line against the airplane's longitudinal axis (nose to tail).
+  // The wing section sits on the axis and the angle is drawn larger than real (deg=, default 10).
+  function incidence(p) {
+    const th = rad(+p.deg || 10), ax = 132, c = 150, mid = 228;
+    const d = [Math.cos(th), Math.sin(th)], n = [Math.sin(th), -Math.cos(th)];
+    const at = (u, v) => [mid + c * (u - .5) * d[0] + c * v * n[0], ax + c * (u - .5) * d[1] + c * v * n[1]];
+    // NACA 2412 wing section, chord from 0 (leading edge) to 1 (trailing edge)
+    const up = [], lo = [];
+    for (let i = 0; i <= 40; i++) {
+      const u = (1 - Math.cos(Math.PI * i / 40)) / 2;
+      const t = .6 * (.2969 * Math.sqrt(u) - .126 * u - .3516 * u * u + .2843 * u ** 3 - .1015 * u ** 4);
+      const k = u < .4 ? .02 / .16 * (.8 * u - u * u) : .02 / .36 * (.2 + .8 * u - u * u);
+      up.push(at(u, k + t)); lo.push(at(u, k - t));
+    }
+    const foil = 'M' + up.map(q => q.map(f1).join(' ')).join('L') + 'L' + lo.reverse().map(q => q.map(f1).join(' ')).join('L') + 'Z';
+    const [lx, ly] = at(0, 0), [tx, ty] = at(1, 0), [fx, fy] = at(-.55, 0), [bx, by] = at(1.22, 0);
+    // the angle: a wedge between the axis and the chord line, from the crossing point forward
+    const r = c * 1.05, [wx, wy] = [mid - r * Math.cos(th), ax - r * Math.sin(th)];
+    const O = '#ff4f00', B = '#1f5aa6', M = '#b0177a', T = `font-family="'Atkinson Hyperlegible Next', system-ui, sans-serif"`;
+    const plane = `<g transform="translate(0 4)" fill="#e6ebf1" stroke="#9aa7b6" stroke-width="1.5" stroke-linejoin="round">
+        <path d="M334 116L372 58H398L400 124Z"/>
+        <path d="M36 128C36 113 52 106 74 104L150 97L178 82H264L300 102L398 123L406 128L398 133L302 147L174 153L86 151C58 149 36 143 36 128Z"/>
+        <path d="M183 87H260L286 101H175Z" fill="#cfe0f2" stroke="none"/>
+        <ellipse cx="372" cy="128" rx="34" ry="4.5" fill="#cbd3dd"/>
+        <path d="M74 151V168M184 153L192 170" fill="none" stroke-width="3"/><circle cx="74" cy="172" r="6" fill="#5b6573" stroke="none"/><circle cx="193" cy="174" r="8" fill="#5b6573" stroke="none"/>
+        <path d="M37 119C30 121 30 135 37 137Z" fill="#9aa7b6"/><path d="M29 98V158" stroke="#5b6573" stroke-width="3" stroke-linecap="round"/>
+      </g>`;
+    return svg(440, 250, plane +
+      `<path d="M${mid} ${ax}H${f1(mid - r)}A${r} ${r} 0 0 1 ${f1(wx)} ${f1(wy)}Z" fill="${O}" fill-opacity=".3"/>
+       <path d="${foil}" fill="#7d8da1" stroke="#4d5b6c" stroke-width="1.2"/>
+       <path d="M8 ${ax}H432" stroke="${B}" stroke-width="2.5" stroke-dasharray="10 6"/>
+       <path d="M${f1(fx)} ${f1(fy)}L${f1(bx)} ${f1(by)}" stroke="${M}" stroke-width="2.5"/>
+       <path d="M${f1(mid - r)} ${ax}A${r} ${r} 0 0 1 ${f1(wx)} ${f1(wy)}" fill="none" stroke="${O}" stroke-width="3"/>
+       <circle cx="${f1(lx)}" cy="${f1(ly)}" r="3" fill="#0e1a2b"/><circle cx="${f1(tx)}" cy="${f1(ty)}" r="3" fill="#0e1a2b"/>
+       <path d="M62 60L${f1(mid - r + 8)} ${ax - 9}" stroke="${O}" stroke-width="2"/>
+       <path d="M${f1(bx - 6)} ${f1(by + 3)}L${f1(bx - 6)} 202" stroke="${M}" stroke-width="2"/>
+       <path d="M24 ${ax + 2}V202" stroke="${B}" stroke-width="2"/>
+       <g ${T}>
+        <text x="12" y="34" font-size="20" font-weight="700" fill="${O}">Angle of incidence</text>
+        <text x="12" y="53" font-size="14.5" fill="#5d6b80">drawn larger than real</text>
+        <text x="12" y="223" font-size="20" font-weight="700" fill="${B}">Longitudinal axis</text>
+        <text x="12" y="242" font-size="14.5" fill="#5d6b80">nose to tail</text>
+        <text x="${f1(bx - 12)}" y="223" font-size="20" font-weight="700" fill="${M}" text-anchor="middle">Chord line</text>
+        <text x="${f1(bx - 12)}" y="242" font-size="14.5" fill="#5d6b80" text-anchor="middle">leading to trailing edge</text>
+       </g>`,
+      'Angle of incidence: the angle between the wing chord line and the airplane longitudinal axis');
+  }
+
   /* ---------------- weather fronts ---------------- */
   function front(p) {
     const t = p.t || 'cold';
@@ -713,7 +762,7 @@
   }
 
   const FN = {
-    altimeter, asi, ai, tc, hi, vor, papi, vasi, sign, markings, airspace, chart, pattern, front, navlights, taxiwind, lightgun,
+    altimeter, asi, ai, tc, hi, vor, papi, vasi, sign, markings, airspace, chart, pattern, incidence, front, navlights, taxiwind, lightgun,
     radio, sight, flight, datakey, readback, tail, taxi, takeoff, clock, xpdr, arrive, vacate, ctaf,
   };
   function render(spec) {

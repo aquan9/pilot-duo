@@ -75,7 +75,10 @@ N: The pilot controls angle of attack with the elevator.
 
 Q: What is the **angle of incidence**?
 A: The fixed angle between the wing's **chord line** and the airplane's **longitudinal axis**, set by the designer.
-N: Do not confuse it with angle of attack, which the pilot changes.
+B: svg:incidence
+N: The chord line runs straight from the wing's leading edge to its trailing edge. The longitudinal axis runs from the nose to the tail.
+Do not confuse it with **angle of attack**, the angle between the chord line and the relative wind, which the pilot changes.
+R: PHAK (FAA-H-8083-25C) and Airplane Flying Handbook glossaries
 
 Q: How does an airfoil produce lift, in terms of pressure?
 A: Air flowing over the curved upper surface **speeds up and its pressure drops**, while pressure under the wing is higher. The **pressure difference** pushes the wing up.
