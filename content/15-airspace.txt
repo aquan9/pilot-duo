@@ -177,7 +177,7 @@ ID: u15-73de1e
 
 Q: What is a **controlled firing area**?
 A: An area with hazardous activities that are **suspended when an aircraft approaches**, detected by spotters or radar. They are **not charted** because they don't need to be avoided.
-R: AIM 3-4-8
+R: AIM 3-4-7
 
 Q: What is a **national security area (NSA)**?
 A: Airspace where pilots are **asked to voluntarily avoid flying**. It can be made temporarily prohibited by NOTAM.
