@@ -14,10 +14,10 @@ and night flying, and the knowledge test and checkride.
   250%, Again / Hard / Good / Easy with the next interval shown on each button,
   leech detection, 4 AM day rollover. All settings can be changed in the app.
 - **Pictures:** 249 figures from the PHAK and 34 from the Airplane Flying
-  Handbook, plus 97 drawn instrument and chart drills (altimeter, airspeed
-  indicator, attitude indicator, turn coordinator, heading indicator, VOR,
-  VASI/PAPI, signs and markings, airspace, sectional chart symbols, light gun
-  signals, taxi wind, position lights, fronts). Pictures sit on the answer side,
+  Handbook, plus 100 drawings, nearly all instrument and chart drills (altimeter,
+  airspeed indicator, attitude indicator, turn coordinator, heading indicator,
+  VOR, VASI/PAPI, signs and markings, airspace, sectional chart symbols, light
+  gun signals, taxi wind, position lights, fronts). Pictures sit on the answer side,
   so they never give the answer away. Only drills whose question is the picture
   (read this altimeter, name this airspace) show a drawing on the question side,
   without the labels that would answer it; the labels appear when you flip the
