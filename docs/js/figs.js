@@ -761,8 +761,60 @@
       ${word(10, 58, '10 miles', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(10, 75, 'out', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(108, 212, 'Downwind', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(118, 385, 'Base', { c: '#fff', h: '#3f5a2a' })}${word(232, 327, 'Final', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(273, 108, 'Runway clear', { a: 'start', s: 12.5, c: '#fff', h: '#3f5a2a' })}`, 'Traffic pattern for runway 36 at an airport without a tower, with the points where pilots announce their position');
   }
 
+  /* ---------------- equipment for VFR by day, 14 CFR 91.205(b) ---------------- */
+  // Each letter of ATOMATOFLAMES sits on its item. Instruments the rule does not ask for are faded.
+  function dayvfr() {
+    const O = '#c25a00', k = sky(), pn = id('pnl'), gl = id('glr'), lit = id('lit');
+    // One of the round instruments above (260 units wide) drawn small: center x, y and width w. It goes in
+    // a group, not an <svg> inside the <svg>, because the app's size rules for ".fig svg" would hit that one too.
+    const small = (fig, x, y, w, fade) => `<g transform="translate(${x - w / 2} ${y - w / 2}) scale(${w / 260})"${fade ? ` opacity="${fade}"` : ''}>${fig.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`;
+    const num = (t, a, s) => { const [x, y] = pt(130, 130, 73, a); return `<text x="${f1(x)}" y="${f1(y + 8)}" font-size="${s || 23}" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`; };
+    // engine gauge: a number every 5 from n1 to n2, at the angles a1 to a2; green arc lo to hi, red line, needle at v
+    const gauge = (n1, n2, a1, a2, lo, hi, red, v, t1, t2) => {
+      const one = (a2 - a1) / (n2 - n1), ang = n => a1 + (n - n1) * one, [x1, y1] = pt(130, 130, 86, ang(red)), [x2, y2] = pt(130, 130, 106, ang(red));
+      let nums = '';
+      for (let n = n1; n <= n2; n += 5) nums += num(n, ang(n));
+      return svg(260, 260, bezel(130, 130, 106) + `<path d="${arc(130, 130, 99, ang(lo), ang(hi))}" stroke="#1fb24a" stroke-width="11" fill="none"/>` +
+        ticks(130, 130, 97, 105, a1, a2, one, 1.4) + ticks(130, 130, 92, 105, a1, a2, one * 5, 3) + `<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" stroke="#e8251a" stroke-width="7"/>` + nums +
+        `<g font-size="12" fill="#ddd" text-anchor="middle"><text x="130" y="100">${t1}</text><text x="130" y="176">${t2}</text></g>` + needle(130, 130, 90, 8, ang(v), '#fff', 20) + hub(130, 130));
+    };
+    const vsi = () => svg(260, 260, bezel(130, 130, 106) + ticks(130, 130, 92, 105, -90, 225, 45, 3) + ticks(130, 130, 98, 105, -90, 261, 9, 1.4) +
+      [0, 5, 10, 15, 20, 15, 10, 5].map((n, i) => num(n, i * 45 - 90)).join('') + needle(130, 130, 90, 8, -90, '#fff', 20) + hub(130, 130));
+    const tag = (x, y, t) => dot(x, y, t, O), name = (x, y, t, o) => word(x, y, t, Object.assign({ c: '#fff', s: 14 }, o));
+    const box = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#0b0d10" stroke="#5a5e66" stroke-width="1.5"/>`;
+    // gauges of the engine display, 30 units wide, with the pointer at v (0 to 1): a green range with a red limit, and a fuel tank
+    const at = (x, y, v) => `<path d="M${f1(x + 30 * v)} ${y + 1.5}l-4.5 -9h9z" fill="#fff" stroke="#0b0d10"/>`;
+    const bar = (x, y, v) => `<g stroke-width="7"><path d="M${x} ${y}h30" stroke="#565d68"/><path d="M${x + 7} ${y}h17" stroke="#1fb24a"/><path d="M${x + 27} ${y}h3" stroke="#e8251a"/></g>${at(x, y, v)}`;
+    const tank = (x, y, v, t) => `<g stroke-width="7"><path d="M${x} ${y}h3" stroke="#e8251a"/><path d="M${x + 3} ${y}h27" stroke="#1fb24a"/></g>${at(x, y, v)}${name(x - 8, y + 4.5, t, { s: 12 })}`;
+    const row = (y, t, label) => tag(238, y, t) + name(254, y + 5, label, { a: 'start', s: 13.2 });
+    const green = x => `<circle cx="${x}" cy="275" r="5.5" fill="#25c05a" stroke="#0b0d10" stroke-width="1.5"/><circle cx="${x - 1.5}" cy="273.3" r="1.6" fill="#c9f7d8"/>`;
+    const c = [42, 114, 186, 266, 346], r1 = 112, r2 = 205, w = 66, y0 = 302; // dial columns, rows and width; y0: where the panel ends
+    return svg(400, 430, `<defs>${k.d}<linearGradient id="${pn}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5058"/><stop offset="1" stop-color="#2b2e33"/></linearGradient>
+        <linearGradient id="${gl}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3f46"/><stop offset=".4" stop-color="#17191c"/><stop offset="1" stop-color="#0f1113"/></linearGradient>
+        <radialGradient id="${lit}"><stop offset="0" stop-color="#ff3b30" stop-opacity=".8"/><stop offset="1" stop-color="#ff3b30" stop-opacity="0"/></radialGradient></defs>
+      <rect width="400" height="80" fill="${k.f}"/><path d="M0 50Q60 38 120 46T250 44T400 48V80H0Z" fill="#9db47c"/>
+      <path d="M0 74H400V${y0}H0Z" fill="url(#${pn})"/><path d="M0 64Q200 42 400 64V80H0Z" fill="url(#${gl})"/>
+      <rect x="190" y="44" width="20" height="14" fill="#17191c"/><rect x="164" y="6" width="72" height="42" rx="9" fill="#1b1d21" stroke="#4a4e56" stroke-width="1.5"/><rect x="171" y="14" width="58" height="25" rx="4" fill="#050607" stroke="#5f646c"/>
+      <path d="M176 16v5M184 16v5M192 16v5M208 16v5M216 16v5M224 16v5" stroke="#fff" stroke-width="1.3"/><path d="M200 14V39" stroke="#ff8a00" stroke-width="1.6"/>
+      <g font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle"><text x="180" y="35">3</text><text x="200" y="36" font-size="15">N</text><text x="220" y="35">33</text></g>
+      ${small(asi({ kts: 105 }), c[0], r1, w)}${small(ai({}), c[1], r1, w, .32)}${small(altimeter({ alt: 3500 }), c[2], r1, w)}
+      ${small(tc({}), c[0], r2, w, .32)}${small(hi({}), c[1], r2, w, .32)}${small(vsi(), c[2], r2, w, .32)}
+      ${small(gauge(0, 35, -130, 130, 21, 25, 27, 23, 'RPM', 'X 100'), c[3], r1, w)}${small(gauge(10, 50, -160, 160, 15, 35, 38, 27, 'MANIFOLD', 'IN HG'), c[4], r1, w)}
+      ${box(136, 260, 74, 30)}${green(150)}${green(165)}${green(180)}<path d="M197 265V284" stroke="#565d68" stroke-width="3" stroke-linecap="round"/><circle cx="197" cy="281" r="5.5" fill="#e8edf2" stroke="#0b0d10" stroke-width="1.5"/><circle cx="197" cy="281" r="1.8" fill="#565d68"/>
+      <rect y="${y0}" width="400" height="${430 - y0}" fill="#eef4fb"/>${sideOn(`translate(74 ${y0 + 6}) scale(.76)`, 2.4)}
+      <circle cx="331" cy="${y0 + 15}" r="17" fill="url(#${lit})"/><path d="M326.5 ${y0 + 17.5}v-3a4.5 4.5 0 0 1 9 0v3z" fill="#e8251a" stroke="${INK}" stroke-width="1.2"/>
+      <path d="M280 ${y0 + 61}L286 ${y0 + 39}" stroke="${INK}" stroke-width="1.5" stroke-linecap="round"/><rect x="266" y="${y0 + 61}" width="17" height="10" rx="2" fill="#ff8a00" stroke="${INK}" stroke-width="1.3"/>
+      <path d="M274.5 ${y0 + 71}V${y0 + 96}M119 ${y0 + 39}L187 ${y0 + 51}" stroke="${O}" stroke-width="2"/><circle cx="187" cy="${y0 + 51}" r="3.2" fill="${O}"/>
+      <g ${TEXT}>${name(c[0], 159, 'Airspeed')}${name(c[2], 159, 'Altimeter')}${name(c[3], 159, 'Tachometer')}${name(c[4], 159, 'Manifold')}${name(c[4], 174, 'pressure')}
+      ${name(8, 252, 'Faded: not on the day VFR list', { a: 'start', s: 12.5, c: '#c9d1db', w: 500 })}${name(34, 280, 'Landing gear', { a: 'start' })}${name(244, 32, 'Magnetic compass', { a: 'start', c: INK })}
+      ${box(223, 182, 171, 111)}${row(199, 'O', 'Oil pressure')}${bar(358, 199, .5)}${row(225, 'O', 'Oil temperature')}${bar(358, 225, .6)}${row(251, 'T', 'Temp (coolant)')}${bar(358, 251, .45)}${row(277, 'F', 'Fuel')}${tank(310, 277, .85, 'L')}${tank(358, 277, .75, 'R')}
+      ${tag(18, 84, 'A')}${tag(162, 84, 'A')}${tag(242, 84, 'T')}${tag(322, 84, 'M')}${tag(146, 27, 'M')}${tag(18, 275, 'L')}
+      ${tag(18, y0 + 37, 'S')}${name(34, y0 + 42, 'Safety belts', { a: 'start', c: INK })}${name(290, y0 + 20, 'Anticollision light', { a: 'end', c: INK })}${tag(306, y0 + 15, 'A')}${tag(274.5, y0 + 107, 'E')}${name(291, y0 + 112, 'ELT', { a: 'start', c: INK })}</g>`,
+      'The equipment required for VFR by day, with the letters of ATOMATOFLAMES: airspeed indicator, tachometer, oil pressure, manifold pressure, altimeter, temperature, oil temperature, fuel, landing gear, anticollision light, magnetic compass, ELT and safety belts');
+  }
+
   const FN = {
-    altimeter, asi, ai, tc, hi, vor, papi, vasi, sign, markings, airspace, chart, pattern, incidence, front, navlights, taxiwind, lightgun,
+    altimeter, asi, ai, tc, hi, vor, papi, vasi, sign, markings, airspace, chart, pattern, incidence, dayvfr, front, navlights, taxiwind, lightgun,
     radio, sight, flight, datakey, readback, tail, taxi, takeoff, clock, xpdr, arrive, vacate, ctaf,
   };
   function render(spec) {

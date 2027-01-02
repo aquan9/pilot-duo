@@ -92,9 +92,25 @@ Q: Your magnetic course is **265°**. Which VFR cruising altitudes may you use a
 A: **Even thousands + 500**: 4,500, 6,500, 8,500 ft and so on.
 R: 14 CFR 91.159
 
-Q: What instruments and equipment are required for **VFR day** flight? (TOMATO FLAMES)
-A: **T**achometer for each engine, **O**il pressure gauge, **M**anifold pressure gauge (for each altitude engine), **A**ltimeter, **T**emperature gauge (liquid-cooled engines), **O**il temperature gauge (air-cooled engines), **F**uel gauge for each tank, **L**anding gear position indicator (retractable), **A**irspeed indicator, **M**agnetic compass, **E**LT (if required), **S**eat belts (and shoulder harnesses where required). Plus **anticollision lights** for airplanes certificated after March 11, 1996.
-R: 14 CFR 91.205(b)
+Q: What instruments and equipment are required for **VFR day** flight? (ATOMATOFLAMES)
+A: - **A**irspeed indicator
+- **T**achometer for each engine
+- **O**il pressure gauge
+- **M**anifold pressure gauge (altitude engines)
+- **A**ltimeter
+- **T**emperature gauge (liquid-cooled)
+- **O**il temperature gauge (air-cooled)
+- **F**uel gauge for each tank
+- **L**anding gear position indicator (retractable)
+- **A**nticollision lights (small airplanes certificated after March 11, 1996)
+- **M**agnetic compass
+- **E**LT (if required by 91.207)
+- **S**afety belts (and shoulder harnesses where required)
+B: svg:dayvfr
+N: The same list as **TOMATO FLAMES**, plus an A for the anticollision lights.
+An **altitude engine** makes its rated takeoff power from sea level up to a higher altitude, as turbocharged and supercharged engines do. A constant-speed propeller alone doesn't make it one, but that airplane's own equipment list may still require the gauge.
+R: 14 CFR 91.205(b); 14 CFR 1.1 (altitude engine)
+ID: u19-5a1845
 
 Q: What equipment is added for **VFR night**? (FLAPS)
 A: **F**uses (a spare set, if fuses are used), **L**anding light (if flying for hire), **A**nticollision lights, **P**osition lights, and an adequate **S**ource of electrical power.

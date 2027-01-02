@@ -75,7 +75,7 @@ Q: Examiner question: "Is this airplane **airworthy**, and how do you know?"
 A: - Documents on board: **ARROW**
 - Required **inspections** current (annual, 100-hour if used for hire, ELT, transponder)
 - **ADs** complied with
-- Required **equipment** working (TOMATO FLAMES, FLAPS at night), and any inoperative equipment handled under **91.213**
+- Required **equipment** working (ATOMATOFLAMES, FLAPS at night), and any inoperative equipment handled under **91.213**
 - A **preflight** shows it's in condition for safe flight
 B: faa:9-9
 R: 14 CFR 91.7, 91.203, 91.205, 91.213, 91.409
