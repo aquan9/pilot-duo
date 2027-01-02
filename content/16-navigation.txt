@@ -123,10 +123,19 @@ Q: Where are you relative to the VOR station?
 F: svg:vor obs=180 dev=0 flag=to
 A: On the **360° radial**: **north** of the station. A heading of about 180° would take you to it (TO flag, needle centered).
 
+Q: Where are you relative to the VOR station?
+F: svg:vor obs=320 dev=0 flag=to
+A: On the **140° radial**: **southeast** of the station. A heading of about 320° would take you to it (TO flag, needle centered).
+N: With a TO flag you are on the radial opposite the course you set: 320 − 180 = 140.
+
 Q: You are heading about **270°**. What does this VOR indicator tell you?
 F: svg:vor obs=270 dev=-3 flag=to
 A: The **course is to your left**: you are about **6° off** (3 dots × 2°). Turn **left** toward the needle to intercept, then correct for wind.
 N: With the course set close to your heading, the needle points toward the course. Setting the course opposite your heading gives reverse sensing.
+
+Q: You are flying **away from the station**, heading about **030°**. What does this VOR indicator tell you?
+F: svg:vor obs=030 dev=2 flag=from
+A: The **course is to your right**: you are about **4° left** of the 030° radial (2 dots × 2°). Turn **right** toward the needle, then correct for wind.
 
 Q: What does this VOR indicator tell you?
 F: svg:vor obs=045 dev=0 flag=off
