@@ -32,6 +32,16 @@ F: svg:altimeter alt=7860 set=29.85
 A: **7,860 feet**.
 N: The short pointer is near 8 but not past it, so it is 7,000-something; the long pointer reads 860.
 
+Q: Read this altimeter.
+F: svg:altimeter alt=2950 set=30.05
+A: **2,950 feet**.
+N: The short pointer is almost on 3, but the long one reads 950, so you haven't reached 3,000 yet. Readings like this are easy to get 1,000 feet wrong.
+
+Q: Read this altimeter.
+F: svg:altimeter alt=14500 set=30.01
+A: **14,500 feet**.
+N: The thin pointer is past 1 (10,000), the short one halfway between 4 and 5 (4,000s), and the long one on 5 (500). The striped flag is hidden, so you are above 10,000 ft.
+
 Q: What do you set in the altimeter's **Kollsman window**?
 A: The **altimeter setting** (local pressure corrected to sea level), in inches of mercury or hectopascals. Then the altimeter reads height above **mean sea level**.
 B: faa:8-2
@@ -71,6 +81,44 @@ A: **Trend** (climbing or descending) immediately, and the **rate** in feet per 
 B: faa:8-5
 ID: u08-235b5e
 
+Q: Read this vertical speed indicator.
+F: svg:vsi fpm=500 max=4000
+A: **A climb at 500 feet per minute (fpm).**
+B: svg:vsi fpm=500 max=4000 lab=1
+N: The **0 on the left** is level flight. Needle above it: you are climbing. Below it: descending. This dial counts in **thousands**, so .5 is 500.
+
+Q: Read this vertical speed indicator.
+F: svg:vsi fpm=0
+A: **Level flight**: 0 feet per minute, no climb and no descent.
+
+Q: Read this vertical speed indicator.
+F: svg:vsi fpm=-500
+A: **A descent at 500 feet per minute.**
+B: svg:vsi fpm=-500 lab=1
+N: This dial counts in **hundreds**, so 5 is 500. Others count in thousands, so read the small print on the dial.
+
+Q: Read this vertical speed indicator.
+F: svg:vsi fpm=700
+A: **A climb at 700 feet per minute.**
+B: svg:vsi fpm=700 lab=1
+N: The needle is two small marks past 5, and each small mark is 100 feet per minute.
+
+Q: Read this vertical speed indicator.
+F: svg:vsi fpm=-1500 max=4000
+A: **A descent at 1,500 feet per minute.**
+B: svg:vsi fpm=-1500 max=4000 lab=1
+N: The needle is on the down side, halfway between 1 and 2. This dial counts in thousands.
+
+Q: You are **parked** with the engine running, and the vertical speed indicator shows this. What do you do about it?
+F: svg:vsi fpm=100
+A: On the ground it should read **0**, but it shows a climb of **100 fpm**. **Use that mark as your zero** in flight: level flight will read 100.
+N: Check it before you leave the ramp and again just before takeoff. Normally the needle is on zero or very close to it.
+
+Q: You are at **5,500 ft** and want to go down to **1,500 ft**. At the rate shown, how long will it take?
+F: svg:vsi fpm=-500 max=4000
+A: **8 minutes**: 4,000 feet to lose ÷ 500 feet per minute.
+N: At a groundspeed of 120 knots you cover 2 NM a minute, so start down about **16 NM** before you need to be there.
+
 Q: How does the **airspeed indicator** work?
 A: It measures the difference between **pitot (ram) pressure and static pressure**. The faster the airplane, the bigger the difference.
 B: faa:8-7
@@ -100,6 +148,21 @@ A: **40 knots: VS0**, the power-off stall speed in the **landing configuration**
 Q: What speed does the arrow point to, and what is it called?
 F: svg:asi mark=vfe
 A: **85 knots: VFE**, the **maximum flap extended speed**, at the top of the white arc.
+
+Q: Read this airspeed indicator. Which range are you in?
+F: svg:asi kts=110
+A: **110 knots**, in the **green arc**: the normal operating range.
+N: Each small mark is 5 knots.
+
+Q: Read this airspeed indicator. Which range are you in?
+F: svg:asi kts=150
+A: **150 knots**, in the **yellow arc**: the caution range. Fly this fast **only in smooth air**.
+N: If the air gets bumpy, slow down. In strong turbulence, fly at VA (maneuvering speed) or slower.
+
+Q: You want to extend **full flaps**. Are you slow enough?
+F: svg:asi kts=70
+A: **Yes.** At **70 knots** you are inside the **white arc**, below its top end: **VFE**, 85 knots here.
+N: Many airplanes allow the first step of flaps at a higher speed. See the POH.
 
 Q: Which important V-speeds are **not marked** on a light airplane's airspeed indicator?
 A: **VA** (maneuvering speed), **VX** (best angle of climb), **VY** (best rate of climb) and landing gear speeds **VLO/VLE**. Find them in the POH.
@@ -137,10 +200,17 @@ A: Cabin pressure is slightly lower than outside, so the **altimeter reads a lit
 B: faa:8-1
 
 Q: Which two properties of a **gyroscope** do flight instruments use?
-A: **Rigidity in space** (it keeps its position) and **precession** (a force on it is felt 90° ahead in the direction of rotation).
+A: - **Rigidity in space**: a spinning gyro keeps its position. The **attitude indicator** and **heading indicator** use it.
+- **Precession**: a force on the gyro is felt 90° ahead in the direction of rotation. The **turn coordinator** uses it.
 B: faa:8-18
 B: faa:8-19
 ID: u08-93972d
+
+Q: Which **gyroscopic principle** keeps the **attitude indicator** and the **heading indicator** steady?
+A: **Rigidity in space**: their spinning gyros **keep their position** while the airplane pitches, banks and turns around them.
+B: faa:8-23
+B: faa:8-25
+N: The **turn coordinator** uses the other principle, **precession**. Turning the airplane pushes on its gyro, and the gyro tilts to show how fast you are turning.
 
 Q: In a typical light airplane, which instruments run on the **vacuum system**?
 A: The **attitude indicator** and the **heading indicator**. The **turn coordinator** is usually **electric**, so a vacuum failure leaves you a working turn instrument.
@@ -148,19 +218,44 @@ B: faa:8-20
 N: Check the suction gauge during runup, typically 4.5 to 5.5 in Hg (see the POH).
 ID: u08-6d50a7
 
+Q: You see this on the **suction gauge** in flight. Which instruments do you stop trusting?
+F: svg:suction hg=3
+A: The **attitude indicator** and the **heading indicator**. At about **3 in Hg**, below the green range of 4.5 to 5.5, their gyros slow down and the readings become wrong.
+B: faa:8-20
+N: Both usually run on the vacuum pump. The turn coordinator is usually electric, so it still works.
+
 Q: Read this attitude indicator: bank and pitch?
 F: svg:ai bank=30 pitch=0
 A: **30° right bank, nose level**: a level right turn.
 N: The miniature airplane stays fixed; the horizon tilts. The bank pointer at the top is on the 30° mark.
+B: svg:ai bank=30 pitch=0 lab=1
 B: faa:8-23
 
 Q: Read this attitude indicator: bank and pitch?
 F: svg:ai bank=-20 pitch=5
 A: **About 20° left bank with the nose 5° up**: a climbing left turn.
+B: svg:ai bank=-20 pitch=5 lab=1
 
 Q: Read this attitude indicator: bank and pitch?
 F: svg:ai bank=0 pitch=-5
 A: **Wings level, nose 5° down**: a straight descent.
+B: svg:ai bank=0 pitch=-5 lab=1
+
+Q: Read this attitude indicator: bank and pitch?
+F: svg:ai bank=45 pitch=0
+A: **45° right bank, nose level**: a steep, level right turn.
+B: svg:ai bank=45 pitch=0 lab=1
+N: The marks at the top are at 10°, 20°, 30°, 45°, 60° and 90°. The ones at 30° and 60° are longer.
+
+Q: Read this attitude indicator: bank and pitch?
+F: svg:ai bank=-30 pitch=-10
+A: **30° left bank, nose 10° down**: a descending left turn.
+B: svg:ai bank=-30 pitch=-10 lab=1
+
+Q: How do you tell **which way** the airplane is banked from the attitude indicator?
+A: Compare the **miniature airplane** with the **horizon**. The wing that is below the horizon is the low wing, and you are banked to **that side**.
+B: svg:ai bank=-20 pitch=0
+N: Use the scale at the top only for **how many degrees**. Here its pointer moves to the right in a left bank. On other attitude indicators it moves to the left.
 
 Q: What does the **turn coordinator** show?
 A: **Rate of roll and rate of turn** (the miniature airplane) and **coordination** (the ball in the inclinometer). It gives **no pitch information**.
@@ -179,18 +274,48 @@ A: A **standard-rate right turn**, **coordinated** (ball centered). Nothing to f
 Q: Read this turn coordinator. What is happening, and how do you fix it?
 F: svg:tc turn=1 ball=0.85
 A: A right turn with the ball to the **inside** of the turn: a **slip**. Add **right rudder** ("step on the ball"), or reduce the bank.
+B: svg:tc turn=1 ball=0.85 lab=1
 B: faa:8-22
 
 Q: Read this turn coordinator. What is happening, and how do you fix it?
 F: svg:tc turn=1 ball=-0.85
 A: A right turn with the ball to the **outside** of the turn: a **skid**. Ease off the **right rudder** (or add left rudder) to center the ball.
+B: svg:tc turn=1 ball=-0.85 lab=1
 B: faa:8-22
+
+Q: Read this turn coordinator. What is happening, and how do you fix it?
+F: svg:tc turn=-1 ball=0
+A: A **standard-rate left turn**, **coordinated** (ball centered). Nothing to fix.
+N: At this rate, a 90° turn takes 30 seconds.
+
+Q: Read this turn coordinator. What is happening, and how do you fix it?
+F: svg:tc turn=-1 ball=0.85
+A: A left turn with the ball to the **outside** of the turn: a **skid**. Ease off the **left rudder** (or add right rudder) to center the ball.
+B: svg:tc turn=-1 ball=0.85 lab=1
+
+Q: You are **climbing straight ahead at full power** and see this. What do you do?
+F: svg:tc turn=0 ball=0.85
+A: Add **right rudder** until the ball is centered ("step on the ball").
+B: svg:tc turn=0 ball=0.85 lab=1
+N: At high power and low airspeed the airplane wants to **yaw left** (torque, P-factor, spiraling slipstream), so a climb takes right rudder.
+R: PHAK ch. 5, 8
 
 Q: What heading does this heading indicator show?
 F: svg:hi hdg=240
 A: **240°**.
 N: The numbers drop the last zero: "24" means 240°. Read the heading under the index at the top.
 B: faa:8-25
+
+Q: What heading does this heading indicator show?
+F: svg:hi hdg=75
+A: **075°**.
+N: It is halfway between 6 (060°) and E (090°). The long marks are 10° apart, with a short one every 5° between them.
+
+Q: What is the **reciprocal** (the opposite direction) of the heading shown?
+F: svg:hi hdg=310
+A: **130°**. You can read it at the **bottom** of the dial, opposite 310°.
+B: svg:hi hdg=310 lab=1
+N: In your head: subtract 200 and add 20 (310 − 200 + 20 = 130). Below 180°, add 200 and subtract 20.
 
 Q: Why must the **heading indicator** be reset to the magnetic compass in flight?
 A: Because of **precession** (bearing friction), it **drifts**. Check and reset it about every **15 minutes**, in straight-and-level, unaccelerated flight.
@@ -219,6 +344,18 @@ A: Only in **straight, level, unaccelerated flight**. Read it after the card set
 B: faa:8-32
 ID: u08-57fc91
 
+Q: What heading does this magnetic compass show?
+F: svg:compass hdg=110
+A: **110°**. Read it under the line in the middle, the **lubber line**.
+B: svg:compass hdg=110 lab=1
+N: You look at the **back of the card**, so it seems to run backward: **higher headings are on the left**. From 12 (120°), one long mark to the right is 110°.
+
+Q: What heading does this magnetic compass show?
+F: svg:compass hdg=340
+A: **340°**.
+B: svg:compass hdg=340 lab=1
+N: 33 (330°) is on the right and N (360°) on the left. The line is one long mark (10°) from 33, on the side of N.
+
 Q: In a glass cockpit, what replaces the gyros and the pitot-static mechanisms?
 A: An **AHRS** (attitude and heading reference system) provides attitude and heading, and an **air data computer (ADC)** turns pitot and static pressure into airspeed, altitude and vertical speed.
 B: faa:8-12
@@ -228,3 +365,20 @@ Q: What should the instruments do in a **taxi turn** before flight?
 A: The **turn coordinator** shows a turn with the **ball moving outward** (to the outside of the turn); the **heading indicator and compass** turn the correct way; the **attitude indicator** stays steady (no more than about 5° of bank).
 B: faa:8-21
 R: PHAK ch. 8; AFH ch. 2
+
+
+Q: Read the whole panel. What is the airplane doing?
+F: svg:panel kts=110 alt=4500 hdg=270
+A: Flying **straight and level**: 110 knots at 4,500 feet, heading 270° (west).
+B: svg:panel kts=110 alt=4500 hdg=270 lab=1
+N: Every instrument agrees: wings and nose level, no turn, vertical speed 0.
+
+Q: Read the whole panel. What is the airplane doing?
+F: svg:panel kts=75 bank=-12 pitch=10 alt=2300 turn=-1 hdg=60 fpm=700
+A: A **climbing left turn** at **standard rate**: 75 knots, going up at 700 feet per minute through 2,300 feet, now heading 060°.
+B: svg:panel kts=75 bank=-12 pitch=10 alt=2300 turn=-1 hdg=60 fpm=700 lab=1
+
+Q: Read the whole panel. What is the airplane doing?
+F: svg:panel kts=90 pitch=-2.5 alt=3200 hdg=180 fpm=-500
+A: A **straight descent**: 90 knots, going down at 500 feet per minute through 3,200 feet, heading 180° (south).
+B: svg:panel kts=90 pitch=-2.5 alt=3200 hdg=180 fpm=-500 lab=1

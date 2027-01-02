@@ -29,6 +29,11 @@ ID: u07-3869af
 Q: On an airplane with a **fixed-pitch propeller**, which instrument shows engine power?
 A: The **tachometer (RPM)**.
 
+Q: Read this tachometer.
+F: svg:tach rpm=2400
+A: **2,400 RPM**, in the **green arc**: the normal operating range.
+N: The dial counts in **hundreds**: 25 means 2,500, and the needle is one small mark (100 RPM) below it. The red line is the maximum, 2,700 here. The counter adds up engine hours; its white drum shows tenths.
+
 Q: On an airplane with a **constant-speed propeller**, which instruments show power?
 A: The **manifold pressure gauge** (set with the throttle) and the **tachometer** (RPM, set with the propeller control).
 B: faa:7-9
@@ -127,6 +132,11 @@ A: To check for **water and sediment**, which settle at the low points because t
 Q: How can you reduce **condensation** in fuel tanks overnight?
 A: **Fill the tanks** after the last flight of the day, leaving less air (and moisture) in them.
 
+Q: Read these fuel gauges. How far can you trust them?
+F: svg:fuel l=7.5 r=12.5
+A: **About 7 to 8 gallons** in the left tank and **12 to 13** in the right. But a fuel gauge only has to be accurate when it reads **empty**.
+N: Before every flight, look into the tanks and compare what you see with the gauges.
+
 Q: What is the difference between a **gravity-feed** and a **fuel-pump** fuel system?
 A: In a **gravity-feed** system (most high-wing airplanes) fuel flows down from the wing tanks. A **fuel-pump** system (low-wing airplanes) uses an **engine-driven pump** plus an **electric boost pump** for starting and as a backup.
 B: faa:7-30
@@ -152,6 +162,17 @@ Q: Name common causes of **high oil temperature** in flight.
 A: **Low oil quantity**, long climbs at **high power and low airspeed**, a **too-lean mixture**, closed cowl flaps and hot weather.
 B: faa:7-17
 
+Q: Read these oil gauges. Is everything normal?
+F: svg:oil temp=180 press=70
+A: **Yes.** Oil temperature is about **180 °F** and oil pressure about **70 psi**, both in the **green**.
+N: The red marks are limits: the highest temperature, and the lowest and highest pressure. Your airplane's POH gives its numbers.
+
+Q: In cruise, the oil gauges change to this. What is happening, and what do you do?
+F: svg:oil temp=245 press=10
+A: The pressure is **below its red line** and the temperature is **at its red line**: the engine is probably **losing oil** and may **fail soon**. **Reduce power**, pick a place for a **forced landing** and **land as soon as possible**.
+N: Low pressure with a normal temperature can also be a faulty gauge or relief valve. Land as soon as possible in that case too.
+R: AFH ch. 18; POH
+
 Q: How is a typical light airplane engine **cooled**, and what can the pilot do if it runs hot?
 A: By **outside air** flowing over the finned cylinders inside the cowling, helped by the oil. If hot: **open cowl flaps**, **increase airspeed** (shallower climb), **enrich the mixture** and **reduce power**.
 
@@ -169,6 +190,13 @@ A: Whether the **battery is charging or discharging**. A **positive** reading me
 B: faa:7-35
 N: A loadmeter instead shows how much load the alternator is carrying.
 ID: u07-245bc2
+
+Q: Read this ammeter. What does it mean in flight?
+F: svg:ammeter amps=-20
+A: **−20 amps: a discharge.** The battery is supplying the electrical load, so the **alternator has probably failed**. **Turn off what you don't need** and **land as soon as practical**.
+B: faa:7-35
+N: On the plus side, the alternator is charging the battery.
+R: PHAK ch. 7; AFH ch. 18
 
 Q: What protects the electrical circuits from overload?
 A: **Circuit breakers or fuses**. A popped breaker may be reset once if the POH allows; repeated tripping means a fault.
