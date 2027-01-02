@@ -169,6 +169,20 @@ A: **Reduce power**, **level the wings**, then **raise the nose** smoothly to le
 B: faa:afh-5-18
 R: AFH ch. 4; Instrument Flying Handbook
 
+Q: You look up from your chart and see this. What is the airplane doing, and how do you recover?
+F: svg:panel kts=150 bank=-45 pitch=-15 alt=3400 turn=-1.6 hdg=200 fpm=-2000
+A: **Nose low in a diving left turn**, already at 150 knots. **Reduce power**, **level the wings**, then **raise the nose** smoothly to level flight.
+B: svg:panel kts=150 bank=-45 pitch=-15 alt=3400 turn=-1.6 hdg=200 fpm=-2000 lab=1
+N: The clues: high airspeed, a fast descent, and the horizon high and tilted on the attitude indicator.
+R: AFH ch. 4; Instrument Flying Handbook, ch. 7
+
+Q: You look up from your chart and see this. What is the airplane doing, and how do you recover?
+F: svg:panel kts=50 bank=25 pitch=20 alt=4300 turn=1.6 hdg=330 fpm=900
+A: **Nose high in a climbing right turn**, down to 50 knots and **close to a stall**. **Add power**, **lower the nose** and **level the wings**, in that order but almost together.
+B: svg:panel kts=50 bank=25 pitch=20 alt=4300 turn=1.6 hdg=330 fpm=900 lab=1
+N: The clues: low airspeed, a climb, and the horizon far below the miniature airplane.
+R: AFH ch. 4; Instrument Flying Handbook, ch. 7
+
 Q: You inadvertently fly into clouds. How do you make a **180° turn** back to VFR?
 A: Focus on the **instruments** (attitude indicator first), make a **standard-rate turn** (about **1 minute** for 180°) at a constant altitude, and ask ATC for help.
 B: faa:afh-18-13

@@ -40,6 +40,13 @@ A: Low reading on the **suction gauge**; the **attitude and heading indicators**
 B: faa:8-20
 R: AFH ch. 18; PHAK ch. 8
 
+Q: In cruise, the panel **stays like this**. Which instrument do you doubt, and what do you do?
+F: svg:panel kts=105 bank=25 pitch=-3 alt=3500 hdg=90 bad=ai_hi
+A: The **attitude indicator**. It shows a descending right turn, but the other five agree on **straight and level**. Check the **suction gauge**. If it is low, **cover the attitude and heading indicators** and fly with the other instruments and the compass.
+B: svg:panel kts=105 bank=25 pitch=-3 alt=3500 hdg=90 bad=ai_hi lab=1
+N: The heading indicator looks fine here, but its gyro usually runs on the same vacuum pump, so it will drift.
+R: AFH ch. 18; Instrument Flying Handbook, ch. 11
+
 Q: A **door pops open** in flight. What should you do?
 A: **Fly the airplane** first. An open door is usually just noisy and drafty. **Don't unbuckle** to close it; land when practical and close it on the ground.
 R: AFH ch. 18

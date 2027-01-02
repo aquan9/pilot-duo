@@ -36,6 +36,11 @@
     return `<g transform="rotate(${f1(a)} ${cx} ${cy})"><path d="M${cx - w / 2} ${cy + (tail || 14)}L${cx - w / 2} ${cy - len + w}L${cx} ${cy - len}L${cx + w / 2} ${cy - len + w}L${cx + w / 2} ${cy + (tail || 14)}Z" fill="${col || '#f4f4f4'}" stroke="#000" stroke-width=".6"/></g>`;
   }
   const hub = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="9" fill="#222" stroke="#666" stroke-width="1.5"/><circle cx="${cx}" cy="${cy}" r="3" fill="#888"/>`;
+  // An arrow along the rim of a round instrument, from the angle a1 to a2: how far a needle or pointer has moved.
+  function sweep(a1, a2) {
+    const s = Math.sign(a2 - a1), a = a1 + s * 1.5, b = a2 - s * 5, [x, y] = pt(130, 130, 119, a2);
+    return `<path d="${arc(130, 130, 119, Math.min(a, b), Math.max(a, b))}" stroke="#ff4f00" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 0L-8 -14H8Z" fill="#ff4f00" transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a2 - s * 90)})"/>`;
+  }
   const pointer = (x, y, ang, col) =>
     `<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang)})"><path d="M0 0l-11 -22h22z" fill="${col || '#ff4f00'}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></g>`;
 
@@ -114,6 +119,8 @@
   }
 
   /* ---------------- attitude indicator ---------------- */
+  // bank: degrees, plus to the right; pitch: degrees, plus up. lab=1 marks the bank on the scale at the top, and the
+  // pitch as the distance from the horizon to the miniature airplane.
   function ai(p) {
     const bank = +p.bank || 0, pitch = +p.pitch || 0, cx = 130, cy = 130, R = 100, k = 3.2;
     const c = id('aic'), sky = id('sky'), gnd = id('gnd');
@@ -146,11 +153,14 @@
         <path d="M${cx} ${cy - R + 1}l-7 -0.1 7 11 7 -11z" fill="#fff"/>
       </g>
       <path d="M${cx - 70} ${cy}h44l10 10 10 -10M${cx + 70} ${cy}h-44l-10 10 -10 -10" stroke="#ffb000" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
-      <circle cx="${cx}" cy="${cy}" r="4.5" fill="#ffb000"/>`,
+      <circle cx="${cx}" cy="${cy}" r="4.5" fill="#ffb000"/>` +
+      (p.lab && pitch ? `<g transform="rotate(${-bank} ${cx} ${cy})" fill="none" stroke-linecap="round"><path d="M${cx - 12} ${f1(cy + pitch * k)}h24M${cx} ${f1(cy + pitch * k)}V${cy}" stroke="#fff" stroke-width="7"/><path d="M${cx - 12} ${f1(cy + pitch * k)}h24M${cx} ${f1(cy + pitch * k)}V${cy}" stroke="#ff4f00" stroke-width="4"/></g>` : '') + (p.lab && bank ? sweep(0, -bank) : ''),
       'Attitude indicator');
   }
 
   /* ---------------- turn coordinator ---------------- */
+  // turn: 1 is a standard-rate turn to the right, -1 to the left; ball: -1 (left end) to 1 (right end).
+  // lab=1 names the rudder that centers the ball.
   function tc(p) {
     const turn = +p.turn || 0, ball = Math.max(-1, Math.min(1, +p.ball || 0)), cx = 130, cy = 120, R = 106;
     const plane = `<g transform="rotate(${turn * 20} ${cx} ${cy})" fill="#fff">
@@ -164,14 +174,17 @@
       <text x="${pt(cx, cy, 70, 122)[0]}" y="${pt(cx, cy, 70, 122)[1] + 6}" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">R</text>
       <text x="${cx}" y="62" font-size="9.5" fill="#ccc" text-anchor="middle">TURN COORDINATOR</text>
       <text x="${cx}" y="160" font-size="10" fill="#ccc" text-anchor="middle">2 MIN</text>
-      <text x="${cx}" y="226" font-size="7.5" fill="#999" text-anchor="middle">NO PITCH INFORMATION</text>` + plane +
+      ${p.lab && ball ? '' : `<text x="${cx}" y="226" font-size="7.5" fill="#999" text-anchor="middle">NO PITCH INFORMATION</text>`}` + plane +
       `<path d="M${cx - 52} 182 Q${cx} 196 ${cx + 52} 182 L${cx + 52} 200 Q${cx} 214 ${cx - 52} 200Z" fill="#e8edf2" stroke="#9aa" stroke-width="1"/>
        <path d="M${cx - 9} 184v24M${cx + 9} 184v24" stroke="#222" stroke-width="1.6"/>
-       <circle cx="${f1(bx)}" cy="${f1(by + 7)}" r="8.5" fill="#111"/><circle cx="${f1(bx - 2.5)}" cy="${f1(by + 4.5)}" r="2.2" fill="#666"/>`,
+       <circle cx="${f1(bx)}" cy="${f1(by + 7)}" r="8.5" fill="#111"/><circle cx="${f1(bx - 2.5)}" cy="${f1(by + 4.5)}" r="2.2" fill="#666"/>` +
+      (p.lab && ball ? `<path d="M${f1(bx - Math.sign(ball) * 11)} ${f1(by + 7)}H${cx + Math.sign(ball) * 5}" stroke="#ff4f00" stroke-width="4"/><path d="M${cx - Math.sign(ball) * 5} ${f1(by + 6)}l${Math.sign(ball) * 11} -6.5v13z" fill="#ff4f00"/>
+        <text x="${cx}" y="229" ${TEXT} font-size="15" font-weight="700" fill="#ffa64d" text-anchor="middle">${ball < 0 ? '← left' : 'right'} rudder${ball > 0 ? ' →' : ''}</text>` : ''),
       'Turn coordinator');
   }
 
   /* ---------------- heading indicator ---------------- */
+  // lab=1 points at the reciprocal heading, at the bottom.
   function hi(p) {
     const hdg = +p.hdg || 0, cx = 130, cy = 130, R = 106;
     let card = ticks(cx, cy, 92, 100, 0, 355, 5, 1.4) + ticks(cx, cy, 86, 100, 0, 350, 10, 2.4);
@@ -182,7 +195,7 @@
     }
     return svg(260, 260, bezel(cx, cy, R) + `<g transform="rotate(${-hdg} ${cx} ${cy})">${card}</g>
       <path d="M${cx} ${cy - 104}l-8 -10h16z" fill="#ff8a00" transform="rotate(180 ${cx} ${cy - 109})"/>
-      <g fill="#ff8a00"><rect x="${cx - 2.5}" y="${cy - 34}" width="5" height="58" rx="2"/><rect x="${cx - 30}" y="${cy - 10}" width="60" height="7" rx="3"/><rect x="${cx - 13}" y="${cy + 18}" width="26" height="5" rx="2"/></g>`,
+      <g fill="#ff8a00"><rect x="${cx - 2.5}" y="${cy - 34}" width="5" height="58" rx="2"/><rect x="${cx - 30}" y="${cy - 10}" width="60" height="7" rx="3"/><rect x="${cx - 13}" y="${cy + 18}" width="26" height="5" rx="2"/></g>` + (p.lab ? pointer(cx, cy + 103, 180) : ''),
       'Heading indicator showing ' + hdg);
   }
 
@@ -198,16 +211,129 @@
     }
     let dots = '';
     for (let i = -5; i <= 5; i++) if (i) dots += `<circle cx="${cx + i * 11}" cy="${cy}" r="${Math.abs(i) === 5 ? 3 : 2.6}" fill="none" stroke="#fff" stroke-width="1.6"/>`;
-    const nx = cx + dev * 11;
+    const nx = cx + dev * 11, fx = cx + (dev > 0 ? -30 : 30); // the TO/FR flag sits clear of the needle
     const fl = flag === 'off' ? `<rect x="${cx + 16}" y="${cy - 46}" width="36" height="18" fill="#d71920"/><text x="${cx + 34}" y="${cy - 33}" font-size="11" fill="#fff" text-anchor="middle" font-weight="700">OFF</text>`
-      : flag === 'from' ? `<path d="M${cx + 30} ${cy + 46}l-13 -20h26z" fill="#fff"/><text x="${cx + 52}" y="${cy + 40}" font-size="11" fill="#fff" text-anchor="start" font-weight="700">FR</text>`
-        : `<path d="M${cx + 30} ${cy - 46}l-13 20h26z" fill="#fff"/><text x="${cx + 52}" y="${cy - 30}" font-size="11" fill="#fff" text-anchor="start" font-weight="700">TO</text>`;
+      : flag === 'from' ? `<path d="M${fx} ${cy + 46}l-13 -20h26z" fill="#fff"/><text x="${fx}" y="${cy + 22}" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">FR</text>`
+        : `<path d="M${fx} ${cy - 46}l-13 20h26z" fill="#fff"/><text x="${fx}" y="${cy - 14}" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">TO</text>`;
     return svg(260, 260, bezel(cx, cy, R) + `<g transform="rotate(${-obs} ${cx} ${cy})">${card}</g>
       <path d="M${cx} ${cy - 104}l-9 -2 9 14 9 -14z" fill="#ffd000"/><path d="M${cx} ${cy + 104}l-8 2 8 -12 8 12z" fill="#fff"/>
       ${dots}<circle cx="${cx}" cy="${cy}" r="6" fill="none" stroke="#fff" stroke-width="1.6"/>${fl}
       <rect x="${f1(nx - 2.5)}" y="${cy - 70}" width="5" height="140" rx="2" fill="#f4f4f4"/>
       <circle cx="40" cy="222" r="17" fill="#3a3d42" stroke="#888"/><text x="40" y="226" font-size="10" fill="#fff" text-anchor="middle">OBS</text>`,
       'VOR indicator, course ' + obs);
+  }
+
+  /* ---------------- vertical speed indicator ---------------- */
+  // fpm: the reading, minus for a descent. The dial goes to 2,000 fpm and is marked in hundreds; max=4000 draws the kind
+  // in the FAA handbooks, marked in thousands and squeezed above 2,000. lab=1 marks the way from 0 to the reading.
+  function vsi(p) {
+    const k = +p.max === 4000, top = k ? 4000 : 2000, fpm = Math.max(-top, Math.min(top, +p.fpm || 0));
+    const scale = k ? [[0, 0], [500, 20], [1000, 42], [1500, 65], [2000, 89], [2500, 110], [3000, 130], [3500, 150], [4000, 170]] : [[0, 0], [2000, 170]];
+    const ang = v => {
+      const n = Math.abs(v), i = Math.max(1, scale.findIndex(s => s[0] >= n)), [n1, a1] = scale[i - 1], [n2, a2] = scale[i];
+      return -90 + Math.sign(v) * (a1 + (n - n1) * (a2 - a1) / (n2 - n1));
+    };
+    let small = '', long = '';
+    for (const s of [-1, 1]) for (let v = 0; v <= top; v += k && v >= 2000 ? 250 : 100) {
+      const a = ang(s * v), [x1, y1] = pt(130, 130, v % 500 ? 98 : 92, a), [x2, y2] = pt(130, 130, 105, a), d = `M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}`;
+      if (v % 500) small += d; else long += d;
+    }
+    const nums = (k ? [[500, '.5'], [1000, 1], [2000, 2], [3000, 3]] : [[500, 5], [1000, 10], [1500, 15]]).map(([v, t]) => num(t, ang(v)) + num(t, ang(-v))).join('');
+    const side = (t, s) => `<text x="${k ? 99 : 84}" y="${133 - s * (k ? 24 : 18)}">${t}</text>`;
+    return svg(260, 260, bezel(130, 130, 106) + `<path d="${small}" stroke="#fff" stroke-width="1.5"/><path d="${long}${arc(130, 130, 103.8, 80, 100)}" stroke="#fff" stroke-width="2.8" fill="none"/>` +
+      num(0, -90) + nums + num(k ? 4 : 20, 90) +
+      `<g fill="#ddd" text-anchor="middle"><text x="134" y="${k ? 92 : 94}" font-size="10.5">VERTICAL SPEED</text><g font-size="8.5"><text x="141" y="162">${k ? 'THOUSAND' : '100 FEET'}</text><text x="141" y="172">${k ? 'FT PER MIN' : 'PER MINUTE'}</text>${side('↑ UP', 1)}${side('↓ DOWN', -1)}</g></g>` +
+      hand(ang(fpm), 92) + hub(130, 130) + (p.lab && fpm ? sweep(-90, ang(fpm)) : ''),
+      'Vertical speed indicator' + (p.lab ? (fpm ? ` showing a ${fpm > 0 ? 'climb' : 'descent'} at ${Math.abs(fpm)} feet per minute` : ' showing level flight') : ''));
+  }
+
+  /* ---------------- engine, fuel, electrical and suction gauges ---------------- */
+  // A number on a round dial: text t at the angle a, in size s, r from the middle.
+  const num = (t, a, s, r) => { s = s || 23; const [x, y] = pt(130, 130, r || 73, a); return `<text x="${f1(x)}" y="${f1(y + s * .35)}" font-size="${s}" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`; };
+  // A needle that narrows toward its tip, so that it doesn't hide the number it points at.
+  const hand = (a, len) => `<path d="M-4 22H4L3.6 -6L1.7 ${16 - len}L0 ${-len}L-1.7 ${16 - len}L-3.6 -6Z" fill="#fff" stroke="#000" stroke-width=".7" transform="translate(130 130) rotate(${f1(a)})"/>`;
+  // A gauge with one needle. The values from..to sit at the angles a1..a2, with a short mark every step and a long one at
+  // each number in n (say: how a number is written, size: its size). green: [low, high]; red: a limit; v: the reading;
+  // t1, t2: the words above and below the middle; extra: anything else, drawn under the needle.
+  function gauge(o) {
+    const one = (o.a2 - o.a1) / (o.to - o.from), ang = v => o.a1 + (v - o.from) * one;
+    const line = (v, r1, r2) => { const [x1, y1] = pt(130, 130, r1, ang(v)), [x2, y2] = pt(130, 130, r2, ang(v)); return `M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}`; };
+    return bezel(130, 130, 106) + (o.green ? `<path d="${arc(130, 130, 99, ang(o.green[0]), ang(o.green[1]))}" stroke="#1fb24a" stroke-width="11" fill="none"/>` : '') +
+      ticks(130, 130, 97, 105, o.a1, o.a2, one * o.step, 1.4) + `<path d="${o.n.map(v => line(v, 92, 105)).join('')}" stroke="#fff" stroke-width="3"/>` +
+      (o.red == null ? '' : `<path d="${line(o.red, 86, 106)}" stroke="#e8251a" stroke-width="7"/>`) + o.n.map(v => num(o.say ? o.say(v) : v, ang(v), o.size)).join('') +
+      `<g font-size="12" fill="#ddd" text-anchor="middle"><text x="130" y="96">${o.t1 || ''}</text><text x="130" y="176">${o.t2 || ''}</text></g>` + (o.extra || '') + hand(ang(o.v), 91) + hub(130, 130);
+  }
+  // Two gauges in one case, as in many trainers: each needle turns about a point at its own side. A side has from, to,
+  // n (the numbers), green [low, high], red [limits], v (the reading) and t (its two lines of words).
+  function twin(left, right, name) {
+    const side = (o, s) => {
+      const px = 130 + s * 68, ang = v => -s * (152 - (v - o.from) / (o.to - o.from) * 124);
+      const line = (v, r1, r2) => { const [x1, y1] = pt(px, 130, r1, ang(v)), [x2, y2] = pt(px, 130, r2, ang(v)); return `M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}`; };
+      const g = (o.green || []).map(ang).sort((a, b) => a - b);
+      return (o.green ? `<path d="${arc(px, 130, 58, g[0], g[1])}" stroke="#1fb24a" stroke-width="9" fill="none"/>` : '') +
+        `<path d="${o.n.map(v => line(v, 53, 63)).join('')}" stroke="#fff" stroke-width="2.6"/><path d="${o.red.map(v => line(v, 51, 65)).join('')}" stroke="#e8251a" stroke-width="5.5"/>` +
+        o.n.map(v => { const [x, y] = pt(px, 130, 40, ang(v)); return `<text x="${f1(x)}" y="${f1(y + 4.6)}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${v}</text>`; }).join('') +
+        `<path d="M0 4L-52 1.5L-63 0L-52 -1.5L0 -4Z" fill="#fff" stroke="#000" stroke-width=".7" transform="translate(${px} 130) rotate(${f1(ang(o.v) + 90)})"/>` +
+        `<path d="M${px - s * 3} 46.3A106 106 0 0 ${s > 0 ? 1 : 0} ${px - s * 3} 213.7Z" fill="#17191c" stroke="#3c4046" stroke-width="1"/>` +
+        `<g fill="#ddd" text-anchor="middle"><text x="${130 + s * 42}" y="58" font-size="13" font-weight="700">${o.t[0]}</text><text x="${130 + s * 42}" y="72" font-size="10.5">${o.t[1]}</text></g>`;
+    };
+    return bezel(130, 130, 106) + side(left, -1) + side(right, 1) + `<text x="130" y="213" font-size="15" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="1">${name}</text>`;
+  }
+  function tach(p) {
+    const rpm = +p.rpm || 0, hrs = String(p.hrs || '1246.8').replace('.', '');
+    const drum = (c, i) => { const last = i === hrs.length - 1, x = 130 + (i - hrs.length / 2) * 13.4; return `<rect x="${f1(x)}" y="157" width="12.6" height="19" rx="1.5" fill="${last ? '#f2f2f2' : '#050607'}" stroke="#6b6e74" stroke-width="1"/><text x="${f1(x + 6.3)}" y="171.3" font-size="13" font-weight="700" fill="${last ? '#111' : '#fff'}" text-anchor="middle">${c}</text>`; };
+    return svg(260, 260, gauge({
+      from: 0, to: 35, a1: -130, a2: 130, step: 1, n: [0, 5, 10, 15, 20, 25, 30, 35], green: [21, 27], red: 27, v: rpm / 100, t1: 'RPM',
+      extra: [...hrs].map(drum).join('') + '<g font-size="8" fill="#bbb" text-anchor="middle"><text x="130" y="106">HUNDREDS</text><text x="130" y="188">HOURS</text></g>',
+    }), 'Tachometer' + (p.lab ? ` showing ${rpm} RPM` : ''));
+  }
+  const suction = p => svg(260, 260, gauge({ from: 0, to: 10, a1: -140, a2: 140, step: .5, n: [0, 2, 4, 6, 8, 10], green: [4.5, 5.5], v: +p.hg || 0, t1: 'SUCTION', t2: 'IN HG' }), 'Suction gauge');
+  const ammeter = p => svg(260, 260, gauge({ from: -60, to: 60, a1: -120, a2: 120, step: 10, n: [-60, -30, 0, 30, 60], say: v => v > 0 ? '+' + v : v < 0 ? '−' + -v : v, size: 20, v: +p.amps || 0, t2: 'AMPS' }), 'Ammeter');
+  const oil = p => svg(260, 260, twin(
+    { from: 75, to: 245, n: [100, 150, 200, 245], green: [100, 245], red: [245], v: +p.temp || 75, t: ['TEMP', '°F'] },
+    { from: 0, to: 115, n: [0, 20, 50, 90, 115], green: [50, 90], red: [20, 115], v: +p.press || 0, t: ['PRESS', 'PSI'] }, 'OIL'), 'Oil temperature and oil pressure gauges');
+  const fuel = p => svg(260, 260, twin(...[['LEFT', p.l], ['RIGHT', p.r]].map(([t, v]) => ({ from: 0, to: 25, n: [0, 5, 10, 15, 20, 25], red: [0], v: +v || 0, t: [t, 'GAL'] })), 'FUEL'), 'Fuel gauges for the left and right tanks');
+
+  /* ---------------- magnetic compass ---------------- */
+  // You look at the back of the card, so higher headings are on the left. lab=1 points that out.
+  function compass(p) {
+    const hdg = +p.hdg || 0, c = id('cpw'), g = id('cps'), names = { 0: 'N', 90: 'E', 180: 'S', 270: 'W' };
+    let marks = '', text = '';
+    for (let b = Math.ceil((hdg - 42) / 5) * 5; b <= hdg + 42; b += 5) {
+      const d = rad(b - hdg), x = f1(130 - 150 * Math.sin(d)), n = (b + 360) % 360;
+      marks += `M${x} ${b % 10 ? 124 : 114}V138`;
+      if (b % 30 === 0) text += `<text transform="translate(${x} 101) scale(${f1(Math.cos(d) * 10) / 10} 1)" font-size="34" font-weight="700" text-anchor="middle">${names[n] || n / 10}</text>`;
+    }
+    const screw = (x, t) => `<circle cx="${x}" cy="174" r="6.5" fill="#5b5f66" stroke="#17191c"/><path d="M${x - 4.6} 174h9.2" stroke="#1d1f22" stroke-width="1.8"/><text x="${x}" y="193" font-size="9" fill="#bbb" text-anchor="middle">${t}</text>`;
+    return svg(260, 212, `<defs><clipPath id="${c}"><rect x="34" y="56" width="192" height="94" rx="14"/></clipPath>
+        <linearGradient id="${g}"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset=".24" stop-color="#000" stop-opacity="0"/><stop offset=".76" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></linearGradient></defs>
+      <rect x="10" y="10" width="240" height="192" rx="30" fill="#2a2c30"/>${screws(14, 14, 232, 184)}<rect x="28" y="50" width="204" height="106" rx="19" fill="#0e0f11" stroke="#4a4e56" stroke-width="1.5"/>
+      <g clip-path="url(#${c})"><rect x="34" y="56" width="192" height="94" fill="#33373d"/><path d="${marks}" stroke="#fff" stroke-width="3"/><g fill="#fff">${text}</g><rect x="34" y="56" width="192" height="94" fill="url(#${g})"/><path d="M130 56V150" stroke="#ff8a00" stroke-width="2.6"/></g>
+      ${screw(104, 'N-S')}${screw(156, 'E-W')}` +
+      (p.lab ? `<g ${TEXT} font-size="15.5" font-weight="700" fill="#ffa64d"><path d="M37 33L49 26V30.5H62V35.5H49V40ZM223 33L211 26V30.5H198V35.5H211V40Z"/><text x="67" y="38.3">higher</text><text x="193" y="38.3" text-anchor="end">lower</text></g>` : ''),
+      'Magnetic compass' + (p.lab ? ` showing a heading of ${hdg} degrees` : ''));
+  }
+
+  /* ---------------- the six flight instruments together ---------------- */
+  // kts, bank, pitch, alt, turn, ball, hdg and fpm are the readings. lab=1 writes them above the instruments instead of the
+  // instruments' names; bad names the ones that have failed (bad=ai_hi), which lab=1 then points out.
+  function panel(p) {
+    const v = k => +p[k] || 0, g = id('six'), bad = (p.bad || '').split(' '), comma = n => String(n).replace(/\B(?=(\d{3})+$)/, ',');
+    const bank = v('bank'), pitch = v('pitch'), turn = v('turn'), fpm = v('fpm'), lr = n => n < 0 ? 'left' : 'right';
+    const all = [
+      ['asi', asi({ kts: p.kts }), 'Airspeed', v('kts') + ' knots'],
+      ['ai', ai(bad.includes('ai') ? { bank, pitch } : p), 'Attitude', [bank && Math.abs(bank) + '° ' + lr(bank), pitch && Math.abs(pitch) + '° ' + (pitch < 0 ? 'down' : 'up')].filter(Boolean).join(', ') || 'Level'],
+      ['alt', altimeter({ alt: p.alt, set: p.set }), 'Altimeter', comma(v('alt')) + ' ft'],
+      ['tc', tc(p), 'Turn coordinator', !turn ? 'Not turning' : Math.abs(turn) > 1.1 ? 'Fast ' + lr(turn) + ' turn' : 'Standard rate ' + lr(turn)],
+      ['hi', hi({ hdg: p.hdg }), 'Heading', String(v('hdg')).padStart(3, '0') + '°'],
+      ['vsi', vsi({ fpm }), 'Vertical speed', !fpm ? '0 fpm' : comma(Math.abs(fpm)) + (Math.abs(fpm) >= 2000 ? '+' : '') + ' fpm ' + (fpm < 0 ? 'down' : 'up')],
+    ];
+    return svg(400, 314, `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#565c65"/><stop offset="1" stop-color="#33373d"/></linearGradient></defs><rect width="400" height="314" rx="14" fill="url(#${g})"/>` +
+      all.map(([k, fig, name, reading], i) => {
+        const x = 70 + i % 3 * 130, y = i < 3 ? 89 : 243, off = p.lab && bad.includes(k);
+        return small(fig, x, y, 126) + (off ? `<circle cx="${x}" cy="${y}" r="56" fill="none" stroke="#ff4f00" stroke-width="4"/>` : '') +
+          `<text x="${x}" y="${y - 69}" ${TEXT} font-size="14.5" font-weight="${p.lab ? 700 : 500}" fill="${off ? '#ff8a5c' : p.lab ? '#ffc27a' : '#d5dbe3'}" text-anchor="middle">${off ? 'Not reliable' : p.lab ? reading : name}</text>`;
+      }).join(''), 'The six flight instruments' + (p.lab ? ': ' + all.map(([k, , name, reading]) => name.toLowerCase() + ' ' + (bad.includes(k) ? 'not reliable' : reading)).join(', ') : ''));
   }
 
   /* ---------------- runway scene with PAPI / VASI ---------------- */
@@ -975,6 +1101,7 @@
     magcheck, fuelfeed, volts, gearhorn, fuelvent,
     altimeter, asi, ai, tc, hi, vor, papi, vasi, sign, markings, airspace, chart, pattern, incidence, dayvfr, front, navlights, taxiwind, lightgun,
     radio, sight, flight, datakey, readback, tail, taxi, takeoff, clock, xpdr, arrive, vacate, ctaf,
+    vsi, tach, oil, fuel, ammeter, suction, compass, panel,
   };
   function render(spec) {
     // spec: "name a=1 b=two"
