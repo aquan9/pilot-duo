@@ -571,10 +571,11 @@
   const TEXT = "font-family=\"'Atkinson Hyperlegible Next', system-ui, sans-serif\"";
   // airplane from above, nose up, about 43 units across
   const plan = (x, y, hdg, k, col) => `<path d="M0 -17C2.2 -17 3 -13 3.2 -8.5L20 -6.5Q21.5 -6.2 21.5 -4.5V-2.2L3.2 -1L1.9 11L8 13.2V15.6L0 15L-8 15.6V13.2L-1.9 11L-3.2 -1L-21.5 -2.2V-4.5Q-21.5 -6.2 -20 -6.5L-3.2 -8.5C-3 -13 -2.2 -17 0 -17Z" transform="translate(${f1(x)} ${f1(y)}) rotate(${hdg}) scale(${k || 1})" fill="${col || '#fff'}" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`;
-  // high-wing airplane from the side, nose to the left, about 310 units long; w is the outline width
+  // high-wing airplane from the side, nose to the left, about 310 units long; w is the outline width; wheels: false
+  // draws them plain, true with hubs, 'up' leaves them out (gear retracted)
   const HULL = 'M44 92Q44 80 60 76L118 68L140 44Q143 41 148 41H204Q212 41 219 46L250 62L332 70Q341 71 341 77T332 85L240 102Q160 112 100 109Q44 108 44 92Z';
   const sideOn = (tf, w, wheels) => `<g${tf ? ` transform="${tf}"` : ''} stroke="${INK}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round">
-        ${wheels ? `<path d="M78 104V124M160 104L174 124" stroke-width="5"/>` : `<path d="M78 104V124M160 104L174 124" stroke-width="${w * 1.2}"/>`}<circle cx="78" cy="131" r="10" fill="#2a2f38"/><circle cx="176" cy="131" r="11" fill="#2a2f38"/>${wheels ? '<circle cx="78" cy="131" r="3.5" fill="#c3c9d1"/><circle cx="176" cy="131" r="4" fill="#c3c9d1"/>' : ''}
+        ${wheels === 'up' ? '' : `<path d="M78 104V124M160 104L174 124" stroke-width="${wheels ? 5 : w * 1.2}"/><circle cx="78" cy="131" r="10" fill="#2a2f38"/><circle cx="176" cy="131" r="11" fill="#2a2f38"/>`}${wheels === true ? '<circle cx="78" cy="131" r="3.5" fill="#c3c9d1"/><circle cx="176" cy="131" r="4" fill="#c3c9d1"/>' : ''}
         <path d="M300 70L322 20Q324 16 329 16H341Q345 16 344.5 21L338 78Z" fill="#fff"/>
         <path d="${HULL}" fill="#fff"/>
         <path d="M46 97Q100 101 160 99T338 80L332 85L240 102Q160 112 100 109Q52 108 46 97Z" fill="${BLUE}" stroke="none"/>
@@ -761,13 +762,14 @@
       ${word(10, 58, '10 miles', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(10, 75, 'out', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(108, 212, 'Downwind', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(118, 385, 'Base', { c: '#fff', h: '#3f5a2a' })}${word(232, 327, 'Final', { a: 'start', c: '#fff', h: '#3f5a2a' })}${word(273, 108, 'Runway clear', { a: 'start', s: 12.5, c: '#fff', h: '#3f5a2a' })}`, 'Traffic pattern for runway 36 at an airport without a tower, with the points where pilots announce their position');
   }
 
+  // One of the round instruments above (260 units wide) drawn small inside another drawing: center x, y and width w.
+  // It goes in a group, not an <svg> inside the <svg>, because the app's size rules for ".fig svg" would hit that one too.
+  const small = (fig, x, y, w, fade) => `<g transform="translate(${x - w / 2} ${y - w / 2}) scale(${w / 260})"${fade ? ` opacity="${fade}"` : ''}>${fig.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`;
+
   /* ---------------- equipment for VFR by day, 14 CFR 91.205(b) ---------------- */
   // Each letter of ATOMATOFLAMES sits on its item. Instruments the rule does not ask for are faded.
   function dayvfr() {
     const O = '#c25a00', k = sky(), pn = id('pnl'), gl = id('glr'), lit = id('lit');
-    // One of the round instruments above (260 units wide) drawn small: center x, y and width w. It goes in
-    // a group, not an <svg> inside the <svg>, because the app's size rules for ".fig svg" would hit that one too.
-    const small = (fig, x, y, w, fade) => `<g transform="translate(${x - w / 2} ${y - w / 2}) scale(${w / 260})"${fade ? ` opacity="${fade}"` : ''}>${fig.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</g>`;
     const num = (t, a, s) => { const [x, y] = pt(130, 130, 73, a); return `<text x="${f1(x)}" y="${f1(y + 8)}" font-size="${s || 23}" font-weight="700" fill="#fff" text-anchor="middle">${t}</text>`; };
     // engine gauge: a number every 5 from n1 to n2, at the angles a1 to a2; green arc lo to hi, red line, needle at v
     const gauge = (n1, n2, a1, a2, lo, hi, red, v, t1, t2) => {
@@ -813,7 +815,164 @@
       'The equipment required for VFR by day, with the letters of ATOMATOFLAMES: airspeed indicator, tachometer, oil pressure, manifold pressure, altimeter, temperature, oil temperature, fuel, landing gear, anticollision light, magnetic compass, ELT and safety belts');
   }
 
+  /* ================= airplane systems, unit 7 ================= */
+  const OK = '#1fb24a', BAD = '#e8251a', HOT = '#ff8a00';
+  // The result under a drawing: a green line for normal, a red one for a fault. w: width of the drawing
+  const verdict = (w, y, ok, t) => `<rect x="4" y="${y}" width="${w - 8}" height="32" rx="10" fill="${ok ? '#e0f4e6' : '#fde6e3'}"/><circle cx="24" cy="${y + 16}" r="9.5" fill="${ok ? '#178a43' : '#c8202f'}"/>
+      <path d="${ok ? `M19.5 ${y + 16.5}l3.3 3.4 6 -7` : `M20.5 ${y + 12.5}l7 7m0 -7l-7 7`}" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${word(41, y + 21, t, { a: 'start', s: 14.5, c: ok ? '#0c5a2b' : '#9c1420' })}`;
+
+  /* ---------------- the magneto check ---------------- */
+  // The ignition switch on BOTH, R and L, the spark plugs that fire, and the RPM. r and l: how far the RPM drops
+  // on the right and on the left magneto. A drop of 0 means that the other magneto keeps firing.
+  function magcheck(p) {
+    const r = +p.r || 0, l = +p.l || 0, full = 1800, max = 175, metal = id('mtl'), fire = id('fir');
+    const over = d => d > max, num = n => String(n).replace(/(\d)(\d{3})$/, '$1,$2');
+    const POS = [['OFF', -80], ['R', -40], ['L', 0], ['BOTH', 40], ['START', 80]];
+    const key = (x, y, on) => `<rect x="${x - 59}" y="${y - 57}" width="118" height="87" rx="12" fill="#2a2c30"/>` +
+      POS.map(([t, a]) => { const [tx, ty] = pt(x, y, 41, a); return `<text x="${f1(tx)}" y="${f1(ty + 4)}" font-size="${t === on ? 13 : 9.5}" font-weight="700" fill="${t === on ? HOT : '#b9c1cc'}" text-anchor="middle">${t}</text>`; }).join('') +
+      `<circle cx="${x}" cy="${y}" r="25" fill="url(#${metal})" stroke="#0d0e10" stroke-width="1.5"/><g transform="rotate(${POS.find(q => q[0] === on)[1]} ${x} ${y})"><rect x="${x - 6.5}" y="${y - 22}" width="13" height="44" rx="6.5" fill="#f4f6f9" stroke="#15171a" stroke-width="1.3"/><path d="M${x} ${y - 19}l4.5 8h-9z" fill="${HOT}"/></g>`;
+    // one cylinder with its two spark plugs, each wired to its own magneto: 'on', 'off', 'weak', or 'hot' (off at the switch, still firing)
+    const side = (x, y, k, t, s) => {
+      const c = { on: NAVY, off: '#c3cad4', weak: '#c8202f', hot: '#c8202f' }[s], w = { on: HOT, off: '#c3cad4', weak: '#c8202f', hot: '#c8202f' }[s], g = s === 'weak' ? .45 : 1;
+      return `<path d="M${x + k * 36} ${y + 1}Q${x + k * 31} ${y - 12} ${x + k * 24} ${y - 7}" fill="none" stroke="${w}" stroke-width="3"${s === 'weak' ? ' stroke-dasharray="4 3"' : ''}/>
+        <g transform="translate(${x + k * 15} ${y + 4}) rotate(${k * 42})"><rect x="-4.5" y="-3" width="9" height="9" rx="1" fill="#8d97a5" stroke="${INK}" stroke-width="1.1"/><rect x="-3" y="-14" width="6" height="11" rx="2" fill="#fff" stroke="${INK}" stroke-width="1.1"/><path d="M0 6v4" stroke="${INK}" stroke-width="1.6"/></g>
+        ${s === 'off' ? '' : `<circle cx="${x + k * 8}" cy="${y + 15}" r="${f1(12 * g)}" fill="url(#${fire})"/><path d="M0 -6L1.5 -1.5 6 0 1.5 1.5 0 6 -1.5 1.5 -6 0 -1.5 -1.5Z" transform="translate(${x + k * 8} ${y + 14}) scale(${g})" fill="#fffbe0"/>`}
+        <circle cx="${x + k * 44}" cy="${y + 8}" r="12" fill="${c}" stroke="#fff" stroke-width="1.5"/><text x="${x + k * 44}" y="${y + 13}" font-size="13.5" font-weight="700" fill="${s === 'off' ? '#6b7684' : '#fff'}" text-anchor="middle">${t}</text>`;
+    };
+    const cylinder = (x, y, sl, sr) => `<path d="M${x - 32} ${y + 32}H${x + 32}M${x - 32} ${y + 39}H${x + 32}M${x - 32} ${y + 46}H${x + 32}M${x - 32} ${y + 53}H${x + 32}" stroke="#8d97a5" stroke-width="2.6"/>
+        <path d="M${x - 22} ${y + 60}V${y + 14}Q${x - 22} ${y + 3} ${x - 10} ${y + 3}H${x + 10}Q${x + 22} ${y + 3} ${x + 22} ${y + 14}V${y + 60}Z" fill="#8d97a5" stroke="${INK}" stroke-width="1.3"/><path d="M${x - 18} ${y + 60}V${y + 15}Q${x - 18} ${y + 7} ${x - 10} ${y + 7}H${x + 10}Q${x + 18} ${y + 7} ${x + 18} ${y + 15}V${y + 60}Z" fill="#fdf3e3"/>
+        <path d="M${x} ${y + 42}V${y + 60}" stroke="#59616d" stroke-width="7"/><rect x="${x - 17.5}" y="${y + 29}" width="35" height="18" rx="2" fill="url(#${metal})" stroke="${INK}" stroke-width="1.2"/><path d="M${x - 17} ${y + 34}h34M${x - 17} ${y + 38}h34" stroke="${INK}" stroke-width=".8"/>${side(x, y, -1, 'L', sl)}${side(x, y, 1, 'R', sr)}`;
+    // the tachometer, zoomed in on the RPM used for the check: green down to the limit, then red
+    const tach = (x, y, d, both) => {
+      const Y = n => y + 14 + (full - n) * .36, v = Y(full - d), bad = !both && (d === 0 || over(d)), up = d > 120;
+      return `<rect x="${x - 57}" y="${y}" width="114" height="104" rx="9" fill="#0b0d10" stroke="#5a5e66" stroke-width="1.5"/><path d="M${x - 42} ${Y(full)}V${Y(full - max)}" stroke="${OK}" stroke-width="10"/><path d="M${x - 42} ${Y(full - max)}V${y + 97}" stroke="${BAD}" stroke-width="10"/>
+        <path d="M${x - 47} ${Y(1800)}h10M${x - 47} ${Y(1750)}h6M${x - 47} ${Y(1700)}h10M${x - 47} ${Y(1650)}h6M${x - 47} ${Y(1600)}h10" stroke="#fff" stroke-width="1.3"/>${d ? `<path d="M${x - 29} ${Y(full)}V${f1(v - 5)}" stroke="${HOT}" stroke-width="2.2" stroke-dasharray="3 2.5"/>` : ''}
+        <path d="M${x - 35} ${f1(v)}l10 -6v12z" fill="#fff"/><text x="${x - 21}" y="${f1(v + 7)}" font-size="20" font-weight="700" fill="#fff">${num(full - d)}</text>
+        <g ${TEXT}>${both ? word(x - 31, f1(Y(full - max) + 11), 'limit', { a: 'start', s: 13.5, c: '#ff8d80' }) : ''}${word(x - 21, f1(v + (up ? -13 : 24)), both ? 'RPM' : d ? 'down ' + d : 'no drop', { a: 'start', s: 15, c: both ? '#b9c1cc' : bad ? '#ff8d80' : '#ffb547' })}</g>`;
+    };
+    const cx = [70, 200, 330], gap = Math.abs(r - l), ok = r && l && !over(r) && !over(l) && gap <= 50;
+    const say = ok ? `Small drops, ${gap} RPM apart: normal` : !r ? 'No drop on R: the left magneto still fires' : !l ? 'No drop on L: the right magneto still fires' :
+      over(l) ? 'Too much drop on L: the left side is weak' : over(r) ? 'Too much drop on R: the right side is weak' : `The drops are ${gap} RPM apart: too much`;
+    const wl = over(l) ? 'weak' : 'on', wr = over(r) ? 'weak' : 'on';
+    return svg(400, 352, `<defs><linearGradient id="${metal}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f5"/><stop offset=".5" stop-color="#a9b2be"/><stop offset="1" stop-color="#6f7986"/></linearGradient>
+        <radialGradient id="${fire}"><stop offset="0" stop-color="#ffe14d"/><stop offset=".55" stop-color="#ff8a00" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a00" stop-opacity="0"/></radialGradient></defs>
+      ${cx.map(x => `<rect x="${x - 64}" y="2" width="128" height="308" rx="14" fill="#edf2f8"/>`).join('')}<g ${TEXT}>${word(70, 22, 'Both magnetos', { s: 14.5 })}${word(200, 22, 'Right only', { s: 14.5 })}${word(330, 22, 'Left only', { s: 14.5 })}</g>
+      ${key(70, 88, 'BOTH')}${key(200, 88, 'R')}${key(330, 88, 'L')}
+      ${cylinder(70, 138, wl, wr)}${cylinder(200, 138, r ? 'off' : 'hot', wr)}${cylinder(330, 138, wl, l ? 'off' : 'hot')}
+      ${tach(70, 202, 0, true)}${tach(200, 202, r)}${tach(330, 202, l)}<g ${TEXT}>${verdict(400, 316, ok, say)}</g>`,
+      `Magneto check at 1,800 RPM. Both magnetos: two sparks in each cylinder. Right only: ${r ? 'down ' + r : 'no drop'}. Left only: ${l ? 'down ' + l : 'no drop'}. ${say}`);
+  }
+
+  /* ---------------- how fuel gets from the wing tanks to the engine ---------------- */
+  // Two airplanes seen from behind, so that left is left: a high wing, whose tanks feed the engine together by
+  // gravity, and a low wing, whose pump draws from one tank at a time.
+  function fuelfeed() {
+    const FUEL = '#2f7de1', k = sky(), g = id('hub'), wing = id('wng');
+    // the selector, drawn large: its labels at their angles, the handle at angle a
+    const dial = (x, y, r, at, a) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#2a2c30" stroke="#fff" stroke-width="2"/><circle cx="${x}" cy="${y}" r="17" fill="url(#${g})" stroke="#0d0e10"/>
+      ${at.map(([t, b]) => { const [tx, ty] = pt(x, y, r - 13, b), on = a === b; return `<text x="${f1(tx)}" y="${f1(ty + 4.5)}" font-size="${on ? 13 : 11.5}" font-weight="700" fill="${on ? HOT : '#c9d1db'}" text-anchor="middle">${t}</text>`; }).join('')}
+      <g transform="rotate(${a} ${x} ${y})"><path d="M${x} ${y - 20}l6.5 10 -2.5 24q-4 4 -8 0l-2.5 -24z" fill="#f4f6f9" stroke="#15171a" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x} ${y - 18}l4.3 7h-8.6z" fill="${HOT}"/></g>`;
+    const pipe = (d, on) => `<path d="${d}" fill="none" stroke="#fff" stroke-width="8.5"/><path d="${d}" fill="none" stroke="${on ? FUEL : '#9aa5b2'}" stroke-width="4.5"${on ? '' : ' stroke-dasharray="5 4"'}/>`;
+    const valve = (y, a) => `<circle cx="200" cy="${y}" r="10" fill="#2a2c30" stroke="#fff" stroke-width="1.5"/><path d="M200 ${y}V${y - 8}" stroke="${HOT}" stroke-width="3.5" stroke-linecap="round" transform="rotate(${a} 200 ${y})"/>`;
+    const flow = (x, y, a) => `<path d="M-5 -6.5L6 0 -5 6.5Z" fill="${FUEL}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" paint-order="stroke" transform="translate(${x} ${y}) rotate(${a})"/>`;
+    // the left and right half of a wing with a tank in each: top and bottom height at the tip and at the middle; l, r: how full;
+    // pipes: drawn on the wing, under the tanks
+    const wings = (t1, t2, b1, b2, l, r, pipes) => {
+      const T = x => t1 + (x - 14) / 186 * (t2 - t1) + 4, B = x => b1 + (x - 14) / 186 * (b2 - b1) - 4;
+      const quad = (x1, x2) => `M${f1(x1)} ${f1(T(x1))}L${x2} ${f1(T(x2))}V${f1(B(x2))}L${f1(x1)} ${f1(B(x1))}Z`;
+      const half = q => `<path d="${quad(60, 158)}" fill="#e9eef4" stroke="${INK}" stroke-width="1.3"/><path d="${quad(158 - 98 * q, 158)}" fill="${FUEL}"/><path d="${quad(60, 158)}" fill="none" stroke="${INK}" stroke-width="1.3"/>`;
+      return `<path d="M200 ${t2}L20 ${t1}Q10 ${(t1 + b1) / 2} 20 ${b1}L200 ${b2}L380 ${b1}Q390 ${(t1 + b1) / 2} 380 ${t1}Z" fill="#fff" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>${pipes}${half(l)}<g transform="matrix(-1 0 0 1 400 0)">${half(r)}</g>`;
+    };
+    const wheel = (x, y) => `<rect x="${x - 6}" y="${y}" width="12" height="20" rx="5" fill="#2a2f38"/>`;
+    const say = (x, y, t, o) => word(x, y, t, Object.assign({ a: 'start', s: 14, w: 500 }, o));
+    return svg(400, 352, `<defs>${k.d}<radialGradient id="${g}" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#8b919b"/><stop offset="1" stop-color="#3a3d44"/></radialGradient></defs>
+      <rect width="400" height="170" rx="14" fill="${k.f}"/><rect y="178" width="400" height="174" rx="14" fill="${k.f}"/>
+      <g stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path d="M178 128L152 148M222 128L248 148" stroke-width="5"/><path d="M168 112L100 50M232 112L300 50" stroke-width="5"/>
+      <path d="M161 48Q158 96 168 120Q175 136 200 136T232 120Q242 96 239 48Z" fill="#fff"/><path d="M171 62H229L225 84H175Z" fill="#9fc4ff"/></g>${wheel(149, 144)}${wheel(251, 144)}
+      ${wings(36, 20, 50, 60, .75, .75, pipe('M152 42H182V108H192', 1) + pipe('M248 42H218V108H208', 1))}${pipe('M200 116V143', 1)}${flow(182, 76, 90)}${flow(218, 76, 90)}${arrowTo(200, 146, 180, FUEL)}${valve(108, 0)}
+      ${dial(334, 112, 45, [['L', -90], ['BOTH', 0], ['R', 90], ['OFF', 180]], 0)}
+      <g stroke="${INK}" stroke-width="2" stroke-linejoin="round"><path d="M112 296V322M288 296V322" stroke-width="5"/><path d="M162 290Q156 244 170 220Q179 206 200 206T230 220Q244 244 238 290Z" fill="#fff"/><path d="M173 244Q176 218 200 218T227 244Z" fill="#9fc4ff"/></g>${wheel(112, 318)}${wheel(288, 318)}
+      ${wings(266, 278, 280, 318, .95, .5, pipe('M152 296H192', 1) + pipe('M247 296H208'))}${pipe('M200 288V204', 1)}${flow(174, 296, 0)}${arrowTo(200, 201, 0, FUEL)}${valve(296, -90)}
+      <circle cx="200" cy="264" r="11.5" fill="${NAVY}" stroke="#fff" stroke-width="1.5"/><path d="M200 257.5l6 10.5h-12z" fill="#fff"/>
+      <path d="M213 264H250" stroke="${NAVY}" stroke-width="1.5"/>${dial(336, 223, 41, [['L', -55], ['R', 55], ['OFF', 180]], -55)}
+      <g ${TEXT}>${say(12, 88, 'High wing', { s: 18, w: 700 })}${say(12, 108, 'Gravity feeds')}${say(12, 125, 'the engine from')}${say(12, 142, 'both tanks')}
+      ${say(12, 206, 'Low wing', { s: 18, w: 700 })}${say(12, 226, 'A pump draws from')}${say(12, 243, 'one tank at a time')}${say(12, 308, 'Fullest tank', { w: 700, c: '#c25a00' })}${say(253, 268.5, 'pump')}${say(200, 165, 'engine', { a: 'middle' })}${say(200, 190, 'engine', { a: 'middle' })}</g>`,
+      'Two airplanes seen from behind. High wing: gravity feeds the engine from both tanks, selector on BOTH. Low wing: a pump draws from one tank at a time, selector on the fullest tank.');
+  }
+
+  /* ---------------- the alternator charges the battery ---------------- */
+  // Two rows, a 28-volt and a 14-volt system. t=172 adds the airplane and says which Cessna 172s have which.
+  function volts(p) {
+    const c172 = p.t === '172', top = c172 ? 118 : 0, k = sky(), mt = id('alt'), ar = id('arr');
+    const alt = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-7 -31h14v10h-14zM-7 21h14v10h-14z" fill="#8d97a5" stroke="${INK}" stroke-width="1.5"/><circle r="25" fill="url(#${mt})" stroke="${INK}" stroke-width="1.8"/>${ticks(0, 0, 13.5, 20.5, 0, 330, 30, 4, '#3a424e')}<circle r="8.5" fill="#dfe4ea" stroke="${INK}" stroke-width="1.5"/><circle r="2.6" fill="${INK}"/></g>`;
+    const bat = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-19 -23h11v7h-11zM8 -23h11v7h-11z" fill="#8d97a5" stroke="${INK}" stroke-width="1.5"/><rect x="-27" y="-17" width="54" height="38" rx="5" fill="#2a2f38" stroke="${INK}" stroke-width="1.8"/><rect x="-27" y="-17" width="54" height="11" rx="5" fill="${OK}"/><path d="M-18 7h9M9 7h9M13.500 2.5v9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></g>`;
+    const row = (y, title, a, b, amps) => `<rect x="0" y="${y}" width="400" height="112" rx="14" fill="#edf2f8"/>${alt(44, y + 68, 1)}${bat(268, y + 68, 1)}
+      <path d="M158 ${y + 61}H210V${y + 52}L232 ${y + 68}L210 ${y + 84}V${y + 75}H158Z" fill="url(#${ar})"/><g font-size="25" font-weight="700" fill="${INK}"><text x="80" y="${y + 88}">${a} V</text><text x="304" y="${y + 88}">${b} V</text></g>
+      <g ${TEXT}>${word(16, y + 25, title, { a: 'start', s: 15.5 })}${word(80, y + 62, 'Alternator', { a: 'start', s: 14, w: 500 })}${word(304, y + 62, 'Battery', { a: 'start', s: 14, w: 500 })}${word(192, y + 46, 'charges', { s: 13.5, w: 500 })}${amps ? word(80, y + 105, amps, { a: 'start', s: 13.5, w: 500 }) : ''}</g>`;
+    const plane = `<rect width="400" height="110" rx="14" fill="${k.f}"/><path d="M0 97Q200 90 400 97V96Q400 110 386 110H14Q0 110 0 96Z" fill="${GRASS}"/>${sideOn('translate(74 -1) scale(.72)', 2.6)}${alt(118, 68, .34)}${bat(155, 62, .36)}
+      <path d="M84 22L115 58M139 26L152 50" stroke="#c25a00" stroke-width="2"/><g ${TEXT}>${word(12, 26, 'Alternator', { a: 'start', s: 14, c: '#c25a00' })}${word(106, 21, 'Battery', { a: 'start', s: 14, c: '#c25a00' })}</g>`;
+    return svg(400, top + 232, `<defs>${k.d}<linearGradient id="${mt}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6eaef"/><stop offset="1" stop-color="#7f8996"/></linearGradient><linearGradient id="${ar}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffc24d"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>${c172 ? plane : ''}
+      ${row(top, c172 ? 'Cessna 172s since the 1978 model' : '28-volt system', 28, 24, c172 ? '60 amps in the 172S' : '')}${row(top + 120, c172 ? 'Older Cessna 172s' : '14-volt system', 14, 12)}`,
+      (c172 ? 'Cessna 172s since the 1978 model: ' : 'A 28-volt system: ') + 'the 28-volt alternator charges a 24-volt battery. ' + (c172 ? 'Older ones: ' : 'A 14-volt system: ') + 'the 14-volt alternator charges a 12-volt battery.');
+  }
+
+  /* ---------------- the landing gear warning horn ---------------- */
+  // Above, an airplane coming in with its gear up and the horn sounding; below, what sets the horn off.
+  function gearhorn() {
+    const k = sky(), m = id('kno'), RED = '#c8202f';
+    const tile = (x, t) => `<rect x="${x}" y="186" width="92" height="88" rx="12" fill="#2a2c30"/><g ${TEXT}>${word(x + 46, 294, t, { s: 13.5 })}</g>`;
+    const mark = (x, y, t) => `<text x="${x}" y="${y}" font-size="10.5" font-weight="700" fill="#c9d1db" text-anchor="end">${t}</text><path d="M${x + 4} ${y - 3.5}h7" stroke="#c9d1db" stroke-width="1.5"/>`;
+    const lamp0 = (x, y) => `<circle cx="${x}" cy="${y}" r="7.5" fill="#16261b" stroke="#6b6e74" stroke-width="2"/><path d="M${x - 3.5} ${y - 2}a4 4 0 0 1 4 -2.5" stroke="#4f6b57" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+    const group = (x1, x2, t) => `<path d="M${x1} 180V174H${x2}V180" fill="none" stroke="#9aa5b2" stroke-width="2"/><g ${TEXT}>${word((x1 + x2) / 2, 167, t, { s: 15 })}</g>`;
+    return svg(400, 338, `<defs>${k.d}<linearGradient id="${m}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef1f5"/><stop offset=".5" stop-color="#a9b2be"/><stop offset="1" stop-color="#6f7986"/></linearGradient></defs>
+      <rect width="400" height="146" rx="14" fill="${k.f}"/><path d="M0 120Q200 110 400 120V132Q400 146 386 146H14Q0 146 0 132Z" fill="${GRASS}"/><path d="M0 126L176 122L196 132L0 138Z" fill="${PAVE}"/><path d="M6 130.5h20M44 129.8h20M82 129h20M120 128.3h18" stroke="#fff" stroke-width="2"/>
+      <g transform="rotate(-3 230 70)">${sideOn('translate(104 15) scale(.72)', 2.6, 'up')}</g>
+      <g transform="translate(68 42)"><path d="M0 -6h8l11 -9v30l-11 -9h-8z" fill="${RED}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" paint-order="stroke"/></g>${waves(84, 42, 90, RED, 3)}<g ${TEXT}>${word(60, 48, 'Horn', { a: 'end', s: 18, c: RED })}</g>
+      ${group(6, 294, 'Set up to land: any of these')}${group(306, 394, 'Gear still up')}${tile(4, 'Throttle back')}${tile(104, 'Landing flaps')}${tile(204, 'Low airspeed')}${tile(304, 'No green light')}
+      <rect x="12" y="206" width="9" height="48" rx="2" fill="url(#${m})"/><rect x="21" y="225" width="42" height="10" fill="url(#${m})"/><rect x="62" y="213" width="18" height="34" rx="6" fill="#0c0d0f" stroke="#7b818b" stroke-width="1.5"/><path d="M28 210H52" stroke="${HOT}" stroke-width="3" stroke-linecap="round"/><path d="M50 203.5l9 6.5 -9 6.5z" fill="${HOT}"/>
+      <path d="M170 198V262" stroke="#0c0d0f" stroke-width="9" stroke-linecap="round"/>${mark(144, 203, 'UP')}${mark(144, 223, '10')}${mark(144, 243, '20')}${mark(144, 263, '30')}<rect x="156" y="251" width="29" height="15" rx="5" fill="#f4f6f9" stroke="#15171a" stroke-width="1.5"/><path d="M182 204V238" stroke="${HOT}" stroke-width="3" stroke-linecap="round"/><path d="M175.500 236l6.500 9 6.5 -9z" fill="${HOT}"/>
+      ${small(asi({ kts: 62 }), 250, 230, 84)}
+      <path d="M374 200V256" stroke="#0c0d0f" stroke-width="10" stroke-linecap="round"/><text x="356" y="206" font-size="10.5" font-weight="700" fill="${HOT}" text-anchor="end">UP</text><text x="360" y="268" font-size="10.5" font-weight="700" fill="#c9d1db" text-anchor="end">DOWN</text><rect x="362" y="191" width="24" height="26" rx="7" fill="url(#${m})" stroke="#15171a" stroke-width="1.5"/><path d="M370 192v24M378 192v24" stroke="#6f7986" stroke-width="1.3"/>
+      ${lamp0(334, 220)}${lamp0(322, 240)}${lamp0(346, 240)}<g ${TEXT}>${verdict(400, 304, false, 'Gear not down and locked: the horn sounds')}</g>`,
+      'The gear warning horn sounds when the airplane is set up to land, with the throttle back, landing flaps or a low airspeed, and the landing gear is still up');
+  }
+
+  /* ---------------- fuel tank vents ---------------- */
+  // The front of a wing cut open, with the tank, its cap and the vent tube that sticks out below. Left: air comes in
+  // as fuel is used; right: warm fuel expands and pushes air out. blocked=1: an open vent beside a blocked one.
+  function fuelvent(p) {
+    const k = sky(), FUEL = '#2f7de1', AIR = '#e9eef4', RED = '#c8202f', AIRT = '#b85400', bl = !!+p.blocked, clip = id('tnk'), clip2 = id('tnb');
+    const BOX = 'M49 62H131Q140 62 140 71V129Q140 138 131 138H49Q40 138 40 129V71Q40 62 49 62Z';
+    const BENT = 'M49 62Q90 78 131 62Q141 61 139 72Q124 100 139 128Q141 139 131 138Q90 128 49 138Q39 139 41 128Q56 100 41 72Q39 61 49 62Z';
+    const say = (x, y, t, o) => word(x, y, t, Object.assign({ s: 14, w: 500 }, o));
+    const line = (d, x, y, a) => `<path d="${d}" fill="none" stroke="${HOT}" stroke-width="3.5" stroke-linecap="round"/>${arrowTo(x, y, a, HOT, .8)}`;
+    // the wing, the tank filled up to y=level, the cap and the vent tube; then the parts that differ
+    const cut = (x, title, level, bent, more) => `<g transform="translate(${x} 0)"><rect width="194" height="226" rx="14" fill="${k.f}"/>
+      <path d="M194 48Q120 40 62 48Q9 56 8 98Q9 142 62 150Q120 156 194 151Z" fill="#fff"/><path d="M194 48Q120 40 62 48Q9 56 8 98Q9 142 62 150Q120 156 194 151" fill="none" stroke="${INK}" stroke-width="2.5"/>
+      <rect x="70" y="42" width="18" height="30" fill="#c3cad4" stroke="${INK}" stroke-width="1.5"/><rect x="65" y="37" width="28" height="8" rx="3" fill="#8d97a5" stroke="${INK}" stroke-width="1.5"/>
+      <path d="${bent ? BENT : BOX}" fill="${AIR}"/><rect x="36" y="${level}" width="108" height="${142 - level}" fill="${FUEL}" clip-path="url(#${bent ? clip2 : clip})"/><path d="${bent ? BENT : BOX}" fill="none" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M138 77H150Q162 77 162 89V163Q162 177 148 177H142" fill="none" stroke="${INK}" stroke-width="14"/><path d="M134 77H150Q162 77 162 89V163Q162 177 148 177H140" fill="none" stroke="${AIR}" stroke-width="9.5"/>
+      ${more}<g ${TEXT}>${word(title === 'Fuel gets warm' ? 88 : 97, 23, title, { s: 15.5 })}</g></g>`;
+    const pipe = on => on ? `<path d="M62 138V190" stroke="#fff" stroke-width="10"/><path d="M62 137V190" stroke="${FUEL}" stroke-width="6"/>${arrowTo(62, 193, 180, FUEL)}`
+      : `<path d="M62 136V191" stroke="#fff" stroke-width="10"/><path d="M62 138V188" stroke="#9aa5b2" stroke-width="6" stroke-dasharray="5 4"/>`;
+    const used = `${pipe(true)}<path d="M50 76H78" stroke="#8d97a5" stroke-width="1.8" stroke-dasharray="4 3"/><path d="M64 80V89" stroke="${FUEL}" stroke-width="2.6"/>${arrowTo(64, 93, 180, FUEL, .55)}
+      ${line('M98 177H122', 126, 177, 90)}${arrowTo(162, 124, 0, HOT, .5)}${line('M128 77H114', 110, 77, 270)}<g ${TEXT}>${say(143, 202, 'Air in', { w: 700, c: AIRT })}${say(62, 217, 'To the engine')}</g>`;
+    const warm = `<path d="${Array.from({ length: 8 }, (_, i) => { const [a, b] = pt(171, 19, 11.5, i * 45), [c, d] = pt(171, 19, 15.5, i * 45); return `M${f1(a)} ${f1(b)}L${f1(c)} ${f1(d)}`; }).join('')}" stroke="#f0a000" stroke-width="2.4" stroke-linecap="round"/><circle cx="171" cy="19" r="8.5" fill="#ffc21f" stroke="#f0a000" stroke-width="1.5"/>
+      ${arrowTo(90, 101, 0, '#fff', .7)}${arrowTo(54, 118, 270, '#fff', .75)}${arrowTo(126, 118, 90, '#fff', .75)}${arrowTo(162, 124, 180, HOT, .5)}${line('M136 177H112', 108, 177, 270)}
+      <path d="M0 -6Q4.500 0 4.5 2.5A4.500 4.5 0 0 1 -4.5 2.5Q-4.5 0 0 -6Z" fill="${FUEL}" stroke="#fff" stroke-width="1.2" transform="translate(146 195)"/><path d="M0 -6Q4.500 0 4.5 2.5A4.500 4.5 0 0 1 -4.5 2.5Q-4.5 0 0 -6Z" fill="${FUEL}" stroke="#fff" stroke-width="1.2" transform="translate(146 211)"/>
+      <g ${TEXT}>${say(90, 122.5, 'expands', { c: '#fff', w: 700 })}${say(72, 182, 'Air out', { w: 700, c: AIRT })}${say(134, 214, 'A full tank may drip', { a: 'end', s: 13.5 })}</g>`;
+    const shut = `${pipe(false)}${arrowTo(26, 101, 90, RED, .8)}${arrowTo(147, 101, 270, RED, .8)}${arrowTo(112, 57, 180, RED, .65)}
+      <path d="M134 170Q138 165 143 168Q151 168 151 176Q153 185 145 186Q138 189 135 183Q129 177 134 170Z" fill="#8a5a2b" stroke="#5e3b18" stroke-width="1.5"/><path d="M138 173l3 2M144 178l3 -1M139 181l3 1" stroke="#5e3b18" stroke-width="1.5" stroke-linecap="round"/>
+      <g ${TEXT}>${say(90, 94, 'suction', { w: 700, c: RED })}${say(140, 204, 'Ice or insects', { w: 700, c: '#7a4717' })}${say(55, 217, 'Fuel stops', { w: 700, c: RED })}</g>`;
+    return svg(400, bl ? 266 : 226, `<defs>${k.d}<clipPath id="${clip}"><path d="${BOX}"/></clipPath><clipPath id="${clip2}"><path d="${BENT}"/></clipPath></defs>
+      ${cut(0, bl ? 'Vent open' : 'Fuel is used', 100, 0, used)}${bl ? cut(206, 'Vent blocked', 101, 1, shut) : cut(206, 'Fuel gets warm', 88, 0, warm)}
+      ${bl ? `<g ${TEXT}>${verdict(400, 232, false, 'No air in, no fuel out: the engine can quit')}</g>` : ''}`,
+      bl ? 'Wing tank with an open vent: air replaces the fuel the engine uses. With the vent blocked by ice or insects, suction bends the tank in, the fuel stops and the engine can quit.'
+        : 'Wing tank with a vent tube to the outside. As fuel is used, air comes in. When the fuel gets warm and expands, air goes out.');
+  }
+
   const FN = {
+    magcheck, fuelfeed, volts, gearhorn, fuelvent,
     altimeter, asi, ai, tc, hi, vor, papi, vasi, sign, markings, airspace, chart, pattern, incidence, dayvfr, front, navlights, taxiwind, lightgun,
     radio, sight, flight, datakey, readback, tail, taxi, takeoff, clock, xpdr, arrive, vacate, ctaf,
   };

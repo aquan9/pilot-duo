@@ -4,7 +4,7 @@ An Anki style flashcard setup for folks learning how to become pilots.
 **Use it:** https://aquan9.github.io/pilot-duo/ (on an iPhone, open it in Safari and
 tap **Share > Add to Home Screen**; it then opens full screen and works offline).
 
-818 cards in 24 units follow the FAA curriculum in order: the 17 chapters of the
+828 cards in 24 units follow the FAA curriculum in order: the 17 chapters of the
 Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C), then regulations,
 cross-country planning, radio and ATC, maneuvers and ACS standards, emergencies
 and night flying, and the knowledge test and checkride.
@@ -14,14 +14,15 @@ and night flying, and the knowledge test and checkride.
   250%, Again / Hard / Good / Easy with the next interval shown on each button,
   leech detection, 4 AM day rollover. All settings can be changed in the app.
 - **Pictures:** 249 figures from the PHAK and 34 from the Airplane Flying
-  Handbook, plus 100 drawings, nearly all instrument and chart drills (altimeter,
+  Handbook, plus 109 drawings. Most are instrument and chart drills (altimeter,
   airspeed indicator, attitude indicator, turn coordinator, heading indicator,
   VOR, VASI/PAPI, signs and markings, airspace, sectional chart symbols, light
-  gun signals, taxi wind, position lights, fronts). Pictures sit on the answer side,
-  so they never give the answer away. Only drills whose question is the picture
-  (read this altimeter, name this airspace) show a drawing on the question side,
-  without the labels that would answer it; the labels appear when you flip the
-  card.
+  gun signals, taxi wind, position lights, fronts); others show how airplane
+  systems work (magneto check, fuel feed and vents, charging system, gear warning
+  horn). Pictures sit on the answer side, so they never give the answer away. Only
+  drills whose question is the picture (read this altimeter, name this airspace)
+  show a drawing on the question side, without the labels that would answer it;
+  the labels appear when you flip the card.
 - **Books:** a Books tab opens the FAA's own copies of the PHAK and the Airplane
   Flying Handbook on faa.gov, whole or chapter by chapter, with their 2025
   addenda. Below them are the regulations (14 CFR parts 1, 61 and 91, and NTSB
@@ -156,7 +157,10 @@ it between devices, or between this site and the Claude version, use
   (FAA-H-8083-25C), Airplane Flying Handbook (FAA-H-8083-3C), Aviation Weather
   Handbook, Aeronautical Information Manual, 14 CFR (mainly parts 1, 61 and 91)
   and 49 CFR part 830, FAA advisory circulars and the Private Pilot Airplane ACS
-  (FAA-S-ACS-6C). Each card names its source. FAA publications are US government
+  (FAA-S-ACS-6C). Some aircraft systems cards also use the FAA's handbooks for
+  mechanics (FAA-H-8083-31B and -32B) and the Cessna 172's type certificate data
+  sheet (3A12), and take limits and system facts from Cessna and Piper pilot's
+  operating handbooks. Each card names its source. FAA publications are US government
   works and in the public domain. The content reflects FAA sources as of December
   2026; rules change, so confirm against current FAA sources before a flight or
   a test.
