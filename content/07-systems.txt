@@ -104,6 +104,26 @@ Q: The engine keeps running with the ignition switch **OFF**. What does it mean?
 A: A **magneto ground wire (P-lead) is broken or disconnected**, so a magneto is still "hot". Anyone touching the propeller could start the engine.
 B: faa:7-16
 
+Q: In the **runup** (the engine check before takeoff) you switch from **BOTH** to one **magneto**. How much should the **RPM drop**?
+A: **A little, and about the same on each magneto**: often **25 to 75 RPM**. Typical limits:
+- no more than **125 to 175 RPM** on either magneto, depending on the airplane
+- no more than **50 RPM difference** between the two
+B: svg:magcheck r=70 l=50
+N: The pilot's operating handbook (**POH**) gives the limits for your airplane. The RPM drops because only one of the two spark plugs in each cylinder fires, so the mixture burns more slowly.
+R: PHAK ch. 7; Aviation Maintenance Technician Handbook, Powerplant (FAA-H-8083-32B), ch. 4; Cessna 172 and Piper Archer POHs
+
+Q: In the **magneto check** before takeoff the RPM **doesn't drop at all** on one magneto. What does that tell you?
+A: The magneto you switched **off** is probably **still firing**: its **ground wire (P-lead)** is broken, so it is **"hot"**. Turning the propeller by hand could start the engine, even with the switch OFF. **Don't fly**, and keep everyone away from the propeller.
+B: svg:magcheck r=0 l=60
+N: The ignition switch turns a magneto off by grounding it through that wire. Wrong ignition timing can also hide the drop, so a mechanic must check it.
+R: PHAK ch. 7; Aviation Maintenance Technician Handbook, Powerplant (FAA-H-8083-32B), ch. 4 and 10; Cessna 172S POH
+
+Q: In the **magneto check** before takeoff one RPM drop is **over the limit**, or the two are **too far apart**. What are likely causes, and what do you do?
+A: **Fouled spark plugs**, **broken or shorted wires** between the magneto and the plugs, or **wrong ignition timing**. **Don't fly** until it is fixed.
+B: svg:magcheck r=60 l=200
+N: The side with the bigger drop is usually the weak one. If the engine stops on one magneto, that side isn't working at all.
+R: PHAK ch. 7; Aviation Maintenance Technician Handbook, Powerplant (FAA-H-8083-32B), ch. 10
+
 Q: What is **detonation**?
 A: **Uncontrolled, explosive burning** of the fuel-air charge in the cylinder after normal ignition, instead of a smooth, even burn. It can cause cylinder head overheating, roughness and serious engine damage.
 B: faa:7-21
@@ -142,10 +162,37 @@ A: In a **gravity-feed** system (most high-wing airplanes) fuel flows down from 
 B: faa:7-30
 ID: u07-5e2a44
 
+Q: What is a **fuel tank vent** for?
+A: It connects the tank to the **outside air**, so the pressure inside stays the same as outside:
+- **air comes in** to replace the fuel the engine uses
+- **air goes out** when the fuel warms up and expands
+Without it, pressure changes could **damage the tank** and the fuel could **stop flowing**.
+B: svg:fuelvent
+N: It isn't there to stop spills. On a hot day a full tank may even drip some fuel from the vent or the overflow drain, and that is normal.
+R: PHAK ch. 7; AFH ch. 2
+
+Q: What happens if a **fuel tank vent is blocked**, and when do you check the vents?
+A: No air comes in to replace the fuel, so **suction** builds up in the tank, less fuel flows and the **engine can quit** with fuel still in the tank. Check the vents on **every preflight inspection** for damage, dirt, ice and insect nests.
+B: svg:fuelvent blocked=1
+N: On a Cessna 172 look for a small tube under the left wing, near the top of the strut. Air rushing in or out when you open a fuel cap can mean that a vent is blocked.
+R: AFH ch. 2; AC 20-105; Cessna 172S POH
+
 Q: Why must you know the **fuel selector** positions and their limits?
 A: Selecting the wrong tank or an empty tank can **starve the engine**. Follow the POH for which positions to use for takeoff, landing and cruise.
 B: faa:7-31
 ID: u07-a09f7e
+
+Q: Why is the **fuel selector** set to **BOTH** for takeoff and landing, in airplanes that have that position?
+A: So the engine is fed from **both tanks**. If one runs empty or is blocked, the other **keeps the engine running** without you doing anything. Close to the ground there is no time to find and fix the problem.
+B: faa:7-31
+N: In many high-wing Cessnas **LEFT** or **RIGHT** alone is for **level flight only**. The placard at the selector lists the limits.
+R: PHAK ch. 7; Cessna 172S POH
+
+Q: Many low-wing airplanes have no **BOTH** position on the **fuel selector**. Which tank do you use for takeoff and landing, and why do you **switch tanks** in cruise?
+A: **Takeoff and landing**: the tank the POH calls for, normally the **fullest** one. **Cruise**: switch at regular intervals to keep the **wings balanced** and so you never **run a tank dry**.
+B: svg:fuelfeed
+N: These airplanes pump their fuel. With both tanks open and one of them empty, the pump would draw in air instead of fuel from the other tank.
+R: PHAK ch. 7; Aviation Maintenance Technician Handbook, Airframe (FAA-H-8083-31B), ch. 14; FAA SAIB CE-14-22
 
 Q: What are the jobs of **engine oil**?
 A: It **lubricates, cools, seals** (between pistons and cylinder walls), **cleans** away contaminants and **protects against corrosion**.
@@ -180,6 +227,21 @@ Q: What is the advantage of an **alternator** over a generator?
 A: An alternator produces **enough current at low engine RPM**, such as at idle, to keep the battery charged.
 B: faa:7-34
 
+Q: Why is an **alternator's voltage** higher than the **battery's**?
+A: So that current flows **into the battery** and keeps it **charged**. Most light airplanes have one of two direct current (DC) systems:
+- **28-volt** system, **24-volt** battery
+- **14-volt** system, **12-volt** battery
+B: svg:volts
+N: Voltage works like water pressure: current flows from the higher voltage to the lower one. If the alternator fails, the battery carries the load and runs down.
+
+Q: What **electrical system** does a **Cessna 172** have?
+A: It depends on the year:
+- **1978 models and later**: **28-volt DC**, **24-volt** battery. Today's 172S has a **60-amp** alternator.
+- **older ones**: **14-volt DC**, **12-volt** battery
+B: svg:volts t=172
+N: 60 amps is the most current the alternator can supply. Section 7 of the POH describes the system in your airplane.
+R: FAA Type Certificate Data Sheet 3A12, note 5; Cessna 172S POH, section 7
+
 Q: What does the **split master switch** control?
 A: One half (**BAT**) connects the **battery**; the other half (**ALT**) turns on the **alternator field**.
 B: faa:7-33
@@ -212,6 +274,12 @@ Q: How is a light airplane steered on the ground?
 A: With the **rudder pedals** (connected to a steerable nosewheel or tailwheel) and **differential braking** using the toe brakes.
 B: faa:7-39
 ID: u07-4db96c
+
+Q: In an airplane with **retractable landing gear**, when does the **gear warning horn** sound?
+A: When you are **set up to land** but the gear is **not down and locked**. **Pulling the throttle back** is the usual trigger. In many airplanes **landing flaps** or a **low airspeed** set it off too.
+B: svg:gearhorn
+N: The horn is there to prevent a gear-up landing. Don't wait for it: put the gear down with the checklist, then check for the green gear-down lights.
+R: AFH ch. 12
 
 Q: How can a cracked **exhaust system** endanger the occupants?
 A: Cabin heat often comes from a **shroud around the exhaust muffler**. A crack can let **carbon monoxide** into the cabin.
